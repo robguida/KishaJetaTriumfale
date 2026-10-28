@@ -1,0 +1,14 @@
+# Test runs (throwaway)
+.tmp-tests/
+
+# Build temp files (atomic page writes)
+*.html.tmp
+
+# Local-only reference: Google Street View capture of the church sign.
+# Third-party imagery, never committed or published.
+design/reference/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
