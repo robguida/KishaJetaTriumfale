@@ -36,23 +36,15 @@
         <path d="M51 88 Q68 81 88 85 L88 108 Q68 104 51 111 Z"/>
       </g>
     </symbol>
-    <symbol id="i-hand" viewBox="0 0 32 32"><path d="M10 18V8.5a1.75 1.75 0 0 1 3.5 0V15M13.5 15V6.5a1.75 1.75 0 0 1 3.5 0V15M17 15V7.5a1.75 1.75 0 0 1 3.5 0V16M20.5 16v-4.5a1.75 1.75 0 0 1 3.5 0V20c0 5.5-3.5 9-8.5 9h-1c-3 0-5-1.5-6.5-4l-3.6-6.2a1.8 1.8 0 0 1 3-2L10 19.5"/></symbol>
-    <symbol id="i-music" viewBox="0 0 32 32"><path d="M12 23V8l14-3v15"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="20" r="3"/></symbol>
-    <symbol id="i-smile" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M12 13v1M20 13v1M11 19c1.5 2.5 3 3.5 5 3.5s3.5-1 5-3.5"/></symbol>
-    <symbol id="i-people" viewBox="0 0 32 32"><circle cx="12" cy="11" r="4"/><path d="M5 26c0-4.5 3-7.5 7-7.5s7 3 7 7.5"/><circle cx="22" cy="12" r="3.5"/><path d="M19.5 18.6c.8-.4 1.6-.6 2.5-.6 3.5 0 6 2.7 6 7"/></symbol>
-    <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 4l3.5 8 8.5.8-6.5 5.7 2 8.5-7.5-4.5-7.5 4.5 2-8.5L4 12.8l8.5-.8z"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 27s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 14c0 6.8-10 13-10 13z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 32 32"><path d="M16 9c-3-2-7-2.5-11-2v17c4-.5 8 0 11 2 3-2 7-2.5 11-2V7c-4-.5-8 0-11 2zM16 9v17"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 32 32"><path d="M6 8h20v18H6zM6 13h20M11 5v5M21 5v5"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 10v6l4 3"/></symbol>
     <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 28s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z"/><circle cx="16" cy="14" r="3"/></symbol>
     <symbol id="i-phone" viewBox="0 0 32 32"><path d="M9 5h5l2 6-3 2a14 14 0 0 0 6 6l2-3 6 2v5a2 2 0 0 1-2 2C14 25 7 18 7 7a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 32 32"><path d="M5 8h22v16H5zM5 9l11 8 11-8"/></symbol>
     <symbol id="i-info" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 15v7M16 10.5v.5"/></symbol>
     <symbol id="i-up" viewBox="0 0 32 32"><path d="M16 26V7M8 15l8-8 8 8"/></symbol>
     <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3 3.2 4.5 7 4.5 11S19 23.8 16 27M16 5c-3 3.2-4.5 7-4.5 11S13 23.8 16 27"/></symbol>
-    <symbol id="i-play" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M13 10.5v11l9-5.5z"/></symbol>
     <symbol id="i-cross" viewBox="0 0 32 32"><path d="M16 4v24M9 11h14"/></symbol>
+    <!-- Neutral person outline for the pastor photo stand-in: no face, no initials. -->
+    <symbol id="i-person" viewBox="0 0 32 32"><circle cx="16" cy="11" r="5.5"/><path d="M5.5 28c0-6.2 4.7-10.5 10.5-10.5S26.5 21.8 26.5 28"/></symbol>
   </defs>
 </svg>
 
@@ -68,32 +60,36 @@
         <svg class="i-close" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M6 6l14 14M20 6L6 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
       </button>
       <div class="site-menu" id="site-menu">
-        <nav aria-label="Main navigation">
+        <div class="bar-end">
+          <details class="lang" data-lang-menu>
+            <summary class="lang-btn"><svg class="ic lang-globe" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span class="lang-word">Language:</span> <span class="lang-cur" lang="en">English</span><svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></summary>
+            <ul class="lang-list" id="lang-list" aria-label="Choose language">
+              <li><a href="../index.html" lang="sq" hreflang="sq"><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">Shqip · toskërisht</span></a></li>
+              <li><a href="../geg/index.html" lang="sq-x-geg" hreflang="sq-x-geg"><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">Shqip · gegnisht</span></a></li>
+              <li><a href="index.html" lang="en" hreflang="en" aria-current="true"><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">English</span></a></li>
+            </ul>
+          </details>
+        </div>
+        <nav class="jump" aria-labelledby="jump-label">
+          <p class="jump-label" id="jump-label">On this page</p>
           <ul class="nav-list">
-              <li><a href="index.html" aria-current="page">Home</a></li>
-              <li><a href="rreth-nesh.html">About Us</a></li>
-              <li><a href="sherbesat.html">Ministries</a></li>
-              <li><a href="predikimet.html">Sermons</a></li>
-              <li><a href="ngjarjet.html">Events</a></li>
-              <li><a href="kontakt.html">Contact</a></li>
+              <li><a href="#oraret">Service Times</a></li>
+              <li><a href="#adresa">Address</a></li>
+              <li><a href="#pastori">Pastor</a></li>
+              <li><a href="#historia">History</a></li>
+              <li><a href="#besimi">Faith</a></li>
+              <li><a href="#vush">VUSH</a></li>
+              <li><a href="#klubi">English Club</a></li>
+              <li><a href="#pyetje">FAQ</a></li>
+              <li><a href="#kontakt">Contact</a></li>
           </ul>
         </nav>
-        <div class="bar-end">
-          <div class="lang" role="group" aria-label="Choose language">
-            <a href="../index.html" lang="sq" hreflang="sq" aria-label="TOSK, Shqip · toskërisht"><span class="lang-short" aria-hidden="true">TOSK</span><span class="lang-full">Shqip · toskërisht</span></a>
-            <span class="sep" aria-hidden="true">·</span>
-            <a href="../geg/index.html" lang="sq-x-geg" hreflang="sq-x-geg" aria-label="GEG, Shqip · gegnisht"><span class="lang-short" aria-hidden="true">GEG</span><span class="lang-full">Shqip · gegnisht</span></a>
-            <span class="sep" aria-hidden="true">·</span>
-            <a href="index.html" lang="en" hreflang="en" aria-label="EN, English" aria-current="true"><span class="lang-short" aria-hidden="true">EN</span><span class="lang-full">English</span></a>
-          </div>
-          <a href="planifikoni-viziten.html" class="btn btn-primary btn-sm">Plan Your Visit</a>
-        </div>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero on-black" aria-labelledby="page-title">
+    <section class="hero on-black" id="ballina" aria-labelledby="page-title">
       <div class="hero-media fx-a-photo"><img src="../assets/img/sarande-bay.jpg" alt="View of Sarandë from the hillside: the town, the bay and a ship at sea, with mountains on the horizon." width="1280" height="1280" fetchpriority="high" decoding="async" class="pos-bay"></div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-inner">
@@ -105,53 +101,16 @@
           <p class="time">Sunday Service · 10:00 AM</p>
           <p class="trans-line"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span>English translation usually available</span></p>
           <div class="btn-row">
-            <a href="planifikoni-viziten.html" class="btn btn-primary">Plan Your Visit</a>
-            <a href="rreth-nesh.html" class="btn btn-secondary">About Us</a>
+            <a href="#oraret" class="btn btn-primary">Plan Your Visit</a>
+            <a href="#historia" class="btn btn-secondary">About Us</a>
           </div>
         </div>
       </div>
     </section>
-
-    <div class="en-band">
-      <div class="wrap">
-        <svg class="ic ic-lg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>
-        <p><strong>English speaker? You're welcome here!</strong> Our Sunday service at 10:00 AM usually includes English translation.</p>
-        <a href="planifikoni-viziten.html" class="tlink">Plan Your Visit <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-
-    <div class="tagline-band">
-      <div class="wrap">
-        <div class="rule" aria-hidden="true"></div>
-        <p class="line" lang="sq">Ndërtojmë kishën ndërsa ecim me Perëndinë <span class="mark" lang="en">[verify]</span></p>
-        <p class="trans">We build the church as we walk with God</p>
-      </div>
-    </div>
-
-    <section class="sec" aria-labelledby="welcome-h">
-      <div class="wrap grid-2 center">
-        <div>
-          <h2 class="t-h2" id="welcome-h">Welcome!</h2>
-          <p class="t-body" style="margin-top:24px">We're so glad you're here. <span lang="sq">Kisha Jeta Triumfale</span> is a place to know God, grow in faith, and find a family. Whatever your past, there's a place for you here.</p>
-          <p style="margin-top:12px"><a href="rreth-nesh.html" class="tlink">Learn More <span aria-hidden="true">→</span></a></p>
-          <blockquote class="verse" style="margin-top:32px">
-            <p class="t-verse">"But thanks be to God, which giveth us the victory through our Lord Jesus Christ."</p>
-            <cite class="t-ref">1 Corinthians 15:57</cite>
-          </blockquote>
-        </div>
-        <figure class="photo">
-            <div class="photo-frame crop-beach"><img src="../assets/img/beach-group.jpg" alt="A large group of adults and children on a pebble beach; two hold certificates and some wave. Behind them: beach umbrellas, palm trees and a Ferris wheel." width="2048" height="2048" loading="lazy" decoding="async"></div>
-            <figcaption class="cap">A day of joy by the sea</figcaption>
-          </figure>
-      </div>
-    </section>
-
-    <section class="sec alt" aria-labelledby="times-h">
+    <section class="sec alt" id="oraret" aria-labelledby="oraret-h">
       <div class="wrap grid-2">
         <div>
-          <h2 class="t-h2" id="times-h">Join Us for Worship</h2>
-          <p class="t-lead when">Sundays at 10:00 AM</p>
-          <p class="t-body" style="margin-top:12px">Our services usually include English translation.</p>
+          <h2 class="t-h2" id="oraret-h">Join Us for Worship</h2>
         </div>
         <div class="times">
           <p class="t-h3">Sunday Service</p>
@@ -164,133 +123,16 @@
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="visit-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="t-eyebrow">What to Expect</p>
-          <h2 class="t-h2" id="visit-h">Your First Visit</h2>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-hand"/></svg>
-            <h3 class="t-h3">A Warm Welcome</h3>
-            <p>We'll welcome you with open arms and help you feel at home.</p>
-          </article>
-          <article class="card">
-            <svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-music"/></svg>
-            <h3 class="t-h3">Worship</h3>
-            <p>We sing together, pray, and hear God's Word.</p>
-          </article>
-          <article class="card">
-            <svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-smile"/></svg>
-            <h3 class="t-h3">For Kids</h3>
-            <p>Kids learn about Jesus in a safe, joyful setting.</p>
-            <p class="flag">[To confirm with the church]</p>
-          </article>
-        </div>
-        <div class="sec-foot"><a href="planifikoni-viziten.html" class="btn btn-primary">Plan Your Visit</a></div>
-      </div>
-    </section>
-
-    <section class="sec alt" aria-labelledby="min-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="t-h2" id="min-h">Our Ministries</h2>
-          <p class="t-lead">There's a place for every age.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-smile"/></svg>
-            <h3 class="t-h3" id="hm-femijet">Children</h3>
-            <p>A place where kids learn about Jesus.</p>
-            <p class="flag">[To confirm with the church]</p>
-            <div class="card-end"><a href="sherbesat.html#femijet" class="tlink" aria-describedby="hm-femijet">Learn More <span aria-hidden="true">→</span></a></div>
-          </article>
-          <article class="card">
-            <svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
-            <h3 class="t-h3" id="hm-te-rinjte">Youth</h3>
-            <p>A place where young people grow in faith and friendship.</p>
-            <p class="flag">[To confirm with the church]</p>
-            <div class="card-end"><a href="sherbesat.html#te-rinjte" class="tlink" aria-describedby="hm-te-rinjte">Learn More <span aria-hidden="true">→</span></a></div>
-          </article>
-          <article class="card">
-            <svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>
-            <h3 class="t-h3" id="hm-grate">Women</h3>
-            <p>Women encouraging one another in faith and in life.</p>
-            <p class="flag">[To confirm with the church]</p>
-            <div class="card-end"><a href="sherbesat.html#grate" class="tlink" aria-describedby="hm-grate">Learn More <span aria-hidden="true">→</span></a></div>
-          </article>
-          <article class="card">
-            <svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-people"/></svg>
-            <h3 class="t-h3" id="hm-burrat">Men</h3>
-            <p>Men strengthening one another in faith.</p>
-            <p class="flag">[To confirm with the church]</p>
-            <div class="card-end"><a href="sherbesat.html#burrat" class="tlink" aria-describedby="hm-burrat">Learn More <span aria-hidden="true">→</span></a></div>
-          </article>
-        </div>
-        <div class="sec-foot"><a href="sherbesat.html" class="btn btn-secondary">See All Ministries</a></div>
-      </div>
-    </section>
-
-    <section class="sec" aria-labelledby="msg-h">
-      <div class="wrap grid-2">
-        <div class="media-tile" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></div>
-        <div>
-          <h2 class="t-h2" id="msg-h">Latest Message</h2>
-          <p class="t-lead">Messages will be added soon.</p>
-          <p class="stream-note">[To confirm: whether the church streams its services live]</p>
-          <p style="margin-top:12px"><a href="https://www.facebook.com/profile.php?id=100082502967281" class="tlink">View on Facebook <span aria-hidden="true">→</span></a></p>
-        </div>
-      </div>
-      <div class="wrap"><p class="sec-foot"><a href="predikimet.html" class="tlink">All Messages <span aria-hidden="true">→</span></a></p></div>
-    </section>
-
-    <section class="sec alt" aria-labelledby="events-h">
-      <div class="wrap">
-        <div class="read wide">
-          <div class="sec-head">
-            <h2 class="t-h2" id="events-h">Upcoming Events</h2>
-          </div>
-          <article class="card event">
-              <div class="date-tile"><span class="d">Sunday</span><span class="t">10:00 AM</span></div>
-              <div>
-                <h3 class="t-h3">Sunday Service</h3>
-                <ul class="info">
-                  <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span class="val">Every Sunday</span></li>
-                  <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span class="val">10:00 AM</span></li>
-                  <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span class="val"><span lang="sq">Kisha Jeta Triumfale</span>, Sarandë</span></li>
-                </ul>
-                <p class="ev-text">Worship, prayer and God's Word. Usually with English translation.</p>
-                <div class="btn-row" style="margin-top:16px">
-                  <a href="planifikoni-viziten.html" class="btn btn-secondary btn-sm">More Details</a>
-                </div>
-              </div>
-            </article>
-          <div class="empty-note">
-            <p>There are no other events planned right now.</p>
-            <p><a href="https://www.facebook.com/profile.php?id=100082502967281" class="inline-link">Check back soon or follow us on Facebook.</a></p>
-          </div>
-          <p class="sec-foot"><a href="ngjarjet.html" class="tlink">See All Events <span aria-hidden="true">→</span></a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" aria-labelledby="loc-h">
+    <section class="sec" id="adresa" aria-labelledby="adresa-h">
       <div class="wrap grid-2">
         <div>
-          <h2 class="t-h2" id="loc-h">Where to Find Us</h2>
-          <div style="margin-top:28px">
-          <ul class="info">
+          <h2 class="t-h2" id="adresa-h">Where to Find Us</h2>
+          <ul class="info" style="margin-top:28px">
             <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div class="val"><span class="lbl">Address</span><br><span lang="sq">Lagjja nr. 1</span><br>Sarandë 9701, Albania</div></li>
-            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div class="val"><span class="lbl">Phone</span><br>+355 69 000 0000</div></li>
-            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><div class="val"><span class="lbl">Email</span><br>info@example.com</div></li>
           </ul>
-          </div>
-          <div style="margin-top:28px">
-          <div class="btn-row">
+          <p class="example-note"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>The address, phone and email are examples for this concept.</span></p>
+          <div class="btn-row" style="margin-top:28px">
             <a href="https://www.google.com/maps/search/?api=1&amp;query=Sarand%C3%AB%2C%20Albania" class="btn btn-primary"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Get Directions</a>
-            <a href="https://www.facebook.com/profile.php?id=100082502967281" class="btn btn-secondary">Follow Us on Facebook</a>
-          </div>
           </div>
         </div>
         <div class="map-standin" aria-hidden="true">
@@ -304,6 +146,167 @@
           <svg class="m-pin" viewBox="0 0 32 32" focusable="false"><path d="M16 30s-10-10.5-10-17a10 10 0 0 1 20 0c0 6.5-10 17-10 17z"/><circle cx="16" cy="13" r="4"/></svg>
           <span class="map-tag">[Map]</span>
           <span class="map-city">Sarandë 9701, Albania</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="pastori" aria-labelledby="pastori-h">
+      <div class="wrap">
+        <h2 class="t-h2" id="pastori-h">Our Pastor</h2>
+        <div class="pastor">
+          <div class="pastor-photo" role="img" aria-label="Placeholder for the pastor's photo. This is not a picture of him.">
+            <svg class="ic pastor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-person"/></svg>
+            <span class="pastor-photo-label">[Pastor photo placeholder]</span>
+          </div>
+          <div class="pastor-text">
+            <h3 class="t-h3 pastor-name">Elmas Shehu</h3>
+            <p class="pastor-title">Pastor | Preacher | Bachelor in Theology</p>
+            <p class="t-body">Elmas Shehu is a Christian pastor and preacher in Sarandë, Albania. He completed his Bachelor's studies in Theology at the International School of Theology and Leadership (ISTL Albania).</p>
+            <p class="t-body">He serves at the evangelical church "<span lang="sq">Jeta Triumfale</span>", where he is devoted to preaching the Word of God, forming disciples, and building a community grounded in love, faith and hope in Christ.</p>
+            <p class="t-body">His vision is to help people find life in God, walk with God, and become an active part of building the church.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="historia" aria-labelledby="historia-h">
+      <div class="wrap grid-2 center">
+        <div class="prose">
+          <h2 class="t-h2" id="historia-h">Our Story</h2>
+          <div class="ph">
+          <p class="vh">This section only has placeholder text for now. It will be replaced with the real text.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <p class="flag ph-flag" aria-hidden="true">Placeholder text — to be replaced</p>
+        </div>
+        </div>
+        <figure class="photo">
+          <div class="photo-frame crop-meal"><img src="../assets/img/shared-meal.jpg" alt="A group of people seated around a long table with food in the church hall; behind them, a banner with a red cross and an open book reading BIBLA (the Bible)." width="1200" height="1600" loading="lazy" decoding="async"></div>
+          <figcaption class="cap">Around one table</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec alt" id="besimi" aria-labelledby="besimi-h">
+      <div class="wrap">
+        <div class="read">
+          <div class="sec-head">
+            <h2 class="t-h2" id="besimi-h">Statement of Faith</h2>
+            <p class="t-lead">Below are the core points of our faith.</p>
+          </div>
+          <div class="ph">
+          <p class="vh">This section only has placeholder text for now. It will be replaced with the real text.</p>
+          <ol class="beliefs">
+            <li><h3 class="t-h3">The Bible</h3><p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
+            <li><h3 class="t-h3">God</h3><p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
+            <li><h3 class="t-h3">Jesus Christ</h3><p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
+            <li><h3 class="t-h3">Salvation</h3><p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
+          </ol>
+          <p class="flag ph-flag" aria-hidden="true">Placeholder text — to be replaced</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="vush" aria-labelledby="vush-h">
+      <div class="wrap">
+        <div class="read prose">
+          <h2 class="t-h2" id="vush-h">Who is the Evangelical Brotherhood of Albania (VUSH)?</h2>
+          <div class="ph">
+          <p class="vh">This section only has placeholder text for now. It will be replaced with the real text.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <p class="flag ph-flag" aria-hidden="true">Placeholder text — to be replaced</p>
+        </div>
+          <p class="member"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg><span>Member of the Evangelical Brotherhood of Albania (VUSH) <span class="mark" lang="en">[verify]</span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="klubi" aria-labelledby="klubi-h">
+      <div class="wrap grid-2">
+        <div class="prose">
+          <h2 class="t-h2" id="klubi-h">English Club</h2>
+          <div class="ph">
+          <p class="vh">This section only has placeholder text for now. It will be replaced with the real text.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p class="flag ph-flag" aria-hidden="true">Placeholder text — to be replaced</p>
+        </div>
+        </div>
+        <div class="times">
+          <dl>
+            <div><dt>Day</dt><dd>[Day]</dd></div>
+            <div><dt>Time</dt><dd>[Time]</dd></div>
+            <div class="wide"><dt>Place</dt><dd>[Place]</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pyetje" aria-labelledby="pyetje-h">
+      <div class="wrap">
+        <div class="read">
+          <div class="sec-head">
+            <h2 class="t-h2" id="pyetje-h">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq">
+            <details open>
+              <summary>Is there English translation?</summary>
+              <div class="answer"><p>Yes. Our services usually include English translation.</p></div>
+            </details>
+            <details>
+              <summary>What should I wear?</summary>
+              <div class="answer"><div class="ph">
+          <p class="vh">This section only has placeholder text for now. It will be replaced with the real text.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p class="flag ph-flag" aria-hidden="true">Placeholder text — to be replaced</p>
+        </div></div>
+            </details>
+            <details>
+              <summary>How long is the service?</summary>
+              <div class="answer"><div class="ph">
+          <p class="vh">This section only has placeholder text for now. It will be replaced with the real text.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p class="flag ph-flag" aria-hidden="true">Placeholder text — to be replaced</p>
+        </div></div>
+            </details>
+            <details>
+              <summary>Is there a program for kids?</summary>
+              <div class="answer"><div class="ph">
+          <p class="vh">This section only has placeholder text for now. It will be replaced with the real text.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p class="flag ph-flag" aria-hidden="true">Placeholder text — to be replaced</p>
+        </div></div>
+            </details>
+            <details>
+              <summary>Can I come if I've never been to church?</summary>
+              <div class="answer"><div class="ph">
+          <p class="vh">This section only has placeholder text for now. It will be replaced with the real text.</p>
+          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p class="flag ph-flag" aria-hidden="true">Placeholder text — to be replaced</p>
+        </div></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="kontakt" aria-labelledby="kontakt-h">
+      <div class="wrap grid-2">
+        <div>
+          <h2 class="t-h2" id="kontakt-h">Contact Us</h2>
+          <p class="t-lead">We're here for you. Write to us or give us a call.</p>
+        </div>
+        <div>
+          <ul class="info">
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div class="val"><span class="lbl">Address</span><br><span lang="sq">Lagjja nr. 1</span><br>Sarandë 9701, Albania</div></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div class="val"><span class="lbl">Phone</span><br>+355 69 000 0000</div></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><div class="val"><span class="lbl">Email</span><br>info@example.com</div></li>
+          </ul>
+          <p class="example-note"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>The address, phone and email are examples for this concept.</span></p>
+          <div class="btn-row" style="margin-top:28px">
+            <a href="https://www.facebook.com/profile.php?id=100082502967281" class="btn btn-secondary">Follow Us on Facebook</a>
+          </div>
         </div>
       </div>
     </section>
@@ -321,26 +324,10 @@
       </div>
       <div class="foot-cols">
         <div>
-          <h2>About Us</h2>
-          <p>A community of faith in Sarandë, where everyone is welcome.</p>
-        </div>
-        <div>
           <h2>Service Times</h2>
           <p class="foot-time">Sunday Service · 10:00 AM</p>
           <p class="foot-trans"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span>English translation usually available</span></p>
         </div>
-        <nav aria-label="Footer navigation">
-          <h2>Quick Links</h2>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="rreth-nesh.html">About Us</a></li>
-            <li><a href="sherbesat.html">Ministries</a></li>
-            <li><a href="predikimet.html">Sermons</a></li>
-            <li><a href="ngjarjet.html">Events</a></li>
-            <li><a href="kontakt.html">Contact</a></li>
-            <li><a href="planifikoni-viziten.html">Plan Your Visit</a></li>
-          </ul>
-        </nav>
         <div>
           <h2>Contact Us</h2>
           <address>

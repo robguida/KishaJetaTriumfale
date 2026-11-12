@@ -1,25 +1,33 @@
 // Kisha Jeta Triumfale concept site generator.
 //
-// Builds 21 static pages: 7 pages x 3 versions.
-//   site/        Tosk (standard Albanian), lang="sq"   - the default
-//   site/geg/    Gheg,                     lang="sq-x-geg"
-//   site/en/     English,                  lang="en"
+// Builds ONE scrolling page (index.html) per language version (ticket KJT-SI-004: "just the
+// information we need"). The versions come ONLY from tools/strings/languages.json (read through
+// tools/languages.js); nothing here names a language. Today: Tosk at site/ (the default, first
+// entry), Gheg at site/geg/, English at site/en/. Held versions ("published": false) are not built.
+// Versions marked "nativeReviewed": false show the unchecked-translation notice at the top of the
+// page (function reviewNote).
+//
+// The page, top to bottom: hero, worship times, address, pastor, history, statement of faith,
+// VUSH, English Club, FAQ, contact. Each is a <section> with an id; the header's "on this page"
+// menu jumps to them (SECTIONS below). Where the church has not given text yet, the body is
+// lorem ipsum with a small visible flag (function placeholder): never a made-up fact.
+//
+// Adding a language: one new strings file + one entry in languages.json, then rebuild.
 //
 // How to run (from the repo root, Node 18 or newer, no packages needed):
 //   node tools/build-site.js            -> writes into site/
 //   node tools/build-site.js <outDir>   -> writes somewhere else (for a test build)
 //
 // Where things live:
-//   tools/strings/languages.json   the three versions, their folders and switcher labels,
-//                                  and the "showConceptRibbon" switch (true = "Propozim dizajni" strip on every page;
-//                                  set false to build without it; the checks read the same flag)
-//   tools/strings/sq.json          Tosk text      (keys follow design/copy-deck.md)
-//   tools/strings/sq-x-geg.json    Gheg text      (copy deck section 19.3)
-//   tools/strings/en.json          English text
+//   tools/strings/languages.json   the versions (code, folder, own-language name, strings file,
+//                                  optional textDir "rtl"), in dropdown order; field list in
+//                                  tools/languages.js. Also the "showConceptRibbon" switch (true =
+//                                  "Propozim dizajni" strip on every page; the checks read the same flag)
+//   tools/strings/<file>.json      one text file per version (keys follow design/copy-deck.md)
 // Copy edits go in the JSON files only; then re-run this script.
-// The build is all-or-nothing on purpose: every page is rendered in memory first. If any Tosk or
-// English key is missing, ALL missing keys are listed, the exit code is 1 and no file is written.
-// Gheg keys not supplied yet show as "[AL needed: key]" and are listed at the end (not fatal).
+// The build is all-or-nothing on purpose: every page is rendered in memory first. If ANY published
+// strings file is missing a key, every missing key is listed with its file, the exit code is 1 and
+// no file is written. (No placeholder fallback: a half-translated page never ships.)
 // site/assets/ (style.css, site.js, img/) is hand-maintained and is not written by this script.
 //
 // Checks (run after a build):
@@ -29,25 +37,57 @@
 const fs = require('fs');
 const path = require('path');
 const REPO = path.resolve(__dirname, '..');
-const OUT = path.resolve(process.argv[2] || path.join(REPO, 'site'));
-const STR = path.join(__dirname, 'strings');
+const SITE_DIR = path.join(REPO, 'site');
+const OUT = path.resolve(process.argv[2] || SITE_DIR);
+// Safety: the build deletes folders and pages inside OUT, so OUT must be this repo's site/ or look
+// like a site build root (missing, empty, or already holding a generated index.html). Anything else
+// (another project's folder, the repo root, a drive) is refused before a single file is touched.
+function looksLikeBuildRoot(d) {
+  try {
+    if (!fs.existsSync(d)) return true;
+    if (!fs.statSync(d).isDirectory()) return false;
+    if (fs.readdirSync(d).length === 0) return true;
+    const idx = path.join(d, 'index.html');
+    if (!fs.existsSync(idx)) return false;
+    const head = fs.readFileSync(idx, 'utf8');
+    return /^<!doctype html>/i.test(head) && head.includes('<main id="main"');
+  } catch (_) { return false; }
+}
+if (OUT !== SITE_DIR && !looksLikeBuildRoot(OUT)) {
+  console.error(`BUILD REFUSED: ${OUT} is not this repo's site/ folder and does not look like a site build root (empty, new, or holding a generated index.html). Nothing was touched.`);
+  process.exit(1);
+}
 
 const FB = 'https://www.facebook.com/profile.php?id=100082502967281';
 // General map search for the town only (no pin, no embed, no script). Copy deck 18.4.4.
 const MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=Sarand%C3%AB%2C%20Albania';
-const FONTS = 'https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap';
+// Oswald and Cormorant Garamond have no Greek letters. Fira Sans Extra Condensed (next to Oswald) and
+// EB Garamond (next to Cormorant) sit second in those font stacks in style.css: the browser uses them
+// only for letters the first font lacks (Greek), so Latin and Cyrillic pages never download them.
+// Source Sans 3 covers Latin, Greek and Cyrillic itself.
 
-// ---------- Strings: one JSON file per version (keys starting with "_" are notes) ----------
-const CONFIG = JSON.parse(fs.readFileSync(path.join(STR, 'languages.json'), 'utf8'));
-const VERSIONS = CONFIG.versions;
-const SHOW_RIBBON = CONFIG.showConceptRibbon !== false;   // concept ribbon switch (default on)
-const STRINGS = {};
-for (const v of VERSIONS) STRINGS[v.code] = JSON.parse(fs.readFileSync(path.join(STR, v.strings), 'utf8'));
-const TOSK = VERSIONS[0];
+// ---------- Versions and strings: one JSON file per version (keys starting with "_" are notes) ----------
+const { loadOrExit, baseLang } = require('./languages');
+const LANGS = loadOrExit('BUILD FAILED');
+const VERSIONS = LANGS.versions;
+const SHOW_RIBBON = LANGS.showConceptRibbon;               // concept ribbon switch (default on)
+const STRINGS = LANGS.strings;
+// Fallback font families are requested only when a published version needs them: EB Garamond for Greek,
+// Fira Sans Extra Condensed for Greek and Cyrillic (Serbian is Latin script here, so only mk).
+const needs = c => VERSIONS.some(v => baseLang(v.code) === c);
+const FONTS = 'https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700'
+  + (needs('el') || needs('mk') ? '&family=Fira+Sans+Extra+Condensed:wght@500;600;700' : '')
+  + '&family=Source+Sans+3:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500'
+  + (needs('el') ? '&family=EB+Garamond:ital,wght@1,500' : '')
+  + '&display=swap';
+const DEFAULT = LANGS.defaultVersion;                      // first entry, built at the site root
+const BYCODE = Object.fromEntries(VERSIONS.map(v => [v.code, v]));
+const rtlAttr = v => LANGS.isRtl(v) ? ' dir="rtl"' : '';
 
 // ---------- Photos (copies in site/assets/img; originals in design/ untouched). ----------
 // Alt text and captions are strings photoN.alt / photoN.caption (copy deck 18.6 numbering, 19.3.13).
-// gifts is always shown cropped (man out of frame), so photo6.alt is the cropped alt text (18.6.6.c).
+// The one-page site uses two: the bay (hero banner) and the shared meal (beside the history text).
+// The other four stay listed (files, crops and reviewed alt text kept) so one can be swapped in.
 const IMG = {
   bay: { n: 1, file: 'sarande-bay.jpg', w: 1280, h: 1280 },
   beach: { n: 2, file: 'beach-group.jpg', w: 2048, h: 2048 },
@@ -57,75 +97,87 @@ const IMG = {
   gifts: { n: 6, file: 'gift-boxes.jpg', w: 2048, h: 1536 },
 };
 
-// ---------- Pages ----------
-const PAGES = [
-  { id: 'home', file: 'index.html', nav: 'nav.home', title: 'title.home', meta: 'meta.home' },
-  { id: 'about', file: 'rreth-nesh.html', nav: 'nav.about', title: 'title.about', meta: 'meta.about' },
-  { id: 'ministries', file: 'sherbesat.html', nav: 'nav.ministries', title: 'title.ministries', meta: 'meta.ministries' },
-  { id: 'sermons', file: 'predikimet.html', nav: 'nav.sermons', title: 'title.sermons', meta: 'meta.sermons' },
-  { id: 'events', file: 'ngjarjet.html', nav: 'nav.events', title: 'title.events', meta: 'meta.events' },
-  { id: 'contact', file: 'kontakt.html', nav: 'nav.contact', title: 'title.contact', meta: 'meta.contact' },
-  { id: 'visit', file: 'planifikoni-viziten.html', nav: null, title: 'title.visit', meta: 'meta.visit' },
+// ---------- The page ----------
+// One page per version. Its sections, in page order, with the "on this page" menu label for each.
+// The ids are the anchor names (#oraret ...): the same in every language. The checks list the same ids.
+const PAGE = { file: 'index.html', title: 'title.home', meta: 'meta.home' };
+const SECTIONS = [
+  { id: 'oraret', jump: 'jump.times' },
+  { id: 'adresa', jump: 'jump.where' },
+  { id: 'pastori', jump: 'jump.pastor' },
+  { id: 'historia', jump: 'jump.history' },
+  { id: 'besimi', jump: 'jump.faith' },
+  { id: 'vush', jump: 'jump.vush' },
+  { id: 'klubi', jump: 'jump.club' },
+  { id: 'pyetje', jump: 'jump.faq' },
+  { id: 'kontakt', jump: 'jump.contact' },
 ];
-const NAV = ['home', 'about', 'ministries', 'sermons', 'events', 'contact'].map(id => PAGES.find(p => p.id === id));
-const VISIT = PAGES.find(p => p.id === 'visit');
+// Pages retired by KJT-SI-004. After a good build these exact files are deleted from every
+// PUBLISHED version folder, so no stale inner page is left behind. Only these names; nothing else.
+const RETIRED = ['rreth-nesh.html', 'sherbesat.html', 'predikimet.html', 'ngjarjet.html', 'kontakt.html', 'planifikoni-viziten.html'];
 
-// Gheg keys the deck has not supplied yet are shown as "[AL needed: key]" and listed at the end.
-const AL_NEEDED = new Set();
-// Missing Tosk / English keys are collected here (never thrown mid-build); see the end of the file.
+// Missing keys (any version) are collected here, never thrown mid-build; see the end of the file.
 const MISSING = [];
 const RENDERED = [];            // { dir, file, html }: nothing is written until every page rendered cleanly
-let CUR_PAGE = '';
 function lookup(code, k) {
   const T = STRINGS[code];
   if (typeof T[k] === 'string') return T[k];
-  if (code === 'sq-x-geg') { AL_NEEDED.add(k); return `[AL needed: ${k}]`; }
-  MISSING.push({ lang: code, key: k, page: CUR_PAGE });
+  MISSING.push({ lang: code, file: BYCODE[code].strings, key: k });
   return `[MISSING: ${k}]`;
 }
 
 function build(version) {
   const lang = version.code;
-  const S = STRINGS[lang];
-  const EN = lang === 'en';
-  const GEG = lang === 'sq-x-geg';
-  const DIR = version.dir;          // '' for the root (Tosk) version
+  // OTHER: this version is not in the default version's language (English today; any later
+  // non-Albanian language too). Albanian names on its pages are tagged with the default lang, and
+  // the Albanian church name and address on the page are tagged with the default lang (no translation band).
+  const OTHER = baseLang(lang) !== baseLang(DEFAULT.code);
+  const DLANG = DEFAULT.code;
+  const DIR = version.dir;          // '' for the root (default) version
   const UP = DIR ? '../' : '';      // from this version's folder back to site/
   const raw = k => lookup(lang, k);
-  // a(): plain text for attributes.  h(): body HTML (church name tagged lang="sq" on EN pages).
+  // a(): plain text for attributes.  h(): body HTML (church name tagged with the default lang on OTHER pages).
   const esc = s => s.replace(/&(?![a-z#0-9]+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const a = k => esc(raw(k));
   const h = k => {
     let s = raw(k).replace(/&(?![a-z#0-9]+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    if (EN) s = s.replace(/Kisha Jeta Triumfale/g, '<span lang="sq">Kisha Jeta Triumfale</span>');
+    if (OTHER) s = s.replace(/Kisha Jeta Triumfale/g, `<span lang="${DLANG}">Kisha Jeta Triumfale</span>`)
+      .replace(/(?<!Kisha )Jeta Triumfale/g, `<span lang="${DLANG}">Jeta Triumfale</span>`);
     return s;
   };
   const assets = UP + 'assets/';
-  // Relative link from this version's folder to the same page in version v (opens from disk).
-  const hrefFor = (v, page) => v.dir === DIR ? page.file : UP + (v.dir ? v.dir + '/' : '') + page.file;
-  const ARROW = '<span aria-hidden="true">→</span>';
-  const flag = () => `<p class="flag">${h('flag.confirm')}</p>`;
+  // Relative link from this version's folder to the page in version v (opens from disk).
+  const hrefFor = v => v.dir === DIR ? PAGE.file : UP + (v.dir ? v.dir + '/' : '') + PAGE.file;
   const verify = '<span class="mark" lang="en">[verify]</span>';   // always English, even inside a lang="sq" line
   const ic = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
-  const linkTo = id => PAGES.find(p => p.id === id).file;
-  // Example street: Albanian on both languages (18.4.1.c)
-  const street = () => EN ? `<span lang="sq">${h('loc.address')}</span>` : h('loc.address');
+  // Example street: Albanian in every version (18.4.1.c)
+  const street = () => OTHER ? `<span lang="${DLANG}">${h('loc.address')}</span>` : h('loc.address');
 
   // <img>: local copy only, alt from the deck, intrinsic width/height.
-  //   eager: home hero (fetchpriority high).  banner: inner-page banner, above the fold (loading="eager").
-  //   Everything else is lazy.
-  function img(key, { cls = '', eager = false, banner = false } = {}) {
+  //   eager: the hero (fetchpriority high). Everything else is lazy.
+  function img(key, { cls = '', eager = false } = {}) {
     const p = IMG[key];
-    const load = eager ? ' fetchpriority="high"' : banner ? ' loading="eager"' : ' loading="lazy"';
+    const load = eager ? ' fetchpriority="high"' : ' loading="lazy"';
     return `<img src="${assets}img/${p.file}" alt="${a('photo' + p.n + '.alt')}" width="${p.w}" height="${p.h}"${load} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
   }
   // Treatment C (natural): fixed-ratio frame, CSS crop box per photo, caption below.
   function photo(key, crop) {
     const capKey = 'photo' + IMG[key].n + '.caption';
     return `<figure class="photo">
-            <div class="photo-frame crop-${crop}">${img(key)}</div>
-            <figcaption class="cap">${h(capKey)}</figcaption>
-          </figure>`;
+          <div class="photo-frame crop-${crop}">${img(key)}</div>
+          <figcaption class="cap">${h(capKey)}</figcaption>
+        </figure>`;
+  }
+
+  // Placeholder text (no real text yet). The lorem is hidden from screen readers (an Albanian voice
+  // reading Latin is noise); they hear ph.sr_note instead. Sighted readers see the lorem plus the
+  // small ph.flag, so nobody takes it for church fact. Lorem never names people, dates or places.
+  function placeholder(keys = ['ph.lorem1', 'ph.lorem2']) {
+    return `<div class="ph">
+          <p class="vh">${h('ph.sr_note')}</p>
+${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k)}</p>`).join('\n')}
+          <p class="flag ph-flag" aria-hidden="true">${h('ph.flag')}</p>
+        </div>`;
   }
 
   function sprite() {
@@ -148,23 +200,15 @@ function build(version) {
         <path d="M51 88 Q68 81 88 85 L88 108 Q68 104 51 111 Z"/>
       </g>
     </symbol>
-    <symbol id="i-hand" viewBox="0 0 32 32"><path d="M10 18V8.5a1.75 1.75 0 0 1 3.5 0V15M13.5 15V6.5a1.75 1.75 0 0 1 3.5 0V15M17 15V7.5a1.75 1.75 0 0 1 3.5 0V16M20.5 16v-4.5a1.75 1.75 0 0 1 3.5 0V20c0 5.5-3.5 9-8.5 9h-1c-3 0-5-1.5-6.5-4l-3.6-6.2a1.8 1.8 0 0 1 3-2L10 19.5"/></symbol>
-    <symbol id="i-music" viewBox="0 0 32 32"><path d="M12 23V8l14-3v15"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="20" r="3"/></symbol>
-    <symbol id="i-smile" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M12 13v1M20 13v1M11 19c1.5 2.5 3 3.5 5 3.5s3.5-1 5-3.5"/></symbol>
-    <symbol id="i-people" viewBox="0 0 32 32"><circle cx="12" cy="11" r="4"/><path d="M5 26c0-4.5 3-7.5 7-7.5s7 3 7 7.5"/><circle cx="22" cy="12" r="3.5"/><path d="M19.5 18.6c.8-.4 1.6-.6 2.5-.6 3.5 0 6 2.7 6 7"/></symbol>
-    <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 4l3.5 8 8.5.8-6.5 5.7 2 8.5-7.5-4.5-7.5 4.5 2-8.5L4 12.8l8.5-.8z"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 27s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 14c0 6.8-10 13-10 13z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 32 32"><path d="M16 9c-3-2-7-2.5-11-2v17c4-.5 8 0 11 2 3-2 7-2.5 11-2V7c-4-.5-8 0-11 2zM16 9v17"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 32 32"><path d="M6 8h20v18H6zM6 13h20M11 5v5M21 5v5"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 10v6l4 3"/></symbol>
     <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 28s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z"/><circle cx="16" cy="14" r="3"/></symbol>
     <symbol id="i-phone" viewBox="0 0 32 32"><path d="M9 5h5l2 6-3 2a14 14 0 0 0 6 6l2-3 6 2v5a2 2 0 0 1-2 2C14 25 7 18 7 7a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 32 32"><path d="M5 8h22v16H5zM5 9l11 8 11-8"/></symbol>
     <symbol id="i-info" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 15v7M16 10.5v.5"/></symbol>
     <symbol id="i-up" viewBox="0 0 32 32"><path d="M16 26V7M8 15l8-8 8 8"/></symbol>
     <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3 3.2 4.5 7 4.5 11S19 23.8 16 27M16 5c-3 3.2-4.5 7-4.5 11S13 23.8 16 27"/></symbol>
-    <symbol id="i-play" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M13 10.5v11l9-5.5z"/></symbol>
     <symbol id="i-cross" viewBox="0 0 32 32"><path d="M16 4v24M9 11h14"/></symbol>
+    <!-- Neutral person outline for the pastor photo stand-in: no face, no initials. -->
+    <symbol id="i-person" viewBox="0 0 32 32"><circle cx="16" cy="11" r="5.5"/><path d="M5.5 28c0-6.2 4.7-10.5 10.5-10.5S26.5 21.8 26.5 28"/></symbol>
   </defs>
 </svg>`;
   }
@@ -178,69 +222,88 @@ function build(version) {
   </section>`;
   }
 
-  // Switcher (copy deck 19.2): TOSK · GEG · EN, same order on every version. Short label visible in
-  // the header; full label (in its own language) shown in the phone menu and read by screen readers.
-  // Every link goes to the SAME page in the other version.
-  function langSwitch(page) {
-    // The accessible name starts with the visible label (WCAG 2.5.3): "TOSK, Shqip · toskërisht".
-    const links = VERSIONS.map(v => `<a href="${hrefFor(v, page)}" lang="${v.code}" hreflang="${v.code}" aria-label="${esc(v.short + ', ' + v.full)}"${v.code === lang ? ' aria-current="true"' : ''}><span class="lang-short" aria-hidden="true">${v.short}</span><span class="lang-full">${esc(v.full)}</span></a>`);
-    return `<div class="lang" role="group" aria-label="${a('lang.group_label')}">
-            ${links.join('\n            <span class="sep" aria-hidden="true">·</span>\n            ')}
-          </div>`;
+  // Unchecked-translation notice (KJT-GL-003): only on versions with "nativeReviewed": false in
+  // languages.json. First thing in <main>. Strings review.notice + review.link (required only in
+  // those versions' files). The link goes to the page in the default version; hreflang names the
+  // default language. (No lang="" on the link: its words are in this page's language.)
+  function reviewNote() {
+    if (LANGS.isReviewed(version)) return '';
+    return `<div class="review-note" role="note" data-review-note>
+      <div class="wrap">
+        ${ic('info', 'ic ic-sm')}
+        <p>${h('review.notice')} <a href="${hrefFor(DEFAULT)}" hreflang="${DLANG}" class="inline-link">${h('review.link')}</a></p>
+      </div>
+    </div>
+`;
   }
 
-  function header(page) {
-    const items = NAV.map(p => `<li><a href="${p.file}"${p.id === page.id ? ' aria-current="page"' : ''}>${h(p.nav)}</a></li>`).join('\n              ');
+  // Language dropdown (KJT-GL-003): one <details> disclosure, the same in every version.
+  //   - Button (summary): globe, the word for "Language" (visible in the phone menu, visually hidden
+  //     in the wide header) and the current language's own name. Accessible name, e.g.
+  //     "Gjuha: Shqip · toskërisht" / "Language: English"; it contains the visible text (WCAG 2.5.3).
+  //   - List: one real link per version, in languages.json order, each to that version's page,
+  //     named in its own language (lang + hreflang, dir="rtl" if needed). The current one
+  //     has aria-current="true" and a visible check mark.
+  //   - Works with no JS (native <details>). site.js adds: Escape closes and returns focus to the
+  //     button, a click outside closes, tabbing out of the list closes.
+  function langSwitch() {
+    const items = VERSIONS.map(v => `<li><a href="${hrefFor(v)}" lang="${v.code}" hreflang="${v.code}"${rtlAttr(v)}${v.code === lang ? ' aria-current="true"' : ''}><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">${esc(v.full)}</span></a></li>`);
+    return `<details class="lang" data-lang-menu>
+            <summary class="lang-btn">${ic('globe', 'ic lang-globe')}<span class="lang-word">${h('lang.label')}:</span> <span class="lang-cur" lang="${lang}"${rtlAttr(version)}>${esc(version.full)}</span><svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></summary>
+            <ul class="lang-list" id="lang-list" aria-label="${a('lang.group_label')}">
+              ${items.join('\n              ')}
+            </ul>
+          </details>`;
+  }
+
+  // Header: church name, language dropdown, and the "on this page" jump menu (in-page anchors).
+  // Wide screens: name + language on the first row, the jump menu on a second row.
+  // Below 1100px the language button and then the jump menu sit in the sheet behind the menu button.
+  // The language dropdown comes BEFORE the jump menu in the source: that is the visual order on
+  // wide screens, and in the phone sheet tabbing past the last language lands on a jump link
+  // (the page behind the open sheet is inert, so nothing after the sheet can take focus).
+  function header() {
+    const items = SECTIONS.map(s => `<li><a href="#${s.id}">${h(s.jump)}</a></li>`).join('\n              ');
     return `<header class="site-header" id="top">
     <div class="bar">
-      <a href="index.html" class="brand"><svg class="em" width="37" height="44" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#em"/></svg><span class="wm"${EN ? ' lang="sq"' : ''}><span class="wm-a">Kisha Jeta Triumfale</span><span class="wm-b">Sarandë</span></span></a>
+      <a href="${PAGE.file}" class="brand"><svg class="em" width="37" height="44" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#em"/></svg><span class="wm"${OTHER ? ` lang="${DLANG}"` : ''}><span class="wm-a">Kisha Jeta Triumfale</span><span class="wm-b">Sarandë</span></span></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="${a('header.menu_btn')}">
         <svg class="i-open" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
         <svg class="i-close" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M6 6l14 14M20 6L6 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
       </button>
       <div class="site-menu" id="site-menu">
-        <nav aria-label="${a('nav.aria_main')}">
+        <div class="bar-end">
+          ${langSwitch()}
+        </div>
+        <nav class="jump" aria-labelledby="jump-label">
+          <p class="jump-label" id="jump-label">${h('jump.label')}</p>
           <ul class="nav-list">
               ${items}
           </ul>
         </nav>
-        <div class="bar-end">
-          ${langSwitch(page)}
-          <a href="${VISIT.file}" class="btn btn-primary btn-sm"${page.id === 'visit' ? ' aria-current="page"' : ''}>${h('header.btn')}</a>
-        </div>
       </div>
     </div>
   </header>`;
   }
 
+  // Footer, kept short: service time, example contact data, Facebook.
   function footer() {
-    const links = NAV.concat([VISIT]).map(p => `<li><a href="${p.file}">${h(p.nav || 'header.btn')}</a></li>`).join('\n            ');
     return `<footer class="site-footer on-black">
     <div class="wrap">
       <div class="foot-brand">
         <svg class="em" width="53" height="64" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#em"/></svg>
         <div class="txt">
-          <p class="wm1"${EN ? ' lang="sq"' : ''}>Kisha Jeta Triumfale</p>
-          <p class="wm2"${EN ? ' lang="sq"' : ''}>Sarandë</p>
+          <p class="wm1"${OTHER ? ` lang="${DLANG}"` : ''}>Kisha Jeta Triumfale</p>
+          <p class="wm2"${OTHER ? ` lang="${DLANG}"` : ''}>Sarandë</p>
           <p class="tagline">${h('footer.tagline')}</p>
         </div>
       </div>
       <div class="foot-cols">
         <div>
-          <h2>${h('footer.col_about')}</h2>
-          <p>${h('footer.about_text')}</p>
-        </div>
-        <div>
           <h2>${h('footer.col_times')}</h2>
           <p class="foot-time">${h('footer.times_line')}</p>
           <p class="foot-trans">${ic('globe', 'ic ic-sm')}<span>${h('trans.short')}</span></p>
         </div>
-        <nav aria-label="${a('nav.aria_footer')}">
-          <h2>${h('footer.col_links')}</h2>
-          <ul>
-            ${links}
-          </ul>
-        </nav>
         <div>
           <h2>${h('footer.col_contact')}</h2>
           <address>
@@ -265,35 +328,6 @@ function build(version) {
   </footer>`;
   }
 
-  // Inner-page banner: Treatment A (grayscale photo + dark shade of 65% or more under the text).
-  function banner(titleKey, subKey, photoKey, pos) {
-    return `<section class="page-banner on-black" aria-labelledby="page-title">
-      <div class="banner-media fx-a-photo">${img(photoKey, { cls: 'pos-' + pos, banner: true })}</div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="banner-inner">
-        <nav class="crumb" aria-label="${a('crumb.aria')}">
-          <ol>
-            <li><a href="index.html">${h('crumb.home')}</a><span aria-hidden="true">/</span></li>
-            <li><span aria-current="page">${h(titleKey)}</span></li>
-          </ol>
-        </nav>
-        <h1 id="page-title">${h(titleKey)}</h1>
-        <div class="rule" aria-hidden="true"></div>
-        <p class="subline">${h(subKey)}</p>
-      </div>
-    </section>`;
-  }
-
-  function cta(headKey, textKey, btnKey, href) {
-    return `<section class="cta-band on-black" aria-labelledby="cta-h">
-      <div class="wrap">
-        <h2 class="t-h2" id="cta-h">${h(headKey)}</h2>
-        <p>${h(textKey)}</p>
-        <a href="${href}" class="btn btn-primary">${h(btnKey)}</a>
-      </div>
-    </section>`;
-  }
-
   function timesCard() {
     return `<div class="times">
           <p class="t-h3">${h('service.name')}</p>
@@ -305,40 +339,7 @@ function build(version) {
         </div>`;
   }
 
-  // Translation callout: AL pages pv.trans.*, EN pages en.trans.* (copy deck 18.2)
-  function transCallout(id) {
-    return `<aside class="trans-callout" aria-labelledby="${id}">
-          ${ic('globe', 'ic ic-lg')}
-          <div>
-            <h3 class="t-h3" id="${id}">${h('trans.callout.heading')}</h3>
-            <p>${h('trans.callout.text')}</p>
-          </div>
-        </aside>`;
-  }
-
-  function visitCards(headingTag) {
-    const cards = [['hand', 1], ['music', 2], ['smile', 3]];
-    return `<div class="cards">
-${cards.map(([icn, i]) => `          <article class="card">
-            ${ic(icn)}
-            <${headingTag} class="t-h3">${h(`visit.card${i}.title`)}</${headingTag}>
-            <p>${h(`visit.card${i}.text`)}</p>${i === 3 ? '\n            ' + flag() : ''}
-          </article>`).join('\n')}
-        </div>`;
-  }
-
-  function contactInfoList() {
-    return `<ul class="info">
-            <li>${ic('pin')}<div class="val"><span class="lbl">${h('loc.label_address')}</span><br>${street()}<br>${h('loc.city')}</div></li>
-            <li>${ic('phone')}<div class="val"><span class="lbl">${h('loc.label_phone')}</span><br>${h('loc.phone')}</div></li>
-            <li>${ic('mail')}<div class="val"><span class="lbl">${h('loc.label_email')}</span><br>${h('loc.email')}</div></li>
-          </ul>`;
-  }
-
-  const directionsBtns = () => `<div class="btn-row">
-            <a href="${MAPS}" class="btn btn-primary">${ic('pin', 'ic ic-sm')}${h('loc.btn_directions')}</a>
-            <a href="${FB}" class="btn btn-secondary">${h('loc.btn_facebook')}</a>
-          </div>`;
+  const exampleNote = () => `<p class="example-note">${ic('info', 'ic ic-sm')}<span>${h('contact.example_note')}</span></p>`;
 
   // Static map stand-in: drawn shapes only, no map script, no embed, no pin on a real place.
   function mapStandIn() {
@@ -356,56 +357,14 @@ ${cards.map(([icn, i]) => `          <article class="card">
         </div>`;
   }
 
-  function eventCard(headTag = 'h3') {
-    return `<article class="card event">
-              <div class="date-tile"><span class="d">${h('service.day')}</span><span class="t">${h('service.time')}</span></div>
-              <div>
-                <${headTag} class="t-h3">${h('events.sunday.name')}</${headTag}>
-                <ul class="info">
-                  <li>${ic('calendar')}<span class="val">${h('events.sunday.date')}</span></li>
-                  <li>${ic('clock')}<span class="val">${h('events.sunday.time')}</span></li>
-                  <li>${ic('pin')}<span class="val">${h('events.sunday.place')}</span></li>
-                </ul>
-                <p class="ev-text">${h('events.sunday.text')}</p>
-                <div class="btn-row" style="margin-top:16px">
-                  <a href="${VISIT.file}" class="btn btn-secondary btn-sm">${h('events.btn_details')}</a>
-                </div>
-              </div>
-            </article>`;
-  }
-  const eventsEmpty = () => `<div class="empty-note">
-            <p>${h('events.empty')}</p>
-            <p><a href="${FB}" class="inline-link">${h('events.empty_more')}</a></p>
-          </div>`;
+  // A labelled section: <section id> + its h2 (aria-labelledby). alt = the warm background.
+  const sec = (id, alt, inner) => `<section class="sec${alt ? ' alt' : ''}" id="${id}" aria-labelledby="${id}-h">
+${inner}
+    </section>`;
+  const h2 = (id, key) => `<h2 class="t-h2" id="${id}-h">${h(key)}</h2>`;
 
-  function latestMessage(headId) {
-    return `<div class="wrap grid-2">
-        <div class="media-tile" aria-hidden="true">${ic('play', 'ic ic-xl')}</div>
-        <div>
-          <h2 class="t-h2" id="${headId}">${h('msg.heading')}</h2>
-          <p class="t-lead">${h('sermons.empty')}</p>
-          <p class="stream-note">${h('sermons.stream_note')}</p>
-          <p style="margin-top:12px"><a href="${FB}" class="tlink">${h('sermons.facebook')} ${ARROW}</a></p>
-        </div>
-      </div>`;
-  }
-
-  // Leader / ministry "sign tile" (no person photo: no names or faces are claimed)
-  const signTile = icon => `<div class="sign-tile" aria-hidden="true">${ic(icon, 'ic ic-xl')}</div>`;
-
-  const MIN = [
-    { id: 'femijet', icon: 'smile', photo: ['kids', 'kids'] },
-    { id: 'te-rinjte', icon: 'star' },
-    { id: 'grate', icon: 'heart' },
-    { id: 'burrat', icon: 'people' },
-    { id: 'lutja', icon: 'hand' },
-    { id: 'studimi-biblik', icon: 'book' },
-  ];
-
-  // ---------- page bodies ----------
-  const body = {};
-
-  body.home = () => `<section class="hero on-black" aria-labelledby="page-title">
+  // ---------- page body ----------
+  const body = () => `<section class="hero on-black" id="ballina" aria-labelledby="page-title">
       <div class="hero-media fx-a-photo">${img('bay', { cls: 'pos-bay', eager: true })}</div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-inner">
@@ -417,336 +376,100 @@ ${cards.map(([icn, i]) => `          <article class="card">
           <p class="time">${h('hero.time_line')}</p>
           <p class="trans-line">${ic('globe', 'ic ic-sm')}<span>${h('trans.short')}</span></p>
           <div class="btn-row">
-            <a href="${VISIT.file}" class="btn btn-primary">${h('hero.btn_primary')}</a>
-            <a href="${linkTo('about')}" class="btn btn-secondary">${h('hero.btn_secondary')}</a>
+            <a href="#oraret" class="btn btn-primary">${h('hero.btn_primary')}</a>
+            <a href="#historia" class="btn btn-secondary">${h('hero.btn_secondary')}</a>
           </div>
         </div>
       </div>
     </section>
-${EN ? `
-    <div class="en-band">
-      <div class="wrap">
-        ${ic('globe', 'ic ic-lg')}
-        <p><strong>${h('en.trans.banner.lead')}</strong> ${h('en.trans.banner.rest')}</p>
-        <a href="${VISIT.file}" class="tlink">${h('visit.btn')} ${ARROW}</a>
-      </div>
-    </div>
-` : ''}
-    <div class="tagline-band">
-      <div class="wrap">
-        <div class="rule" aria-hidden="true"></div>
-        <p class="line" lang="sq">${esc(lookup(TOSK.code, 'sign.tagline'))} ${verify}</p>${EN ? `\n        <p class="trans">${h('sign.tagline')}</p>` : ''}
-      </div>
-    </div>
-
-    <section class="sec" aria-labelledby="welcome-h">
-      <div class="wrap grid-2 center">
+    ${sec('oraret', true, `      <div class="wrap grid-2">
         <div>
-          <h2 class="t-h2" id="welcome-h">${h('welcome.heading')}</h2>
-          <p class="t-body" style="margin-top:24px">${h('welcome.body')}</p>
-          <p style="margin-top:12px"><a href="${linkTo('about')}" class="tlink">${h('welcome.link')} ${ARROW}</a></p>
-          <blockquote class="verse"${GEG ? ' lang="sq"' : ''} style="margin-top:32px">
-            <p class="t-verse">${h('verse.welcome')}</p>
-            <cite class="t-ref">${h('verse.welcome.ref')}</cite>
-          </blockquote>
-        </div>
-        ${photo('beach', 'beach')}
-      </div>
-    </section>
-
-    <section class="sec alt" aria-labelledby="times-h">
-      <div class="wrap grid-2">
-        <div>
-          <h2 class="t-h2" id="times-h">${h('service.heading')}</h2>
-          <p class="t-lead when">${h('service.when_text')}</p>
-          <p class="t-body" style="margin-top:12px">${h('trans.full')}</p>
+          ${h2('oraret', 'service.heading')}
         </div>
         ${timesCard()}
-      </div>
-    </section>
+      </div>`)}
 
-    <section class="sec" aria-labelledby="visit-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="t-eyebrow">${h('visit.subheading')}</p>
-          <h2 class="t-h2" id="visit-h">${h('visit.heading')}</h2>
-        </div>
-        ${visitCards('h3')}
-        <div class="sec-foot"><a href="${VISIT.file}" class="btn btn-primary">${h('visit.btn')}</a></div>
-      </div>
-    </section>
-
-    <section class="sec alt" aria-labelledby="min-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="t-h2" id="min-h">${h('min.heading')}</h2>
-          <p class="t-lead">${h('min.subheading')}</p>
-        </div>
-        <div class="cards">
-${MIN.slice(0, 4).map((m, i) => `          <article class="card">
-            ${ic(m.icon)}
-            <h3 class="t-h3" id="hm-${m.id}">${h(`min.p.card${i + 1}.title`)}</h3>
-            <p>${h(`min.p.card${i + 1}.text`)}</p>
-            ${flag()}
-            <div class="card-end"><a href="${linkTo('ministries')}#${m.id}" class="tlink" aria-describedby="hm-${m.id}">${h('min.link')} ${ARROW}</a></div>
-          </article>`).join('\n')}
-        </div>
-        <div class="sec-foot"><a href="${linkTo('ministries')}" class="btn btn-secondary">${h('home.min.link_all')}</a></div>
-      </div>
-    </section>
-
-    <section class="sec" aria-labelledby="msg-h">
-      ${latestMessage('msg-h')}
-      <div class="wrap"><p class="sec-foot"><a href="${linkTo('sermons')}" class="tlink">${h('msg.link_all')} ${ARROW}</a></p></div>
-    </section>
-
-    <section class="sec alt" aria-labelledby="events-h">
-      <div class="wrap">
-        <div class="read wide">
-          <div class="sec-head">
-            <h2 class="t-h2" id="events-h">${h('events.heading')}</h2>
-          </div>
-          ${eventCard()}
-          ${eventsEmpty()}
-          <p class="sec-foot"><a href="${linkTo('events')}" class="tlink">${h('events.link_all')} ${ARROW}</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" aria-labelledby="loc-h">
-      <div class="wrap grid-2">
+    ${sec('adresa', false, `      <div class="wrap grid-2">
         <div>
-          <h2 class="t-h2" id="loc-h">${h('loc.heading')}</h2>
-          <div style="margin-top:28px">
-          ${contactInfoList()}
-          </div>
-          <div style="margin-top:28px">
-          ${directionsBtns()}
+          ${h2('adresa', 'loc.heading')}
+          <ul class="info" style="margin-top:28px">
+            <li>${ic('pin')}<div class="val"><span class="lbl">${h('loc.label_address')}</span><br>${street()}<br>${h('loc.city')}</div></li>
+          </ul>
+          ${exampleNote()}
+          <div class="btn-row" style="margin-top:28px">
+            <a href="${MAPS}" class="btn btn-primary">${ic('pin', 'ic ic-sm')}${h('loc.btn_directions')}</a>
           </div>
         </div>
         ${mapStandIn()}
-      </div>
-    </section>`;
+      </div>`)}
 
-  body.about = () => `${banner('about.title', 'about.subtitle', 'baptism', 'baptism')}
+    ${sec('pastori', true, `      <div class="wrap">
+        ${h2('pastori', 'pastor.heading')}
+        <div class="pastor">
+          <div class="pastor-photo" role="img" aria-label="${a('pastor.photo.alt')}">
+            ${ic('person', 'ic pastor-icon')}
+            <span class="pastor-photo-label">${h('pastor.photo.label')}</span>
+          </div>
+          <div class="pastor-text">
+            <h3 class="t-h3 pastor-name">${h('pastor.name')}</h3>
+            <p class="pastor-title">${h('pastor.title')}</p>
+            <p class="t-body">${h('pastor.bio1')}</p>
+            <p class="t-body">${h('pastor.bio2')}</p>
+            <p class="t-body">${h('pastor.bio3')}</p>
+          </div>
+        </div>
+      </div>`)}
 
-    <section class="sec" aria-labelledby="story-h">
-      <div class="wrap grid-2 center">
+    ${sec('historia', false, `      <div class="wrap grid-2 center">
         <div class="prose">
-          <h2 class="t-h2" id="story-h">${h('about.story.heading')}</h2>
-          <p class="t-body">${h('about.story.text')}</p>
-          ${flag()}
-          <h2 class="t-h2" id="mission-h" style="margin-top:48px">${h('about.mission.heading')}</h2>
-          <p class="t-body">${h('about.mission.text')}</p>
-          ${flag()}
-          <p class="member">${ic('cross', 'ic ic-sm')}<span>${h('about.vush')} ${verify}</span></p>
+          ${h2('historia', 'about.story.heading')}
+          ${placeholder()}
         </div>
         ${photo('meal', 'meal')}
-      </div>
-    </section>
+      </div>`)}
 
-    <section class="sec alt" aria-labelledby="beliefs-h">
-      <div class="wrap">
+    ${sec('besimi', true, `      <div class="wrap">
         <div class="read">
           <div class="sec-head">
-            <h2 class="t-h2" id="beliefs-h">${h('about.beliefs.heading')}</h2>
+            ${h2('besimi', 'faith.heading')}
             <p class="t-lead">${h('about.beliefs.intro')}</p>
           </div>
+          <div class="ph">
+          <p class="vh">${h('ph.sr_note')}</p>
           <ol class="beliefs">
-${[1, 2, 3, 4].map(i => `            <li><h3 class="t-h3">${h(`about.beliefs.item${i}`)}</h3><div><p>${h('about.beliefs.item_text')}</p>${flag()}</div></li>`).join('\n')}
+${[1, 2, 3, 4].map(i => `            <li><h3 class="t-h3">${h(`about.beliefs.item${i}`)}</h3><p class="ph-text" lang="la" aria-hidden="true">${h('ph.lorem1')}</p></li>`).join('\n')}
           </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" aria-labelledby="leaders-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="t-h2" id="leaders-h">${h('about.leaders.heading')}</h2>
-          <p class="t-lead">${h('about.leaders.intro')}</p>
-        </div>
-        <div class="cards">
-${[['book', 1], ['music', 2], ['smile', 3]].map(([icn, i]) => `          <article class="card leader">
-            ${signTile(icn)}
-            <h3 class="t-h3">${h(`about.leader${i}.name`)}</h3>
-            <p class="role">${h(`about.leader${i}.role`)}</p>${i === 3 ? '\n            ' + flag() : ''}
-          </article>`).join('\n')}
-        </div>
-      </div>
-    </section>
-
-    ${cta('about.cta.heading', 'about.cta.text', 'about.cta.btn', VISIT.file)}`;
-
-  body.ministries = () => `${banner('min.page.title', 'min.page.subtitle', 'kids', 'kids')}
-
-    <section class="sec tight" aria-labelledby="min-list-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="vh" id="min-list-h">${h('min.heading')}</h2>
-          <p class="t-lead" style="margin-top:0">${h('min.page.intro')}</p>
-          <p class="t-small" style="margin-top:8px">${h('min.page.sample_note')}</p>
-        </div>
-        <div class="cards three">
-${MIN.map((m, i) => `          <article class="card" id="${m.id}">
-            ${m.photo ? `<div class="photo-frame crop-${m.photo[1]} card-media">${img(m.photo[0])}</div>` : signTile(m.icon)}
-            <h3 class="t-h3">${h(`min.p.card${i + 1}.title`)}</h3>
-            <p>${h(`min.p.card${i + 1}.text`)}</p>
-            <ul class="info when-row"><li>${ic('clock')}<span class="val">${h('min.p.when')}</span></li></ul>
-            ${flag()}
-          </article>`).join('\n')}
-        </div>
-        <div class="callout-row">
-        ${transCallout('trans-h')}
-        </div>
-      </div>
-    </section>
-
-    ${cta('min.cta.heading', 'min.cta.text', 'min.cta.btn', linkTo('contact'))}`;
-
-  body.sermons = () => `${banner('sermons.title', 'sermons.subtitle', 'bay', 'bay')}
-
-    <section class="sec tight" aria-labelledby="featured-h">
-      ${latestMessage('featured-h')}
-    </section>
-
-    ${cta('service.heading', 'service.when_text', 'header.btn', VISIT.file)}`;
-
-  body.events = () => `${banner('events.title', 'events.subtitle', 'baptism', 'baptism')}
-
-    <section class="sec tight" aria-labelledby="ev-h">
-      <div class="wrap">
-        <div class="read wide">
-          <div class="sec-head">
-            <h2 class="t-h2" id="ev-h">${h('events.heading')}</h2>
-          </div>
-          ${eventCard()}
-          ${eventsEmpty()}
-        </div>
-        <div class="photo-row">
-          ${photo('beach', 'beach')}
-          ${photo('gifts', 'gifts')}
-          ${photo('meal', 'meal')}
-        </div>
-      </div>
-    </section>`;
-
-  function field(id, labelKey, type, opts = {}) {
-    const req = !!opts.required;
-    const tag = type === 'textarea' ? 'textarea' : 'input';
-    const attrs = [`id="${id}"`, `name="${opts.name || id}"`];
-    if (tag === 'input') attrs.push(`type="${type}"`);
-    if (opts.autocomplete) attrs.push(`autocomplete="${opts.autocomplete}"`);
-    if (opts.extra) attrs.push(opts.extra);
-    if (req) attrs.push('required');
-    attrs.push(`aria-describedby="${id}-err"`);
-    const el = tag === 'textarea' ? `<textarea ${attrs.join(' ')} rows="5"></textarea>` : `<input ${attrs.join(' ')}>`;
-    return `<div class="field">
-              <label for="${id}">${h(labelKey)}${req ? '<span class="req" aria-hidden="true">*</span>' : ''}</label>
-              ${el}
-              <p class="field-error" id="${id}-err" hidden></p>
-            </div>`;
-  }
-
-  function formOpen(id, headingId) {
-    return `<form class="form" id="${id}" aria-labelledby="${headingId}" novalidate data-sample-form data-err-empty="${a('contact.form.err_empty')}" data-err-email="${a('contact.form.err_email')}" data-notice="${a('notice.form')}">`;
-  }
-
-  body.contact = () => `${banner('contact.title', 'contact.subtitle', 'bay', 'bay')}
-
-    <section class="sec tight" aria-label="${a('contact.title')}">
-      <div class="wrap grid-2">
-        <div>
-          <h2 class="t-h2" id="info-h">${h('footer.col_contact')}</h2>
-          <div style="margin-top:28px">
-          ${contactInfoList()}
-          </div>
-          <p class="example-note">${ic('info', 'ic ic-sm')}<span>${h('contact.example_note')}</span></p>
-          <div id="harta" style="margin-top:28px">
-          ${mapStandIn()}
-          </div>
-          <div style="margin-top:20px">
-          ${directionsBtns()}
+          <p class="flag ph-flag" aria-hidden="true">${h('ph.flag')}</p>
           </div>
         </div>
-        <div>
-          <h2 class="t-h2" id="form-h">${h('contact.form.heading')}</h2>
-          <div class="notice form-note" role="note" style="margin-top:28px">${ic('info')}<p>${h('notice.form')}</p></div>
-          ${formOpen('contact-form', 'form-h')}
-            <p class="req-note">${h('contact.form.required')}</p>
-            <div class="row">
-            ${field('c-first', 'contact.form.first', 'text', { required: true, autocomplete: 'given-name', name: 'first' })}
-            ${field('c-last', 'contact.form.last', 'text', { required: true, autocomplete: 'family-name', name: 'last' })}
-            </div>
-            ${field('c-email', 'contact.form.email', 'email', { required: true, autocomplete: 'email', name: 'email' })}
-            ${field('c-phone', 'contact.form.phone', 'tel', { autocomplete: 'tel', name: 'phone' })}
-            ${field('c-message', 'contact.form.message', 'textarea', { required: true, name: 'message' })}
-            <p class="privacy">${h('contact.form.privacy')} ${verify}</p>
-            <div><button type="submit" class="btn btn-primary" disabled>${h('contact.form.submit')}</button></div>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>`;
+      </div>`)}
 
-  body.visit = () => `${banner('pv.title', 'pv.subtitle', 'kids', 'kids')}
-
-    <section class="sec tight" aria-labelledby="expect-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="t-eyebrow">${h('visit.subheading')}</p>
-          <h2 class="t-h2" id="expect-h">${h('visit.heading')}</h2>
+    ${sec('vush', false, `      <div class="wrap">
+        <div class="read prose">
+          ${h2('vush', 'vush.heading')}
+          ${placeholder()}
+          <p class="member">${ic('cross', 'ic ic-sm')}<span>${h('about.vush')} ${verify}</span></p>
         </div>
-        ${visitCards('h3')}
-      </div>
-    </section>
+      </div>`)}
 
-    <section class="sec alt" aria-labelledby="times-h">
-      <div class="wrap grid-2">
-        <div>
-          <h2 class="t-h2" id="times-h">${h('service.heading')}</h2>
-          <p class="t-lead when">${h('service.when_text')}</p>
+    ${sec('klubi', true, `      <div class="wrap grid-2">
+        <div class="prose">
+          ${h2('klubi', 'club.heading')}
+          ${placeholder(['ph.lorem1'])}
         </div>
-        ${timesCard()}
-      </div>
-      <div class="wrap callout-row">
-        ${transCallout('trans-h')}
-      </div>
-    </section>
+        <div class="times">
+          <dl>
+            <div><dt>${h('service.label_day')}</dt><dd>${h('club.ph_day')}</dd></div>
+            <div><dt>${h('service.label_time')}</dt><dd>${h('club.ph_time')}</dd></div>
+            <div class="wide"><dt>${h('club.label_place')}</dt><dd>${h('club.ph_place')}</dd></div>
+          </dl>
+        </div>
+      </div>`)}
 
-    <section class="sec" aria-labelledby="where-h">
-      <div class="wrap grid-2">
-        <div>
-          <h2 class="t-h2" id="where-h">${h('loc.heading')}</h2>
-          <ul class="info" style="margin-top:28px">
-            <li>${ic('pin')}<div class="val"><span class="lbl">${h('loc.label_address')}</span><br>${street()}, ${h('loc.city')}</div></li>
-          </ul>
-          <div class="cards" style="margin-top:32px">
-            <article class="card">
-              <h3 class="t-h3">${h('pv.parking.heading')}</h3>
-              <p>${h('pv.parking.text')}</p>
-              ${flag()}
-            </article>
-            <article class="card">
-              <h3 class="t-h3">${h('pv.kids.heading')}</h3>
-              <p>${h('pv.kids.text')}</p>
-              ${flag()}
-            </article>
-          </div>
-        </div>
-        <div>
-          ${mapStandIn()}
-          <div style="margin-top:20px">
-          ${directionsBtns()}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec alt" aria-labelledby="faq-h">
-      <div class="wrap">
+    ${sec('pyetje', false, `      <div class="wrap">
         <div class="read">
           <div class="sec-head">
-            <h2 class="t-h2" id="faq-h">${h('pv.faq.heading')}</h2>
+            ${h2('pyetje', 'pv.faq.heading')}
           </div>
           <div class="faq">
             <details open>
@@ -755,50 +478,41 @@ ${MIN.map((m, i) => `          <article class="card" id="${m.id}">
             </details>
 ${[1, 2, 3, 4].map(i => `            <details>
               <summary>${h(`pv.faq.q${i}`)}</summary>
-              <div class="answer"><p>${h('pv.faq.answer')}</p>${flag()}</div>
+              <div class="answer">${placeholder(['ph.lorem1'])}</div>
             </details>`).join('\n')}
           </div>
         </div>
-      </div>
-    </section>
+      </div>`)}
 
-    <section class="sec" aria-labelledby="pvform-h">
-      <div class="wrap">
-        <div class="read">
-          <div class="sec-head">
-            <h2 class="t-h2" id="pvform-h">${h('pv.form.heading')}</h2>
-            <p class="t-lead">${h('pv.form.intro')}</p>
-          </div>
-          <div class="notice form-note" role="note">${ic('info')}<p>${h('notice.form')}</p></div>
-          ${formOpen('visit-form', 'pvform-h')}
-            <p class="req-note">${h('contact.form.required')}</p>
-            ${field('v-name', 'pv.form.name', 'text', { required: true, autocomplete: 'name', name: 'name' })}
-            ${field('v-email', 'pv.form.email', 'email', { required: true, autocomplete: 'email', name: 'email' })}
-            <div class="row">
-            ${field('v-date', 'pv.form.date', 'date', { required: true, name: 'date' })}
-            ${field('v-people', 'pv.form.people', 'number', { required: true, name: 'people', extra: `min="1" inputmode="numeric" data-err-min="${a('contact.form.err_min')}"` })}
-            </div>
-            ${field('v-message', 'pv.form.message', 'textarea', { name: 'message' })}
-            <div><button type="submit" class="btn btn-primary" disabled>${h('pv.form.submit')}</button></div>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
+    ${sec('kontakt', true, `      <div class="wrap grid-2">
+        <div>
+          ${h2('kontakt', 'footer.col_contact')}
+          <p class="t-lead">${h('contact.subtitle')}</p>
         </div>
-      </div>
-    </section>`;
+        <div>
+          <ul class="info">
+            <li>${ic('pin')}<div class="val"><span class="lbl">${h('loc.label_address')}</span><br>${street()}<br>${h('loc.city')}</div></li>
+            <li>${ic('phone')}<div class="val"><span class="lbl">${h('loc.label_phone')}</span><br>${h('loc.phone')}</div></li>
+            <li>${ic('mail')}<div class="val"><span class="lbl">${h('loc.label_email')}</span><br>${h('loc.email')}</div></li>
+          </ul>
+          ${exampleNote()}
+          <div class="btn-row" style="margin-top:28px">
+            <a href="${FB}" class="btn btn-secondary">${h('loc.btn_facebook')}</a>
+          </div>
+        </div>
+      </div>`)}`;
 
   // ---------- page shell ----------
-  for (const page of PAGES) {
-    CUR_PAGE = page.file;
-    // Four alternates on every page (copy deck 19.1.3.d): sq, sq-x-geg, en, and x-default -> the root (Tosk) page.
-    const alternates = VERSIONS.map(v => `<link rel="alternate" hreflang="${v.code}" href="${hrefFor(v, page)}">`)
-      .concat(`<link rel="alternate" hreflang="x-default" href="${hrefFor(TOSK, page)}">`).join('\n');
-    const html = `<!doctype html>
-<html lang="${lang}">
+  // One alternate per version, plus x-default -> the root (default) page (copy deck 19.1.3.d).
+  const alternates = VERSIONS.map(v => `<link rel="alternate" hreflang="${v.code}" href="${hrefFor(v)}">`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${hrefFor(DEFAULT)}">`).join('\n');
+  const html = `<!doctype html>
+<html lang="${lang}"${rtlAttr(version)}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${a(page.title)}</title>
-<meta name="description" content="${a(page.meta)}">
+<title>${a(PAGE.title)}</title>
+<meta name="description" content="${a(PAGE.meta)}">
 ${alternates}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -812,32 +526,31 @@ ${alternates}
 
   ${ribbon()}
 
-  ${header(page)}
+  ${header()}
 
   <main id="main" tabindex="-1">
-    ${body[page.id]()}
+    ${reviewNote()}${body()}
   </main>
 
   ${footer()}
 </body>
 </html>
 `;
-    RENDERED.push({ dir: DIR ? path.join(OUT, DIR) : OUT, file: page.file, html });
-  }
+  RENDERED.push({ dir: DIR ? path.join(OUT, DIR) : OUT, file: PAGE.file, html });
 }
 
 for (const v of VERSIONS) build(v);
 
-// All-or-nothing: any missing Tosk / English key stops the build before a single file is written.
+// All-or-nothing: any missing key in any published strings file stops the build before a single file is written.
 if (MISSING.length) {
-  const seen = new Set();
-  const keys = new Set(MISSING.map(m => m.lang + '|' + m.key));
-  console.error(`BUILD FAILED: ${keys.size} keys missing (${MISSING.length} uses). Nothing was written.`);
+  const byFile = new Map();
   for (const m of MISSING) {
-    const line = `  [${m.lang}] ${m.key}  (page ${m.page})`;
-    if (!seen.has(line)) { seen.add(line); console.error(line); }
+    if (!byFile.has(m.file)) byFile.set(m.file, { lang: m.lang, keys: new Set() });
+    byFile.get(m.file).keys.add(m.key);
   }
-  if (AL_NEEDED.size) console.error('[AL needed] Gheg keys still missing:', [...AL_NEEDED].join(', '));
+  const total = [...byFile.values()].reduce((n, x) => n + x.keys.size, 0);
+  console.error(`BUILD FAILED: ${total} key(s) missing in ${byFile.size} strings file(s). Nothing was written.`);
+  for (const [file, x] of byFile) console.error(`  tools/strings/${file} (${x.lang}): ${[...x.keys].join(', ')}`);
   process.exit(1);
 }
 // Write phase. Loop rule: every file gets its own try/catch and the loop carries on.
@@ -865,11 +578,44 @@ if (!FAILED.length) {
 }
 for (const t of TEMPS) { if (!t.done) { try { fs.rmSync(t.tmp, { force: true }); } catch (_) { /* ignore */ } } }
 if (FAILED.length) {
-  console.error(`BUILD FAILED: ${FAILED.length} of ${RENDERED.length} page(s) could not be written. Nothing was swapped in.`);
+  const swapped = TEMPS.filter(t => t.done).length;
+  console.error(`BUILD FAILED: ${FAILED.length} of ${RENDERED.length} page(s) could not be written. ${swapped === 0 ? 'Nothing was swapped in.' : `${swapped} of ${TEMPS.length} page(s) WERE already swapped in (site is now mixed old/new); fix the listed pages and rebuild.`}`);
   for (const f of FAILED) console.error(`  ${f.target}: ${f.error}`);
   process.exit(1);
 }
+// Unpublished versions: remove any generated folder they left in site/ (only folders named by an
+// unpublished entry in languages.json, and only when no published version uses the same folder).
+const LIVE_DIRS = new Set(VERSIONS.map(v => v.dir));
+const REMOVED = [];
+let dirFails = 0;
+for (const v of LANGS.allVersions) {
+  if (!v.dir || LIVE_DIRS.has(v.dir) || VERSIONS.includes(v)) continue;
+  const d = path.join(OUT, v.dir);
+  try {
+    if (fs.existsSync(d)) {
+      // Only a folder holding nothing but generated pages is removed; anything else is left and reported.
+      const stray = fs.readdirSync(d).filter(n => n !== PAGE.file && !RETIRED.includes(n));
+      if (stray.length) throw new Error('holds files this build did not generate (' + stray.slice(0, 3).join(', ') + '), left in place');
+      fs.rmSync(d, { recursive: true, force: true }); REMOVED.push(v.dir);
+    }
+  }
+  catch (e) { dirFails++; console.error('could not remove unpublished folder ' + d + ': ' + e.message); }
+}
+if (REMOVED.length) console.log('removed unpublished version folders: ' + REMOVED.join(', '));
+// Retired inner pages: delete only the RETIRED file names, only inside published version folders.
+// Loop rule: one failed delete is reported and the rest carry on.
+const STALE = [];
+let staleFails = 0;
+for (const v of VERSIONS) {
+  for (const name of RETIRED) {
+    const f = path.join(OUT, v.dir, name);
+    try { if (fs.existsSync(f)) { fs.rmSync(f, { force: true }); STALE.push(path.relative(OUT, f).replace(/\\/g, '/')); } }
+    catch (e) { staleFails++; console.error('could not remove retired page ' + f + ': ' + e.message); }
+  }
+}
+if (STALE.length) console.log(`removed ${STALE.length} retired page(s): ${STALE.join(', ')}`);
+
 const WRITTEN = TEMPS.filter(t => t.done).length;
-console.log(`built ${WRITTEN} pages (${PAGES.length} x ${VERSIONS.map(v => v.code).join(', ')}) into`, OUT);
-if (AL_NEEDED.size) console.log('[AL needed] Gheg keys still missing:', [...AL_NEEDED].join(', '));
-else console.log('[AL needed] none: every Gheg key is filled.');
+console.log(`built ${WRITTEN} pages (1 page x ${VERSIONS.length} versions: ${VERSIONS.map(v => (v.dir || 'root') + '=' + v.code).join(', ')}) into`, OUT);
+console.log('strings: every key the page uses is present in every published strings file.');
+if (staleFails || dirFails) { console.error(`BUILD INCOMPLETE: ${staleFails} retired page(s) and ${dirFails} unpublished folder(s) could not be removed (see above).`); process.exit(1); }

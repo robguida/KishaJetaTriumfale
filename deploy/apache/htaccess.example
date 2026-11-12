@@ -1,0 +1,13 @@
+# Alternative to site-login.conf, for a host that allows .htaccess overrides
+# (needs AllowOverride AuthConfig, or All). Not for a default Bitnami image.
+# At deploy time, copy this file into the web root and name it ".htaccess".
+# HTPASSWD_PATH must be OUTSIDE the web root and readable by Apache:
+#   Ubuntu/Debian: /etc/apache2/kjt.htpasswd
+#   Bitnami:       /opt/bitnami/apache/conf/kjt.htpasswd
+# (Not in a home folder: Apache cannot read it there and returns 500.)
+# No "Options" line here on purpose: it would need AllowOverride Options
+# and cause a 500. Hide folder listings in the server config instead.
+AuthType Basic
+AuthName "Kisha Jeta Triumfale - preview"
+AuthUserFile "HTPASSWD_PATH"
+Require valid-user

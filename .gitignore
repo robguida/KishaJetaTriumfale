@@ -12,3 +12,7 @@ design/reference/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Apache login password files: never committed
+.htpasswd
+*.htpasswd

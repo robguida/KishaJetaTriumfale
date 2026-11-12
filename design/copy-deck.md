@@ -4,6 +4,8 @@ Author: the Albanian linguist. Date: 2026-10-23. Status: ready for the frontend 
 
 **Summary:** Every string the home page needs, in standard Albanian (the Tosk-based literary norm used in Sarandë) with English beside it. Both Bible verses were checked word for word online. The English is a working translation. The UX writer may polish it.
 
+> **KJT-SI-004 (2026-11-12): the site is now ONE scrolling page per language.** The live strings are listed in section 21 at the end. Sections that describe the 6 removed inner pages, the removed forms, the welcome block, the Bible verse, the sign-tagline band, the English band and the translation callouts carry a "RETIRED" or "PARTLY RETIRED" note at their top. They are kept as history, not deleted. Sections 1 to 15 are the first home-page mockup; where a later section changes a key, the later one wins. A key that is not in section 21 and not marked reused there may no longer be used by the build.
+
 ## 0. Ground rules for the engineer
 
 1. **Register: polite "ju" (you, formal/plural) everywhere.** All verbs end in `-ni` / `-uni` ("Planifikoni", "Shikoni"). Do not mix in the singular "ti" forms ("Shiko", "Eja").
@@ -38,6 +40,8 @@ Author: the Albanian linguist. Date: 2026-10-23. Status: ready for the frontend 
 
 ## 3. Welcome
 
+*RETIRED 2026-11-12 (KJT-SI-004): the welcome block and its Bible verse are dropped from the one-page site.*
+
 | Key | AL | EN |
 |---|---|---|
 | welcome.heading | Mirë se vini! | Welcome! |
@@ -57,6 +61,8 @@ Author: the Albanian linguist. Date: 2026-10-23. Status: ready for the frontend 
 
 ## 5. Plan a visit / What to expect
 
+*RETIRED 2026-11-12 (KJT-SI-004): the "first visit" cards and the Plan Your Visit page are gone. The FAQ questions live on (section 21.6).*
+
 | Key | AL | EN |
 |---|---|---|
 | visit.heading | Vizita juaj e parë | Your First Visit |
@@ -72,6 +78,8 @@ Author: the Albanian linguist. Date: 2026-10-23. Status: ready for the frontend 
 Note: card 3 implies the church runs a kids' program. Check this with the church before the site goes live.
 
 ## 6. Ministries
+
+*RETIRED 2026-11-12 (KJT-SI-004): no ministries section on the one-page site.*
 
 | Key | AL | EN |
 |---|---|---|
@@ -91,6 +99,8 @@ Note: card 3 implies the church runs a kids' program. Check this with the church
 
 ## 7. Latest message (sermon)
 
+*RETIRED 2026-11-12 (KJT-SI-004): no sermons section on the one-page site.*
+
 | Key | AL | EN |
 |---|---|---|
 | msg.heading | Mesazhi i fundit | Latest Message |
@@ -102,6 +112,8 @@ Note: card 3 implies the church runs a kids' program. Check this with the church
 | msg.link_all | Të gjitha mesazhet | All Messages |
 
 ## 8. Events
+
+*RETIRED 2026-11-12 (KJT-SI-004): no events section on the one-page site.*
 
 | Key | AL | EN |
 |---|---|---|
@@ -138,6 +150,8 @@ Note: card 3 implies the church runs a kids' program. Check this with the church
 
 ## 11. Inner page: About Us header
 
+*RETIRED 2026-11-12 (KJT-SI-004): the About page is gone; History and Pastor are sections of the one page.*
+
 | Key | AL | EN |
 |---|---|---|
 | about.title | Rreth nesh | About Us |
@@ -157,6 +171,8 @@ Note: card 3 implies the church runs a kids' program. Check this with the church
 | img.video | [Video] | [Video] |
 
 ## 13. Scripture (both checked word for word)
+
+*RETIRED 2026-11-12 (KJT-SI-004): no Bible verse is shown on the site. Kept as checked wording in case the church wants one back.*
 
 Source: the Albanian Bible on YouVersion (bible.com), version code **ALBB**, labelled **"Bibla Shqip 1994"**. The same wording appears on BibleHub's Albanian text. The English is the **KJV**, which is public domain.
 
@@ -340,13 +356,15 @@ The church name stays in Albanian in the English version too. It is a proper nam
 
 ## 17. Skeleton site pages (added 2026-10-23, ticket KJT-SK-002)
 
+*PARTLY RETIRED 2026-11-12 (KJT-SI-004): the 7-page structure is gone. Retired: 17.1.1 page titles and 17.1.2 meta descriptions (except the home ones), the breadcrumb strings, 17.1.5 form notices, the footer about line and quick links (17.1.6), and 17.3 to 17.8 (About, Ministries, Sermons, Events, Contact page, Plan Your Visit page). Still used: the keys named as reused in section 21.*
+
 **Summary:** Strings for the seven skeleton pages, Albanian first, with a full English mirror. Existing keys are reused wherever they fit, and are named by key instead of copied. No church facts: every fact is a bracketed placeholder. Same rules as section 0: polite "ju", every ë and ç kept, Albanian sentence case.
 
 ### 17.0 Rules for the skeleton
 
 1. **Reuse first.** Where a row says "reuse", take the string from the named key. Do not retype it.
 2. **Placeholders stay in brackets.** A bracketed string is never real copy.
-3. **Confirm flag.** Anything the church must confirm carries flag.confirm (17.1.5).
+3. **Confirm flag.** Anything the church must confirm carries flag.confirm (17.1.5). *(RETIRED 2026-11-12: placeholders now carry `ph.flag`, 21.5.)*
 4. **Nav for the skeleton:** Ballina · Rreth nesh · Shërbesat · Predikimet · Ngjarjet · Kontakt, plus the header button **Planifikoni vizitën**. Leave out nav.give (no Give page) and nav.visit (the button covers it).
 5. **Keep sign.member off the skeleton.** Only sign.tagline from 16.1 is used, still marked [verify].
 6. **The church name stays in Albanian on the English pages.** Inside an Albanian sentence only *Kisha* changes form (see 15.1.c): "e **Kishës** Jeta Triumfale", "në **Kishën** Jeta Triumfale".
@@ -388,8 +406,8 @@ Grammar: "nga Kisha" (after *nga*, the plain form), "e Kishës" (of), "në Kish�
 | Key | AL | EN |
 |---|---|---|
 | skip.link | Kaloni te përmbajtja | Skip to content |
-| nav.aria_main | Navigimi kryesor | Main navigation |
-| nav.aria_footer | Navigimi në fund të faqes | Footer navigation |
+| nav.aria_main (RETIRED 2026-11-12: the jump menu is labelled by jump.label; see 21.8) | Navigimi kryesor | Main navigation |
+| nav.aria_footer (RETIRED, 21.8) | Navigimi në fund të faqes | Footer navigation |
 | header.btn | reuse hero.btn_primary: Planifikoni vizitën | Plan Your Visit |
 | header.menu_btn | reuse a11y.menu_btn: Menyja | Menu |
 | crumb.aria | Ju jeni këtu | You are here |
@@ -401,17 +419,21 @@ Grammar: "nga Kisha" (after *nga*, the plain form), "e Kishës" (of), "në Kish�
 
 #### 17.1.4 Language switch
 
+**Superseded by section 19.2 (2026-10-28).** The `SQ | EN` switch and its keys lang.short, lang.sq and lang.en are retired. The language dropdown and its strings (lang.label, lang.group_label) are in 19.2. Original table kept as history:
+
 | Key | AL | EN |
 |---|---|---|
 | lang.group_label | Zgjidhni gjuhën | Choose language |
-| lang.short | SQ \| EN | SQ \| EN |
-| lang.sq | Shqip | Shqip |
-| lang.en | English | English |
+| lang.short (retired) | SQ \| EN | SQ \| EN |
+| lang.sq (retired) | Shqip | Shqip |
+| lang.en (retired) | English | English |
 
 1. Each language's name is written in that language on both pages, so a reader finds their own: "Shqip" carries `lang="sq"`, "English" carries `lang="en"`.
 2. Mark the current language with `aria-current="true"`, not with extra words.
 
 #### 17.1.5 Skeleton notices and flags
+
+*RETIRED 2026-11-12 (KJT-SI-004): none of these keys is in the 3 live strings files now. Unknowns show as placeholder blocks with `ph.flag` (21.5); the `[verify]` tag on the VUSH line is built in by the build script.*
 
 | Key | AL | EN |
 |---|---|---|
@@ -441,6 +463,8 @@ Grammar: "nga Kisha" (after *nga*, the plain form), "e Kishës" (of), "në Kish�
 "Oraret" (the times) is the usual short heading. The English says "Service Times" because a bare "Times" is unclear.
 
 ### 17.2 Ballina (home): check of the existing deck
+
+*RETIRED 2026-11-12 (KJT-SI-004): this describes the old 7-page home page. The one page's sections are in 21.1.*
 
 The home sections are covered. Use them as follows.
 
@@ -642,6 +666,8 @@ events.btn_calendar is optional. In a skeleton it can be shown but should do not
 
 ## 18. Concept update (added 2026-10-23, ticket KJT-SK-002)
 
+*PARTLY RETIRED 2026-11-12 (KJT-SI-004): section 18 describes the 7-page build. Its placement notes (pages, forms, notice.form, flag.confirm calm lines, leader cards, events, the About page, the English band and callouts) are history. The two facts (18.1, 18.2), the example data (18.4), the alt text and captions (18.6) and the VUSH wording (18.7) are still the source for their keys. What the one page uses now: section 21.*
+
 **Summary:** The skeleton becomes a polished design concept to show the pastor. Two real facts are now known: the Sunday service is at 10:00, and services usually have English translation. Contact details become harmless example data. A slim ribbon on every page says this is a design concept, not the church's official site. Unknown facts stay unconfirmed, but are shown as calm sentences with a small flag instead of bare brackets. Same rules as section 0: polite "ju", every ë and ç kept, Albanian sentence case.
 
 ### 18.0 What changed and why
@@ -667,7 +693,7 @@ events.btn_calendar is optional. In a skeleton it can be shown but should do not
 | service.time (replaces service.ph_time) | 10:00 | 10:00 AM |
 | service.label_lang (new) | Gjuha | Language |
 | service.lang (new) | Shqip, zakonisht me përkthim në anglisht | Albanian, usually with English translation |
-| service.when_text (new) | Çdo të diel, ora 10:00 | Sundays at 10:00 AM |
+| service.when_text (RETIRED 2026-11-12, see 21.8) | Çdo të diel, ora 10:00 | Sundays at 10:00 AM |
 | hero.time (replaces placeholder) | ora 10:00 | 10:00 AM |
 | hero.time_line (composite) | Shërbesa e së dielës · ora 10:00 | Sunday Service · 10:00 AM |
 | footer.times_line (replaces) | Shërbesa e së dielës · ora 10:00 | Sunday Service · 10:00 AM |
@@ -681,6 +707,8 @@ events.btn_calendar is optional. In a skeleton it can be shown but should do not
 
 ### 18.2 English translation
 
+*PARTLY RETIRED 2026-11-12 (KJT-SI-004): only `trans.short` (hero and footer), `service.lang` (times card, 18.1) and FAQ `pv.faq.q5` / `a5` are used. `trans.full`, the `pv.trans.*` and `min.trans` callouts, the `en.trans.*` callout and the `en.trans.banner` band are retired, and the "Where each goes" list below (items 1.b and 1.c) describes the retired build. See 21.8.*
+
 The meaning is "services usually have English translation". *Zakonisht* = usually. It must appear in every form.
 
 | Key | AL | EN |
@@ -692,18 +720,18 @@ The meaning is "services usually have English translation". *Zakonisht* = usuall
 | pv.trans.heading (AL pages) | Sillni edhe miqtë tuaj | Bring Your Friends |
 | pv.trans.text (AL pages) | Shërbesat tona zakonisht kanë përkthim në anglisht. Nëse keni miq ose të afërm që flasin anglisht, sillini me vete! | Our services usually include English translation. If you have friends or family who speak English, bring them along! |
 | min.trans (Shërbesat page, AL) | reuse pv.trans.text | reuse pv.trans.text |
-| en.trans.heading (EN pages, prominent) | Të mirëpritur edhe anglishtfolësit | English Speakers Welcome |
-| en.trans.text (EN pages) | Po e vizitoni Sarandën? Bashkohuni me ne të dielën në orën 10:00. Shërbesat janë në shqip dhe zakonisht kanë përkthim në anglisht, që të mund t'i ndiqni lehtësisht. | Visiting Sarandë? Join us on Sunday at 10:00 AM. Our services are in Albanian and usually include English translation, so you can follow along. |
-| en.trans.banner (EN home, under hero or as first band) | Anglishtfolës? Jeni të mirëpritur! Shërbesa e së dielës, ora 10:00, zakonisht ka përkthim në anglisht. | English speaker? You're welcome here! Our Sunday service at 10:00 AM usually includes English translation. |
+| en.trans.heading (every non-Albanian version, prominent) | Të mirëpritur edhe anglishtfolësit | English Speakers Welcome |
+| en.trans.text (every non-Albanian version) | Po e vizitoni Sarandën? Bashkohuni me ne të dielën në orën 10:00. Shërbesat janë në shqip dhe zakonisht kanë përkthim në anglisht, që të mund t'i ndiqni lehtësisht. | Visiting Sarandë? Join us on Sunday at 10:00 AM. Our services are in Albanian and usually include English translation, so you can follow along. |
+| en.trans.banner (home page of every non-Albanian version, under hero or as first band) | Anglishtfolës? Jeni të mirëpritur! Shërbesa e së dielës, ora 10:00, zakonisht ka përkthim në anglisht. | English speaker? You're welcome here! Our Sunday service at 10:00 AM usually includes English translation. |
 | pv.faq.q5 (new FAQ) | A ka përkthim në anglisht? | Is there English translation? |
 | pv.faq.a5 | Po, zakonisht shërbesat kanë përkthim në anglisht. | Yes. Our services usually include English translation. |
 
 1. **Where each goes:**
     - **a.** Hero and footer: trans.short.
     - **b.** AL Planifikoni vizitën and AL Shërbesat: pv.trans.heading + pv.trans.text as a small callout.
-    - **c.** EN pages: en.trans.heading + en.trans.text on EN Plan Your Visit and EN Ministries; en.trans.banner on the EN home page, high up, so a tourist sees it at once. These are the pages where the line matters most.
+    - **c.** Every non-Albanian version (English today, plus the held languages once published): en.trans.heading + en.trans.text on Plan Your Visit and Ministries; en.trans.banner on the home page, high up, so a tourist sees it at once. These are the pages where the line matters most.
     - **d.** FAQ: add q5/a5 on both languages. This answer is a known fact, so it needs no flag.
-2. **The AL column of the en.* rows** is there for the record and for the AL mirror if wanted; the EN pages show the EN text.
+2. **The AL column of the en.* rows** is there for the record and for the AL mirror if wanted; the non-Albanian pages show the translated text.
 3. **Grammar:** *sillini* = "bring them" (polite *sillni* + object *i*). *Po e vizitoni Sarandën* doubles the object with *e*, which is normal with a definite object. *Sarandën* is the object form (15.2).
 
 ### 18.3 Concept ribbon (top of every page)
@@ -716,7 +744,7 @@ The meaning is "services usually have English translation". *Zakonisht* = usuall
 
 1. **"Propozim dizajni" ("design proposal") rather than "Koncept dizajni".** It says exactly what this is: an idea shown to the pastor. "Koncept dizajni" is understood but reads like a translated label.
 2. Full sentence with a verb, so it reads as polite, not as a stamp. "Faqja zyrtare" = "the official site/page"; *kishës* = "of the church".
-3. Show it on the EN pages in English only. Do not make it dismissible.
+3. Show it on every non-Albanian page in that page's own language. Do not make it dismissible.
 
 ### 18.4 Example contact data
 
@@ -732,7 +760,7 @@ The meaning is "services usually have English translation". *Zakonisht* = usuall
 1. **Address form verified:** Sarandë's neighbourhoods are numbered ("Lagjja nr. 1" to "Lagjja nr. 4" appear in real local addresses with postcode 9701). A neighbourhood alone points to no single building, so it is safe example data.
     - **a.** "Lagjja" is the standard spelling (from *lagje*). "Lagja" is a common informal spelling; do not use it here.
     - **b.** "nr." is lowercase inside the address.
-    - **c.** Keep "Lagjja nr. 1" in Albanian on the EN pages, like any local address. Mark it `lang="sq"`.
+    - **c.** Keep "Lagjja nr. 1" in Albanian on the non-Albanian pages, like any local address. Mark it `lang="sq"`.
     - **d.** Web layout "Sarandë 9701" matches how maps and listings show it. (On a posted envelope the postal guide puts the code first, "9701 Sarandë". Not needed on the site.)
 2. **Phone:** do not make it a working `tel:` link. A run of zeros is very unlikely to be assigned, but there is no need to dial it.
 3. **Email:** example.com is reserved (RFC 2606) and can never be a live mailbox. No .al domain.
@@ -764,6 +792,8 @@ The meaning is "services usually have English translation". *Zakonisht* = usuall
 
 #### 18.5.2 Calm text for unconfirmed sections
 
+*RETIRED 2026-11-12 (KJT-SI-004), except the four `about.beliefs.item1` to `item4` topic headings (still used in `#besimi`). The calm sentence plus `[Për t'u konfirmuar me kishën]` is gone; unknown sections are now lorem placeholder blocks with `ph.flag` (21.5).*
+
 Pattern: one short sentence that claims nothing, plus the small flag.confirm `[Për t'u konfirmuar me kishën]` in muted small type. No bare brackets as body text.
 
 | Key | AL | EN |
@@ -783,6 +813,7 @@ Pattern: one short sentence that claims nothing, plus the small flag.confirm `[P
 1. **Belief headings** are topic names only (they make no statement of what is believed). Every evangelical statement of faith covers these, and the church's own banner reads BIBLA. Each card keeps flag.confirm. "Jezu Krishti" is the usual form in a heading; body copy keeps "Jezusi" (14.3).
 2. **Mission option:** if the designer wants a pull quote, the sign tagline may sit under "Misioni ynë", labelled "Nga tabela e kishës" ("From the church sign"), still marked [verify]. Do not call it the mission.
 3. **Kept as is:** sermons.stream_note (streaming unknown), sermons.empty, events.empty. Denomination is not shown anywhere.
+   ⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.2 (the docs writer): the "Denomination is not shown anywhere" line. The pastor bio Rob supplied calls the church "ungjillore" (evangelical); no other section adds a denomination.
 
 #### 18.5.3 Events: one real event now exists
 
@@ -841,22 +872,26 @@ Files are in `design/`. Do not edit the image files; all cropping is done with C
     - **d.** Caption: "Gëzimi i dhënies" / "The joy of giving".
     - **e.** **Issues:** the gift boxes carry another charity's logo (they look like Operation Christmas Child / Samaritan's Purse shoeboxes), on nearly every box, so no crop removes it. A blurred thumb runs down the right edge. Use it small (a card or gallery tile), not as a hero. Crop to the upper half (about `center 25%`) to drop the selfie face and the right edge, then use the cropped alt text.
 
-**Placement suggestion:** hero = photo 1 (Sarandë); welcome = photo 2 (beach group); About / Our Story = photo 4 (shared table) or photo 3 (baptism); Children card = photo 5; Ministries or Events tile = photo 6.
+**Now (KJT-SI-004):** the one page uses photo 1 (hero, alt text only, no caption) and photo 4 (beside History, alt and caption). The other keys are kept for a possible swap (21.7).
+
+**Placement suggestion (history, 7-page build):** hero = photo 1 (Sarandë); welcome = photo 2 (beach group); About / Our Story = photo 4 (shared table) or photo 3 (baptism); Children card = photo 5; Ministries or Events tile = photo 6.
 
 Launch note only, not for this concept: before the real site goes public, the church should confirm it may show the children's faces (photos 2, 5, 6).
 
 ### 18.7 VUSH membership line
 
-Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (VUSH)"** / "Member of the Evangelical Brotherhood of Albania (VUSH)". Feminine *Anëtare* agrees with *Kisha*. **I recommend showing it** as plain text (no logo) on the About page, since it is on the church's own sign, with the small `[verify]` flag kept until the church confirms the membership is current.
+Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (VUSH)"** / "Member of the Evangelical Brotherhood of Albania (VUSH)". Feminine *Anëtare* agrees with *Kisha*. **I recommend showing it** as plain text (no logo) (now in the `#vush` section of the one page; the About page is retired), since it is on the church's own sign, with the small `[verify]` flag kept until the church confirms the membership is current.
 
 ### 18.8 Keys whose values change (checklist for the engineer)
+
+*History (KJT-SK-002 checklist). Many keys below are retired; item 13's "Kept" keys (notice.form, flag.confirm, flag.verify, sermons.stream_note) are no longer in the live strings files. Current key list: 21.7 and 21.8.*
 
 1. **service.name** → "Shërbesa e së dielës" (lowercase *dielës*) everywhere it appears, including hero and footer lines.
 2. **service.ph_day → service.day** "E diel" / "Sunday". **service.ph_time → service.time** "10:00" / "10:00 AM". New row **service.label_lang + service.lang**.
 3. **hero.time** → "ora 10:00" / "10:00 AM"; hero line = hero.time_line + **hero.trans_short**.
 4. **footer.times_line** → "Shërbesa e së dielës · ora 10:00" / "Sunday Service · 10:00 AM", + **footer.trans** (all 14 pages).
 5. **pv.times** → new service values; new **pv.trans** block (AL) / **en.trans** block (EN); new **pv.faq.q5 / a5**.
-6. **min.trans** (AL Shërbesat) / **en.trans** (EN Ministries); **en.trans.banner** on EN home.
+6. **min.trans** (AL Shërbesat) / **en.trans** (EN Ministries); **en.trans.banner** on the home page of every non-Albanian version.
 7. **loc.ph_address → loc.address**, **loc.city** → "Sarandë 9701, …", **loc.ph_phone → loc.phone**, **loc.ph_email → loc.email**; this flows into contact.address/phone/email, pv.where.address and the footer contact column. Optional **contact.example_note**.
 8. **about.leader.name / about.leader.role** (×3) → about.leader1–3.name / role.
 9. **about.story.ph → about.story.text**, **about.mission.ph → about.mission.text**, **about.beliefs.item1–4** → topic headings, **about.beliefs.item_text** → calm line; each with flag.confirm.
@@ -865,9 +900,11 @@ Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (
 12. **New on every page:** ribbon.text / ribbon.short / ribbon.aria.
 13. **Retired:** notice.badge, notice.page. **Kept:** notice.form, flag.confirm, flag.verify, sermons.stream_note.
 
-## 19. Three languages: Tosk, Gheg, English (added 2026-10-23, ticket KJT-SK-002)
+## 19. Languages (Tosk, Gheg, English in full here; 10 more in 19.2a) (added 2026-10-23, ticket KJT-SK-002)
 
-**Summary:** Every page now exists three times. Tosk = the current Albanian pages at `site/` root, unchanged, and still the default. Gheg = new pages in `site/geg/`, same filenames. English stays in `site/en/`. Facts are the same in all three (Sunday 10:00; usually English translation; the same example contact data). The concept ribbon shows in all three.
+*PARTLY RETIRED 2026-11-12 (KJT-SI-004): Gheg text for the removed pages and forms (19.3.7 About, 19.3.8 Ministries, 19.3.9 Sermons and Events, 19.3.10 Contact, 19.3.11 Plan Your Visit) is retired. The Gheg for the new one-page keys is in section 21. The 10 held languages (19.2a) still carry the old 7-page keys and must be updated from the final text before any is published.*
+
+**Summary:** Every page exists once per published language; 3 today (Tosk, Gheg, English in full below). 10 more are held, not published (19.2a). Tosk = the current Albanian pages at `site/` root, unchanged, and still the default. Gheg = new pages in `site/geg/`, same filenames. English stays in `site/en/`. Facts are the same in all versions (Sunday 10:00; usually English translation; the same example contact data). The concept ribbon shows in all of them.
 
 ### 19.1 Decisions
 
@@ -896,45 +933,60 @@ Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (
     - **a.** **Tosk: `lang="sq"`, `hreflang="sq"`.** Plain "sq" means standard Albanian, which is what this page is. I rejected "als" (the ISO code for Tosk): no screen reader or browser maps it to an Albanian voice, and Wikipedia uses "als" for Alemannic German, so tools mislabel it.
     - **b.** **Gheg: `lang="sq-x-geg"`, `hreflang="sq-x-geg"`.** It is valid BCP 47 (Albanian + a private-use tag "geg"). Because it starts with "sq", screen readers pick their Albanian voice, browser translate and spell-check treat it as Albanian, and CSS `:lang(sq)` still matches. The registered code "aln" is more exact, but no screen reader has a Gheg voice, so "aln" makes it fall back to the default voice (often English), which reads the text badly. Switch to "aln" only if a Gheg voice ever exists.
     - **c.** **English: `lang="en"`, `hreflang="en"`.**
-    - **d.** **In each page's `<head>`, four alternates:** `sq` → root page, `sq-x-geg` → `geg/` page, `en` → `en/` page, `x-default` → root page. Search engines may ignore the Gheg line. That is harmless.
+    - **d.** **In each page's `<head>`, one alternate per language, plus `x-default`:** one line per published version in `languages.json` (3 today; 10 held, see 19.2a); for example `sq` → root page, `sq-x-geg` → `geg/` page, `en` → `en/` page, and so on for the rest; `x-default` → root page. Search engines may ignore the Gheg line. That is harmless.
     - **e.** **Inside Gheg pages,** keep `lang="sq"` on the quoted Bible verse and on the sign tagline line, because those are standard-Albanian quotations.
 
-4. **Language switcher: `TOSK · GEG · EN`** (full strings in 19.2).
+4. **Language dropdown** (full strings in 19.2). Replaces the old `TOSK · GEG · EN` buttons (2026-10-28).
     - **a.** Both Albanian choices are named by dialect the same way. Neither is called plain "Shqip" while the other gets a dialect label. That would rank the Gheg version as "not quite Albanian".
-    - **b.** *Tosk* and *geg* are real Albanian nouns (a Tosk, a Gheg), so the short labels read naturally to Albanians as well as to English visitors.
+    - **b.** The short labels (TOSK, GEG, EN) and the "·" separators are retired. Only full names show.
     - **c.** Each full label is written in its own form on every page (endonyms): *toskërisht* is the standard word; *gegnisht* is what Gheg speakers call their own speech (the standard spelling is *gegërisht*).
-    - **d.** Order is fixed on every page: Tosk, Gheg, English. Tosk comes first because it is the local speech of Sarandë and the default page, not because it ranks higher. A fixed order also keeps the buttons from jumping around.
+    - **d.** Order of the list is the order of `versions` in `tools/strings/languages.json`, the same on every page: 3 published languages today (the 10 held ones are listed in 19.2a). Tosk comes first because it is the local speech of Sarandë and the default page, not because it ranks higher. A fixed order keeps the list from jumping around. New languages go in the same file; the list grows by itself.
 
 5. **Ribbon in Gheg:** "Propozim dizajni · Kjo nuk âsht faqja zyrtare e kishës." Full set in 19.3.3.
 
 ### 19.2 Switcher strings
 
-**Header (short, visible, `aria-hidden="true"`), the same on all three versions:**
+**Dropdown list entries** (one per language, in `languages.json` order, the same on all versions). The name is the language's own name (`full` in `languages.json`), written in its own language. The table below shows only the three fully copy-decked versions; the 3 published today; the 10 held are in 19.2a and `languages.json`:
 
-| Key | Visible text | `lang` | `hreflang` | Link target from a root page |
-|---|---|---|---|---|
-| lang.tosk.short | TOSK | sq | sq | `index.html` |
-| lang.geg.short | GEG | sq-x-geg | sq-x-geg | `geg/index.html` |
-| lang.en.short | EN | en | en | `en/index.html` |
-| lang.sep | · (`aria-hidden="true"`) | | | |
-
-**Full labels** (phone menu text, and the visually hidden `.vh` span in the header). Each is written in its own language on every page:
-
-| Key | Text | `lang` |
+| Text | `lang` / `hreflang` | Link target from a root page |
 |---|---|---|
-| lang.tosk.full | Shqip · toskërisht | sq |
-| lang.geg.full | Shqip · gegnisht | sq-x-geg |
-| lang.en.full | English | en |
+| Shqip · toskërisht | sq | `index.html` |
+| Shqip · gegnisht | sq-x-geg | `geg/index.html` |
+| English | en | `en/index.html` |
 
-**Group label** (`role="group"` `aria-label`), in the page's own language:
+**Dropdown button label** (the word before the current name), in the page's own language:
+
+| Key | TOSK | GEG | EN |
+|---|---|---|---|
+| lang.label | Gjuha | Gjuha | Language |
+
+Shown as "Gjuha: Shqip · toskërisht" / "Language: English".
+
+**List label** (the `aria-label` on the list of languages), in the page's own language:
 
 | Key | TOSK | GEG | EN |
 |---|---|---|---|
 | lang.group_label | Zgjidhni gjuhën | Zgjidhni gjuhën | Choose language |
 
-1. Mark the current version with `aria-current="true"`, as now.
-2. Retired: lang.short (`SQ | EN`), lang.sq, lang.en from 17.1.4.
+1. Mark the current version with `aria-current="true"`.
+2. Retired (2026-10-28): lang.short (`SQ | EN`), lang.sq, lang.en from 17.1.4; the short labels (lang.tosk.short, lang.geg.short, lang.en.short) and the separator (lang.sep); the per-language lang.*.full keys (the names now come from `languages.json`).
 3. *Zgjidhni gjuhën* is the same in Gheg. It is the form used on northern and Kosovo websites.
+4. A new language needs `lang.label` and `lang.group_label` in its own strings file like every other key. A missing key fails the build.
+
+### 19.2a Languages added 2026-10-28, now held (ticket KJT-GL-003)
+
+**HELD.** Rob: "Yes show only Tosk, Gheg and English." and "Wait stop doing the transalations until the site is ready". All 10 are set to `"published": false` in `languages.json`: no pages, not in the dropdown, not on the live site. Their strings files stay in `tools/strings/`, untouched. Translation and native checks are held until the site text is final; then the 10 files are updated from the final text before publishing. To bring one back: set `"published": true` (and `nativeReviewed` to `true` after a native check) and rebuild.
+
+1. **Order in the dropdown (when published):** Tosk, Gheg, English, then Rob's list in his order: Polish, Czech, Italian, German, Greek, Serbian (Latin script), Macedonian (Cyrillic), Swedish, Norwegian (Bokmål), Danish. 13 defined; 3 shown today.
+2. **Where their text lives:** the 10 held languages live **only** in their strings files (`tools/strings/pl.json`, `cs.json`, `it.json`, `de.json`, `el.json`, `sr-Latn.json`, `mk.json`, `sv.json`, `nb.json`, `da.json`). This copy deck does not repeat them. Tosk, Gheg and English stay fully in this deck.
+3. **Review notice** for any published version marked `"nativeReviewed": false` in `languages.json`. Shown on every page of that version once it is published. Required only in strings files of unreviewed versions (Tosk and Gheg do not have them).
+
+| Key | EN text |
+|---|---|
+| review.notice | "This page was translated with the help of software and has not yet been checked by a native speaker. The Albanian version is the original." |
+| review.link | "Read the Albanian original" (goes to the same page in Tosk) |
+
+4. When a native speaker has checked a language, set its flag to `true` and rebuild. The notice disappears.
 
 ### 19.3 Gheg column (key → GEG)
 
@@ -968,6 +1020,8 @@ Grammar: *prej* takes the ablative, so "prej **Kishës** Jeta Triumfale" (the st
 
 #### 19.3.3 Ribbon, skip link, header, navigation
 
+*PARTLY RETIRED 2026-11-12 (KJT-SI-004): `nav.*` (including `nav.aria_main`), `header.btn` and `crumb.*` are retired. Still used: ribbon keys, skip.link, header.menu_btn, top.link. The Gheg jump-menu keys are in 21.3.*
+
 | Key | GEG |
 |---|---|
 | ribbon.text | Propozim dizajni · Kjo nuk âsht faqja zyrtare e kishës. |
@@ -992,6 +1046,8 @@ Grammar: *prej* takes the ablative, so "prej **Kishës** Jeta Triumfale" (the st
 
 #### 19.3.4 Footer (all pages)
 
+*PARTLY RETIRED 2026-11-12 (KJT-SI-004): `footer.col_about`, `footer.about_text` and `footer.col_links` are retired. The footer translation line now uses `trans.short`.*
+
 | Key | GEG |
 |---|---|
 | sign.name (brand, footer) | Kisha Jeta Triumfale / Sarandë (unchanged, proper name) |
@@ -1014,6 +1070,8 @@ Grammar: *prej* takes the ablative, so "prej **Kishës** Jeta Triumfale" (the st
 *Tue jetue* is the Gheg form of *duke jetuar* ("living"). The footer link list reuses the nav labels plus header.btn.
 
 #### 19.3.5 Home page
+
+*PARTLY RETIRED 2026-11-12 (KJT-SI-004): `sign.tagline`, `welcome.*`, `verse.*`, `service.when_text`, `trans.full`, `visit.*`, `min.*`, `home.*`, `msg.*` and `events.*` are retired. Still used: `hero.*` (not `hero.time`), `trans.short`, `service.heading`, `service.name`, `service.label_*`, `service.day`, `service.time`, `service.lang`, `loc.heading`, `img.map`. See 21.7.*
 
 | Key | GEG |
 |---|---|
@@ -1229,6 +1287,8 @@ The event date tile uses service.day + service.time (*E diel* / *10:00*). The Se
 
 #### 19.3.12 Flags
 
+*RETIRED 2026-11-12 (KJT-SI-004): `flag.confirm` and `flag.verify` are not in the live strings files. The Gheg placeholder flag is `ph.flag` (21.5).*
+
 | Key | GEG |
 |---|---|
 | flag.confirm | [Për me u konfirmue me kishën] |
@@ -1236,7 +1296,7 @@ The event date tile uses service.day + service.time (*E diel* / *10:00*). The Se
 
 #### 19.3.13 Photos: alt text and captions (section 18.6)
 
-Section 18.6 numbers the photos but gives them no keys. These keys follow its numbering.
+Section 18.6 numbers the photos but gives them no keys. These keys follow its numbering. In use today: `photo1.alt`, `photo4.alt`, `photo4.caption`. The rest are kept for a possible swap (21.7).
 
 | Key | GEG |
 |---|---|
@@ -1262,11 +1322,13 @@ Section 18.6 numbers the photos but gives them no keys. These keys follow its nu
 **No text changes.** The current root pages are the Tosk version as they stand.
 
 Only the language switch changes, on every root page and every `en/` page:
-1. Replace the `SQ | EN` switch with the three-way switch in 19.2.
+1. Replace the `SQ | EN` switch with the language dropdown in 19.2.
 2. Add the `sq-x-geg` and `x-default` alternates to each page's `<head>` (19.1.3.d).
 3. Retire lang.short, lang.sq and lang.en (17.1.4).
 
 ## 20. Fixes (added 2026-10-23, ticket KJT-SK-002)
+
+*RETIRED 2026-11-12 (KJT-SI-004): the people-count field and both forms are removed; this fix no longer applies.*
 
 ### 20.1 Number error on "Sa persona do të vini?"
 
@@ -1279,3 +1341,84 @@ Code review found that the people-count field on Planifikoni vizitën showed the
 1. Key name follows its siblings (contact.form.err_empty, contact.form.err_email), which every form already reuses (19.3.11 note 4).
 2. *Numër i plotë* is the everyday word for a whole number. Polite "ju", as section 0.
 3. Gheg uses *nji* and *ma* (19.1.2.b.vii). Everything else is the same in both dialects.
+
+## 21. One-page site (added 2026-11-12, ticket KJT-SI-004)
+
+Rob: "I want to really simplify the site so that it just has the information we need." The 7 pages became one scrolling page per language. Strings below are copied from `tools/strings/sq.json`, `sq-x-geg.json` and `en.json`. The strings files are the source; update both together. Same rules as section 0: polite "ju", keep every ë and ç. Gheg follows 19.1.2. The 10 held languages do not have these keys yet.
+
+### 21.1 Page sections (order and ids)
+
+1. `#ballina` hero · 2. `#oraret` worship times · 3. `#adresa` address · 4. `#pastori` pastor · 5. `#historia` history · 6. `#besimi` statement of faith · 7. `#vush` VUSH · 8. `#klubi` English Club · 9. `#pyetje` FAQ · 10. `#kontakt` contact. Ids are Albanian in every language.
+
+### 21.2 Real text and its source
+
+1. **Pastor bio** (keys `pastor.*`): Rob's own text. Tosk is his, with one typo fix: "kishes" to "kishës". Gheg and English were written by the Albanian linguist, adding nothing.
+2. **Denomination:** the bio calls the church "ungjillore" (evangelical). That is the church's own text. No other section adds a denomination. This partly supersedes 18.5.2 note 3.
+3. **Other real text:** Sunday 10:00, English translation usually available, the Facebook link, and the FAQ answer in 21.6 (`pv.faq.a5`).
+4. **Not real (example data):** address, phone, email. The VUSH membership line stays plain text marked [verify].
+
+### 21.3 Jump menu and headings (new keys)
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| jump.label | Në këtë faqe | Në këtë faqe | On this page |
+| jump.times | Oraret | Oraret | Service Times |
+| jump.where | Adresa | Adresa | Address |
+| jump.pastor | Pastori | Pastori | Pastor |
+| jump.history | Historia | Historia | History |
+| jump.faith | Besimi | Besimi | Faith |
+| jump.vush | VUSH | VUSH | VUSH |
+| jump.club | Klubi i anglishtes | Klubi i anglishtes | English Club |
+| jump.faq | Pyetje | Pyetje | FAQ |
+| jump.contact | Kontakt | Kontakt | Contact |
+| pastor.heading | Pastori ynë | Pastori ynë | Our Pastor |
+| faith.heading | Deklarata e besimit | Deklarata e besimit | Statement of Faith |
+| vush.heading | Kush është Vëllazëria Ungjillore e Shqipërisë (VUSH)? | Kush âsht Vëllazëria Ungjillore e Shqipërisë (VUSH)? | Who is the Evangelical Brotherhood of Albania (VUSH)? |
+| club.heading | Klubi i anglishtes | Klubi i anglishtes | English Club |
+
+### 21.4 Pastor section (new keys)
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| pastor.name | Elmas Shehu | Elmas Shehu | Elmas Shehu |
+| pastor.title | Pastor \| Predikues \| Bachelor në Teologji | Pastor \| Predikues \| Bachelor në Teologji | Pastor \| Preacher \| Bachelor in Theology |
+| pastor.bio1 | Elmas Shehu është pastor dhe predikues i krishterë në Sarandë, Shqipëri. Ai ka përfunduar studimet Bachelor në Teologji pranë International School of Theology and Leadership (ISTL Albania). | Elmas Shehu âsht pastor dhe predikues i krishterë në Sarandë, Shqipni. Ai ka përfundue studimet Bachelor në Teologji pranë International School of Theology and Leadership (ISTL Albania). | Elmas Shehu is a Christian pastor and preacher in Sarandë, Albania. He completed his Bachelor's studies in Theology at the International School of Theology and Leadership (ISTL Albania). |
+| pastor.bio2 | Ai shërben në kishën ungjillore "Jeta Triumfale", ku i është përkushtuar predikimit të Fjalës së Perëndisë, formimit të dishepujve dhe ndërtimit të një komuniteti të mbështetur në dashurinë, besimin dhe shpresën në Krishtin. | Ai shërben në kishën ungjillore "Jeta Triumfale", ku i âsht përkushtue predikimit të Fjalës së Perëndisë, formimit të dishepujve dhe ndërtimit të nji komuniteti të mbështetun në dashurinë, besimin dhe shpresën në Krishtin. | He serves at the evangelical church "Jeta Triumfale", where he is devoted to preaching the Word of God, forming disciples, and building a community grounded in love, faith and hope in Christ. |
+| pastor.bio3 | Vizioni i tij është të ndihmojë njerëzit të gjejnë jetë tek Perëndia, të ecin me Perëndinë dhe të bëhen pjesë aktive e ndërtimit të kishës. | Vizioni i tij âsht me ndihmue njerëzit që të gjejnë jetë tek Perëndia, të ecin me Perëndinë dhe të bâhen pjesë aktive e ndërtimit të kishës. | His vision is to help people find life in God, walk with God, and become an active part of building the church. |
+| pastor.photo.label | [Vendi për foton e pastorit] | [Vendi për foton e pastorit] | [Pastor photo placeholder] |
+| pastor.photo.alt | Vendi për foton e pastorit. Kjo nuk është foto e tij. | Vendi për foton e pastorit. Kjo nuk âsht foto e tij. | Placeholder for the pastor's photo. This is not a picture of him. |
+
+### 21.5 Placeholders, English Club (new keys)
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| ph.flag (visible) | Tekst i përkohshëm — do të zëvendësohet | Tekst i përkohshëm — ka me u zëvendësue | Placeholder text — to be replaced |
+| ph.sr_note (screen readers only) | Kjo pjesë ka ende vetëm tekst të përkohshëm, që do të zëvendësohet me tekstin e vërtetë. | Kjo pjesë ka hala vetëm tekst të përkohshëm, që ka me u zëvendësue me tekstin e vërtetë. | This section only has placeholder text for now. It will be replaced with the real text. |
+| ph.lorem1 | Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. | (same) | (same) |
+| ph.lorem2 | Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. | (same) | (same) |
+| club.label_place | Vendi | Vendi | Place |
+| club.ph_day | [Dita] | [Dita] | [Day] |
+| club.ph_time | [Ora] | [Ora] | [Time] |
+| club.ph_place | [Vendi] | [Vendi] | [Place] |
+
+1. The lorem keys are the same in all three files on purpose (not translated). The lorem paragraphs carry `lang="la"` and `aria-hidden`; screen readers hear ph.sr_note instead.
+2. English Club day, time and place use the existing labels `service.label_day` and `service.label_time`, plus `club.label_place`.
+
+### 21.6 FAQ
+
+1. **Kept, real, shown first and open:** `pv.faq.q5` + `pv.faq.a5` ("A ka përkthim në anglisht?" / "Po, zakonisht shërbesat kanë përkthim në anglisht.").
+2. **Questions kept, answers are placeholders** (lorem + flag): `pv.faq.q1` (what to wear), `q2` (how long the service is), `q3` (kids' program), `q4` (first time in church).
+3. `pv.faq.answer` ("Përgjigjja do të shtohet së shpejti.") is no longer used.
+
+### 21.7 Reused keys (unchanged)
+
+`title.home`, `meta.home`, `skip.link`, `header.menu_btn`, `top.link`, the ribbon keys, `lang.group_label`, `lang.label`, the `hero.*` keys (primary button jumps to `#oraret`, the "About us" button to `#historia`), `trans.short` (hero line and footer), `service.heading`, `service.name`, `service.label_day`, `service.label_time`, `service.label_lang`, `service.day`, `service.time`, `service.lang` (the times card), `loc.*` (address, example data), `contact.subtitle`, `contact.example_note`, `footer.col_contact`, `footer.col_follow`, `footer.col_times`, `footer.times_line`, `footer.tagline`, `footer.copyright`, `emblem.*`, `about.story.heading` (History heading), `about.vush`, `about.beliefs.intro` and `about.beliefs.item1` to `item4` (faith topic headings), `pv.faq.heading`, `photo1.alt` (bay hero), `photo4.alt` and `photo4.caption` (shared meal).
+
+1. The jump menu is labelled by its visible text (`jump.label`, through `aria-labelledby`). It has no separate label key.
+2. **Kept in the files but not used today:** `photo1.caption` (the hero has no caption) and the alt and caption keys of `photo2`, `photo3`, `photo5`, `photo6`. They are kept on purpose, with their reviewed text, so a photo can be swapped back in (see the photo list in `tools/build-site.js`).
+
+### 21.8 Retired keys and sections
+
+Retired with the 6 inner pages and the removed parts: `title.about` to `title.visit`, `meta.about` to `meta.visit`, `nav.about` to `nav.contact`, `crumb.*`, `notice.form`, `contact.form.*`, `pv.form.*`, `pv.title`, `pv.subtitle`, `pv.parking.*`, `pv.kids.*`, `pv.faq.answer`, `visit.*`, `min.*`, `msg.*`, `sermons.*`, `events.*`, `about.title`, `about.subtitle`, `about.mission.*`, `about.leaders.*`, `about.leader1` to `about.leader3.*`, `about.cta.*`, `welcome.*`, `verse.*`, `sign.tagline`, `footer.col_about`, `footer.about_text`, `nav.aria_footer`. Whether each is still present in the strings files is the engineer's cleanup; the build does not read them. (The photo2, photo3, photo5 and photo6 keys are NOT retired: they are kept on purpose, 21.7 note 2.) Sections 3, 5 to 8, 11, 17.3 to 17.8, 19.3.7 to 19.3.11 and 20 above are marked retired.
+
+**Removed in the review fix loop (2026-11-12).** The English band under the hero, the English-translation callout, the lead line in `#oraret` and the long translation paragraph are gone. These keys were deleted from the 3 live strings files (`sq.json`, `sq-x-geg.json`, `en.json`): `service.when_text`, `trans.full`, `trans.callout.heading`, `trans.callout.text`, `nav.aria_main`, and (in `en.json` and `sq-x-geg.json` only) `en.trans.banner.lead` and `en.trans.banner.rest`. The 10 held strings files still contain them; they are dropped when those files are updated from the final text. The other `en.trans.*` and `pv.trans.*` keys are retired too (18.2). Sunday 10:00 now shows in the hero, the times card and the footer. "English translation usually available" shows in the hero, the times card (Language row), the footer and FAQ q5.
