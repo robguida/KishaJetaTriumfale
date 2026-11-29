@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sq-x-geg">
+<html lang="sq-x-geg" data-lang-codes="sq sq-x-geg en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,33 +9,16 @@
 <link rel="alternate" hreflang="sq-x-geg" href="index.html">
 <link rel="alternate" hreflang="en" href="../en/index.html">
 <link rel="alternate" hreflang="x-default" href="../index.html">
+<script src="../assets/site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/site.js"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Kaloni te përmbajtja</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Emblem stand-in: hand-built placeholder (dove, cross, open book). Not the church's original art. -->
-    <symbol id="em" viewBox="0 0 100 120">
-      <rect width="100" height="120" rx="8" style="fill:var(--sign-black)"/>
-      <g transform="translate(2 4) scale(0.85)" style="fill:var(--sign-white)">
-        <path d="M28 26 C34 18 44 15 53 19 L67 11 C63 21 59 25 53 27 C46 31 37 31 28 26 Z"/>
-        <path d="M42 21 L49 6 L56 19 Z"/>
-        <path d="M28 26 L20 22 L22 30 Z"/>
-      </g>
-      <g style="fill:var(--cross-red)">
-        <rect x="46" y="36" width="8" height="58"/>
-        <rect x="35" y="48" width="30" height="8"/>
-      </g>
-      <g style="fill:var(--book-rust)">
-        <path d="M49 88 Q32 81 12 85 L12 108 Q32 104 49 111 Z"/>
-        <path d="M51 88 Q68 81 88 85 L88 108 Q68 104 51 111 Z"/>
-      </g>
-    </symbol>
     <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 28s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z"/><circle cx="16" cy="14" r="3"/></symbol>
     <symbol id="i-phone" viewBox="0 0 32 32"><path d="M9 5h5l2 6-3 2a14 14 0 0 0 6 6l2-3 6 2v5a2 2 0 0 1-2 2C14 25 7 18 7 7a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 32 32"><path d="M5 8h22v16H5zM5 9l11 8 11-8"/></symbol>
@@ -43,8 +26,6 @@
     <symbol id="i-up" viewBox="0 0 32 32"><path d="M16 26V7M8 15l8-8 8 8"/></symbol>
     <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3 3.2 4.5 7 4.5 11S19 23.8 16 27M16 5c-3 3.2-4.5 7-4.5 11S13 23.8 16 27"/></symbol>
     <symbol id="i-cross" viewBox="0 0 32 32"><path d="M16 4v24M9 11h14"/></symbol>
-    <!-- Neutral person outline for the pastor photo stand-in: no face, no initials. -->
-    <symbol id="i-person" viewBox="0 0 32 32"><circle cx="16" cy="11" r="5.5"/><path d="M5.5 28c0-6.2 4.7-10.5 10.5-10.5S26.5 21.8 26.5 28"/></symbol>
   </defs>
 </svg>
 
@@ -52,9 +33,9 @@
     <p><span class="cr-long"><strong>Propozim dizajni</strong> · Kjo nuk âsht faqja zyrtare e kishës.</span><span class="cr-short" aria-hidden="true"><strong>Propozim dizajni</strong> · Jo faqja zyrtare</span></p>
   </section>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="bar">
-      <a href="index.html" class="brand"><svg class="em" width="37" height="44" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#em"/></svg><span class="wm"><span class="wm-a">Kisha Jeta Triumfale</span><span class="wm-b">Sarandë</span></span></a>
+      <a href="index.html" class="brand"><span class="wm"><span class="wm-a">Kisha Jeta Triumfale</span><span class="wm-b">Sarandë</span></span></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menyja">
         <svg class="i-open" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
         <svg class="i-close" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M6 6l14 14M20 6L6 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
@@ -64,9 +45,9 @@
           <details class="lang" data-lang-menu>
             <summary class="lang-btn"><svg class="ic lang-globe" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span class="lang-word">Gjuha:</span> <span class="lang-cur" lang="sq-x-geg">Shqip · gegnisht</span><svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></summary>
             <ul class="lang-list" id="lang-list" aria-label="Zgjidhni gjuhën">
-              <li><a href="../index.html" lang="sq" hreflang="sq"><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">Shqip · toskërisht</span></a></li>
-              <li><a href="index.html" lang="sq-x-geg" hreflang="sq-x-geg" aria-current="true"><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">Shqip · gegnisht</span></a></li>
-              <li><a href="../en/index.html" lang="en" hreflang="en"><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">English</span></a></li>
+              <li><a href="../index.html" lang="sq" hreflang="sq" data-lang-pick><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">Shqip · toskërisht</span></a></li>
+              <li><a href="index.html" lang="sq-x-geg" hreflang="sq-x-geg" data-lang-pick aria-current="true"><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">Shqip · gegnisht</span></a></li>
+              <li><a href="../en/index.html" lang="en" hreflang="en" data-lang-pick><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">English</span></a></li>
             </ul>
           </details>
         </div>
@@ -128,14 +109,15 @@
         <div>
           <h2 class="t-h2" id="adresa-h">Ku gjindemi</h2>
           <ul class="info" style="margin-top:28px">
-            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div class="val"><span class="lbl">Adresa</span><br>Lagjja nr. 1<br>Sarandë 9701, Shqipni</div></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div class="val"><span class="lbl">Adresa</span><br>Rruga Musa Demi 1<br>Sarandë, Shqipni</div></li>
           </ul>
-          <p class="example-note"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Adresa, telefoni dhe emaili janë shembuj për këtë propozim.</span></p>
           <div class="btn-row" style="margin-top:28px">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Sarand%C3%AB%2C%20Albania" class="btn btn-primary"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Merrni udhëzime</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rruga%20Musa%20Demi%201%2C%20Sarand%C3%AB%2C%20Albania" class="btn btn-primary" data-directions target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Hapeni në Google Maps<span class="vh"> (hapet në nji skedë të re)</span></a>
           </div>
         </div>
-        <div class="map-standin" aria-hidden="true">
+        <div class="map-panel" data-map>
+          <div class="map-frame" data-map-frame data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3061.8707531254977!2d20.003220199999998!3d39.8771329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135b14ff48bfa12b%3A0x51738ffcadfd26fc!2sRruga%20Musa%20Demi%201%2C%20Saranda%2C%20Albania!5e0!3m2!1sen!2s!4v1794492834962!5m2!1sen!2s" data-map-title="Harta: Kisha Jeta Triumfale, Rruga Musa Demi 1, Sarandë">
+            <div class="map-standin" aria-hidden="true">
           <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" focusable="false">
             <rect width="400" height="300" class="m-land"/>
             <path class="m-sea" d="M0 170 C40 160 70 190 110 200 C150 210 170 250 210 262 C260 276 320 260 400 270 L400 300 L0 300 Z"/>
@@ -145,7 +127,13 @@
           </svg>
           <svg class="m-pin" viewBox="0 0 32 32" focusable="false"><path d="M16 30s-10-10.5-10-17a10 10 0 0 1 20 0c0 6.5-10 17-10 17z"/><circle cx="16" cy="13" r="4"/></svg>
           <span class="map-tag">[Harta]</span>
-          <span class="map-city">Sarandë 9701, Shqipni</span>
+          <span class="map-city">Sarandë, Shqipni</span>
+        </div>
+          </div>
+          <div class="map-actions">
+            <button type="button" class="btn btn-secondary map-show" data-map-show hidden><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Shfaqni hartën</button>
+          </div>
+          <p class="map-note" data-map-note hidden><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Harta ofrohet prej Google. Ngarkimi i hartës i lejon Google me marrë adresën tuej IP dhe me vendosë cookies.</span></p>
         </div>
       </div>
     </section>
@@ -154,13 +142,10 @@
       <div class="wrap">
         <h2 class="t-h2" id="pastori-h">Pastori ynë</h2>
         <div class="pastor">
-          <div class="pastor-photo" role="img" aria-label="Vendi për foton e pastorit. Kjo nuk âsht foto e tij.">
-            <svg class="ic pastor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-person"/></svg>
-            <span class="pastor-photo-label">[Vendi për foton e pastorit]</span>
-          </div>
+          <div class="pastor-photo"><img src="../assets/img/pastor-elmas-shehu.jpg" alt="Pastori Elmas Shehu" width="432" height="540" loading="lazy" decoding="async"></div>
           <div class="pastor-text">
             <h3 class="t-h3 pastor-name">Elmas Shehu</h3>
-            <p class="pastor-title">Pastor | Predikues | Bachelor në Teologji</p>
+            <p class="pastor-title">Pastor</p>
             <p class="t-body">Elmas Shehu âsht pastor dhe predikues i krishterë në Sarandë, Shqipni. Ai ka përfundue studimet Bachelor në Teologji pranë International School of Theology and Leadership (ISTL Albania).</p>
             <p class="t-body">Ai shërben në kishën ungjillore "Jeta Triumfale", ku i âsht përkushtue predikimit të Fjalës së Perëndisë, formimit të dishepujve dhe ndërtimit të nji komuniteti të mbështetun në dashurinë, besimin dhe shpresën në Krishtin.</p>
             <p class="t-body">Vizioni i tij âsht me ndihmue njerëzit që të gjejnë jetë tek Perëndia, të ecin me Perëndinë dhe të bâhen pjesë aktive e ndërtimit të kishës.</p>
@@ -192,18 +177,22 @@
         <div class="read">
           <div class="sec-head">
             <h2 class="t-h2" id="besimi-h">Deklarata e besimit</h2>
-            <p class="t-lead">Ma poshtë janë pikat kryesore të besimit tonë.</p>
+            <p class="t-lead">Ma poshtë âsht Deklarata e Besimit e Vëllazërisë Ungjillore të Shqipërisë (VUSH), fjalë për fjalë. <span class="mark" lang="en">[verify]</span></p>
           </div>
-          <div class="ph">
-          <p class="vh">Kjo pjesë ka hala vetëm tekst të përkohshëm, që ka me u zëvendësue me tekstin e vërtetë.</p>
-          <ol class="beliefs">
-            <li><h3 class="t-h3">Bibla</h3><p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
-            <li><h3 class="t-h3">Perëndia</h3><p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
-            <li><h3 class="t-h3">Jezu Krishti</h3><p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
-            <li><h3 class="t-h3">Shpëtimi</h3><p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></li>
-          </ol>
-          <p class="flag ph-flag" aria-hidden="true">Tekst i përkohshëm — ka me u zëvendësue</p>
-          </div>
+          <blockquote class="faith-quote" cite="https://vush.al/wp-content/uploads/2020/08/Deklarata-e-Besimit-te-VUSH.pdf" lang="sq">
+            <p class="faith-intro">Ne besojmë në…</p>
+            <ol class="beliefs">
+              <li><p class="faith-topic" lang="sq-x-geg">Bibla</p><p class="faith-text">Shkrimin e Shenjtë të Biblës siç u dha fillimisht nga Perëndia, të frymëzuar në mënyrë hyjnore, të pagabueshëm, tërësisht të besueshëm; dhe si autoritetin më të lartë në të gjitha çështjet e besimit dhe të sjelljes.</p></li>
+              <li><p class="faith-topic" lang="sq-x-geg">Perëndia</p><p class="faith-text">Një Perëndi, përjetësisht ekzistues në tre persona, Ati, Biri dhe Fryma e Shenjtë.</p></li>
+              <li><p class="faith-topic" lang="sq-x-geg">Jezu Krishti</p><p class="faith-text">Zotin tonë Jezu Krisht—Perëndia i shfaqur në mish, lindjen e tij virgjërore, jetën e tij njerëzore pa mëkat, mrekullitë e Tij hyjnore, vdekjen e Tij zëvendësuese dhe shlyese, ringjalljen e Tij trupore, ngritjen e Tij në Qiell, veprën e Tij ndërmjetësuese, dhe kthimin e Tij personal në pushtet dhe lavdi.</p></li>
+              <li><p class="faith-topic" lang="sq-x-geg">Shpëtimi</p><p class="faith-text">Shpëtimin e njeriut të humbur dhe mëkatar përmes gjakut të derdhur të Zotit tonë Jezu Krisht me anë të besimit pavarësisht nga veprat, dhe ripërtëritjen me anë të Frymës së Shenjtë.</p></li>
+              <li><p class="faith-topic" lang="sq-x-geg">Fryma e Shenjtë</p><p class="faith-text">Frymën e Shenjtë, brenda-banimi i së Cilit aftëson besimtarin të jetojë një jetë të shenjtë, që të mund të dëshmojë dhe punojë për Zotin Jezu Krisht.</p></li>
+              <li><p class="faith-topic" lang="sq-x-geg">Kisha</p><p class="faith-text">Unitetin e Frymës së të gjithë besimtarëve të vërtetë, Kishës, Trupit të Krishtit.</p></li>
+              <li><p class="faith-topic" lang="sq-x-geg">Ringjallja</p><p class="faith-text">Ringjalljen si për të shpëtuarit ashtu edhe për të humburit; ata që janë shpëtuar në ringjalljen e jetës, ata që janë të humbur në ringjalljen e mallkimit.</p></li>
+            </ol>
+          </blockquote>
+          <p class="faith-source">Burimi: Deklarata e Besimit e VUSH, vush.al</p>
+          <p class="faith-link"><a href="https://vush.al/wp-content/uploads/2020/08/Deklarata-e-Besimit-te-VUSH.pdf" class="inline-link" target="_blank" rel="noopener noreferrer">Dokumenti origjinal (PDF, vush.al)<span class="vh"> (hapet në nji skedë të re)</span></a></p>
         </div>
       </div>
     </section>
@@ -212,12 +201,13 @@
       <div class="wrap">
         <div class="read prose">
           <h2 class="t-h2" id="vush-h">Kush âsht Vëllazëria Ungjillore e Shqipërisë (VUSH)?</h2>
-          <div class="ph">
-          <p class="vh">Kjo pjesë ka hala vetëm tekst të përkohshëm, që ka me u zëvendësue me tekstin e vërtetë.</p>
-          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <p class="ph-text" lang="la" aria-hidden="true">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-          <p class="flag ph-flag" aria-hidden="true">Tekst i përkohshëm — ka me u zëvendësue</p>
-        </div>
+          <a href="https://vush.al/" class="vush-logo" target="_blank" rel="noopener noreferrer"><img src="../assets/img/vush-logo.jpg" width="1411" height="656" decoding="async" alt="Logoja e Vëllazërisë Ungjillore të Shqipërisë (VUSH)" loading="lazy"><span class="vh"> (hapet në nji skedë të re)</span></a>
+          <p>VUSH flet në emën të kishave ungjillore të Shqipnisë, të bashkimeve të tyne dhe të organizatave ungjillore.</p>
+          <p>Vëllazëria u krijue në vitin 1892 prej <a href="https://sq.wikipedia.org/wiki/Gjerasim_Qiriazi" hreflang="sq" class="inline-link" target="_blank" rel="noopener noreferrer">Gjerasim Qiriazit<span class="vh"> (hapet në nji skedë të re)</span></a> dhe disa atdhetarësh, për me përhapë Ungjillin, për me botue letërsi në shqip dhe për me ngritë shkolla shqipe. Ungjillorët e asaj kohe hapën në Korçë nji kishë, nji shkollë vajzash dhe nji shkollë të së dielës, dhe nxorën gazetën "Letra e Vëllazërisë". Në vitin 1908 ata ishin ndër organizatorët e Kongresit të Manastirit. Bashkësia ungjillore u rrit me vite dhe në vitin 1940 numëronte disa qindra anëtarë. Regjimi komunist i persekutoi ungjillorët, dhe në vitin 1967 shteti ndaloi çdo praktikë fetare e mbylli institucionet fetare. Në fund të asaj kohe, kisha ungjillore që Korça kishte pasë para luftës ishte pakësue në rreth pesë burra besimtarë.</p>
+          <p>Me rënien e komunizmit u rikthye liria fetare. Në vitin 1992 Vëllazëria e nisi prap punën, tue vazhdue rrugën e Gjerasim Qiriazit, Grigor Cilkës, Kristo Dakos dhe ungjillorëve të tjerë të hershëm. Sot ka kisha ungjillore në çdo qytet të Shqipnisë, dhe VUSH i nxit ato me kenë ma të bashkueme e mbështet ungjillizimin në vend.</p>
+          <p>VUSH njihet me ligj prej shtetit shqiptar si bashkësi fetare dhe bân pjesë në Aleancën Ungjillore Evropiane e në Aleancën Ungjillore Botërore.</p>
+          <p class="vush-link"><a href="https://vush.al/" class="inline-link" target="_blank" rel="noopener noreferrer">Faqja zyrtare: vush.al<span class="vh"> (hapet në nji skedë të re)</span></a></p>
+          <p class="vush-source">Burimet: vush.al; Departamenti i Shtetit i SHBA-së (2000); Fondacioni Konrad Adenauer (2025)</p>
           <p class="member"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg><span>Anëtare e Vëllazërisë Ungjillore të Shqipërisë (VUSH) <span class="mark" lang="en">[verify]</span></span></p>
         </div>
       </div>
@@ -227,17 +217,13 @@
       <div class="wrap grid-2">
         <div class="prose">
           <h2 class="t-h2" id="klubi-h">Klubi i anglishtes</h2>
-          <div class="ph">
-          <p class="vh">Kjo pjesë ka hala vetëm tekst të përkohshëm, që ka me u zëvendësue me tekstin e vërtetë.</p>
-          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <p class="flag ph-flag" aria-hidden="true">Tekst i përkohshëm — ka me u zëvendësue</p>
-        </div>
+          <p>Nji grup i vogël të rritunish dhe fëmijësh që mësojnë me folë anglisht si gjuhë të dytë. Sponsorizohet nga Kisha Jeta Triumfale.</p>
         </div>
         <div class="times">
           <dl>
-            <div><dt>Dita</dt><dd>[Dita]</dd></div>
-            <div><dt>Ora</dt><dd>[Ora]</dd></div>
-            <div class="wide"><dt>Vendi</dt><dd>[Vendi]</dd></div>
+            <div><dt>Dita</dt><dd>E mërkurë</dd></div>
+            <div><dt>Ora</dt><dd>17:30</dd></div>
+            <div class="wide"><dt>Vendi</dt><dd>Kisha Jeta Triumfale</dd><dd class="club-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rruga%20Musa%20Demi%201%2C%20Sarand%C3%AB%2C%20Albania" class="club-addr-link" data-club-map target="_blank" rel="noopener noreferrer"><svg class="club-pin" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 21.5s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg><span class="club-addr-text">Rruga Musa Demi 1, Sarandë, Shqipni</span><span class="vh"> (hapet në nji skedë të re)</span></a></dd></div>
           </dl>
         </div>
       </div>
@@ -256,35 +242,19 @@
             </details>
             <details>
               <summary>Si duhet me u veshë?</summary>
-              <div class="answer"><div class="ph">
-          <p class="vh">Kjo pjesë ka hala vetëm tekst të përkohshëm, që ka me u zëvendësue me tekstin e vërtetë.</p>
-          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <p class="flag ph-flag" aria-hidden="true">Tekst i përkohshëm — ka me u zëvendësue</p>
-        </div></div>
+              <div class="answer"><p>Veshuni rehat. Veshje e përditshme, kostum apo fustan, varet prej jush.</p></div>
             </details>
             <details>
               <summary>Sa zgjat shërbesa?</summary>
-              <div class="answer"><div class="ph">
-          <p class="vh">Kjo pjesë ka hala vetëm tekst të përkohshëm, që ka me u zëvendësue me tekstin e vërtetë.</p>
-          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <p class="flag ph-flag" aria-hidden="true">Tekst i përkohshëm — ka me u zëvendësue</p>
-        </div></div>
+              <div class="answer"><p>Shërbesa zgjat rreth nji orë e gjysmë.</p></div>
             </details>
             <details>
               <summary>A ka program për fëmijët?</summary>
-              <div class="answer"><div class="ph">
-          <p class="vh">Kjo pjesë ka hala vetëm tekst të përkohshëm, që ka me u zëvendësue me tekstin e vërtetë.</p>
-          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <p class="flag ph-flag" aria-hidden="true">Tekst i përkohshëm — ka me u zëvendësue</p>
-        </div></div>
+              <div class="answer"><p>Ka nji kënd lojërash për fëmijët.</p></div>
             </details>
             <details>
               <summary>A mundem me ardhë nëse nuk kam kenë kurrë në kishë?</summary>
-              <div class="answer"><div class="ph">
-          <p class="vh">Kjo pjesë ka hala vetëm tekst të përkohshëm, që ka me u zëvendësue me tekstin e vërtetë.</p>
-          <p class="ph-text" lang="la" aria-hidden="true">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <p class="flag ph-flag" aria-hidden="true">Tekst i përkohshëm — ka me u zëvendësue</p>
-        </div></div>
+              <div class="answer"><p>Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja ma e rëndësishme për ju këtë javë.</p></div>
             </details>
           </div>
         </div>
@@ -299,13 +269,12 @@
         </div>
         <div>
           <ul class="info">
-            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div class="val"><span class="lbl">Adresa</span><br>Lagjja nr. 1<br>Sarandë 9701, Shqipni</div></li>
-            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div class="val"><span class="lbl">Telefoni</span><br>+355 69 000 0000</div></li>
-            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><div class="val"><span class="lbl">Email</span><br>info@example.com</div></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div class="val"><span class="lbl">Adresa</span><br>Rruga Musa Demi 1<br>Sarandë, Shqipni</div></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div class="val"><span class="lbl">Telefoni</span><br><a href="tel:+355695731274" class="contact-link">069 573 1274</a></div></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><div class="val"><span class="lbl">Email</span><br><a href="mailto:kishasarande@gmail.com" class="contact-link">kishasarande@gmail.com</a></div></li>
           </ul>
-          <p class="example-note"><svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Adresa, telefoni dhe emaili janë shembuj për këtë propozim.</span></p>
           <div class="btn-row" style="margin-top:28px">
-            <a href="https://www.facebook.com/profile.php?id=100082502967281" class="btn btn-secondary">Na ndiqni në Facebook</a>
+            <a href="https://www.facebook.com/profile.php?id=100082502967281" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Na ndiqni në Facebook<span class="vh"> (hapet në nji skedë të re)</span></a>
           </div>
         </div>
       </div>
@@ -315,7 +284,6 @@
   <footer class="site-footer on-black">
     <div class="wrap">
       <div class="foot-brand">
-        <svg class="em" width="53" height="64" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#em"/></svg>
         <div class="txt">
           <p class="wm1">Kisha Jeta Triumfale</p>
           <p class="wm2">Sarandë</p>
@@ -331,22 +299,21 @@
         <div>
           <h2>Na kontaktoni</h2>
           <address>
-            <p>Adresa: Lagjja nr. 1<br>Sarandë 9701, Shqipni</p>
-            <p>Telefoni: +355 69 000 0000</p>
-            <p>Email: info@example.com</p>
+            <p>Adresa: Rruga Musa Demi 1<br>Sarandë, Shqipni</p>
+            <p>Telefoni: <a href="tel:+355695731274" class="contact-link">069 573 1274</a></p>
+            <p>Email: <a href="mailto:kishasarande@gmail.com" class="contact-link">kishasarande@gmail.com</a></p>
           </address>
         </div>
         <div>
           <h2>Na ndiqni</h2>
           <ul>
-            <li><a href="https://www.facebook.com/profile.php?id=100082502967281">Na ndiqni në Facebook</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=100082502967281" target="_blank" rel="noopener noreferrer">Na ndiqni në Facebook<span class="vh"> (hapet në nji skedë të re)</span></a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
         <p>© 2026 Kisha Jeta Triumfale. Të gjitha të drejtat e rezervueme.</p>
         <a href="#top" class="to-top">Kthehuni nalt <svg class="ic ic-sm" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a>
-        <p class="em-note">[Vendi për emblemën] · Emblema e vërtetë ka me ardhë prej tabelës së kishës.</p>
       </div>
     </div>
   </footer>

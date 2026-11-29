@@ -26,8 +26,8 @@ Black lightbox sign above the door:
 | Panel | Black | `--sign-black`: the header, the hero, the footer |
 | Name | White, bold, condensed capitals: "KISHA JETA TRIUMFALE / SARANDË" | White Oswald 700 capitals |
 | Tagline | Smaller white capitals (the Albanian linguist is confirming the wording; working reading "NDËRTOJMË KISHËN NDËRSA ECIM ME PERËNDINË") | Used only after the linguist confirms it. Until then it carries `[verify]`. The string now lives in the copy deck as `sign.tagline` and `sign.tagline_caps` (section 16.1). |
-| Left emblem | White dove above a red cross standing on an open rust-brown book | Redrawn as a simple placeholder SVG (section f) |
-| Right logo | "VUSH" with a red cross (Vëllazëria Ungjillore e Shqipërisë, a separate organization) | **Never drawn, never copied.** Open question 2 |
+| Left emblem | White dove above a red cross standing on an open rust-brown book | Redrawn as a simple placeholder SVG (section f) <br>⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked. |
+| Right logo | "VUSH" with a red cross (Vëllazëria Ungjillore e Shqipërisë, a separate organization) | **Never drawn, never copied.** Open question 2 <br>⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (standing rules): the official VUSH logo file is now used, unchanged, in the VUSH section of the site; it is still never drawn or redrawn. |
 
 Cautions:
 1. The photo is a Google Street View capture with a "© 2026 Google" watermark. It is **reference only**. It never appears on any page and is never published as an asset.
@@ -55,7 +55,7 @@ What it must NOT feel like: a nightclub (too much black), a political party (too
 
 | Token | Hex | Use |
 |---|---|---|
-| `--sign-black` | `#141210` | Header bar, hero, footer, emblem tile. Both modes |
+| `--sign-black` | `#141210` | Header bar, hero, footer, emblem tile. Both modes <br>⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked. |
 | `--sign-white` | `#FFFFFF` | Text and icons on `--sign-black` |
 | `--on-black-muted` | `#B0A89F` | Secondary text on black (the "SARANDË" line, footer small print) |
 | `--cross-red` | `#C81A1F` | The cross; red buttons; red rules. Same as light `--primary` |
@@ -252,6 +252,7 @@ Set `<html lang="sq">` so `text-transform: uppercase` turns ë into Ë correctly
 
 - **Desktop:** full-width `--sign-black` bar, 72px tall, sticky. In dark mode add a 1px `--border` line at the bottom.
   1. Left: emblem tile (section f) at 44px, then the wordmark, 12px gap.
+      ⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked.
       - **a.** Line 1: "KISHA JETA TRIUMFALE", Oswald 700, 18px, uppercase, .04em, white.
       - **b.** Line 2: "SARANDË", Oswald 500, 11px, uppercase, .24em, `--on-black-muted`.
   2. Center/right: **Ballina · Rreth nesh · Na vizitoni · Shërbesat · Predikimet · Ngjarjet · Kontakt** (copy deck nav keys). Oswald 500 15px uppercase white, 24px apart.
@@ -259,6 +260,7 @@ Set `<html lang="sq">` so `text-transform: uppercase` turns ë into Ë correctly
       - **b.** Hover: underline in white at 50%.
   3. Far right: **SQ | EN** toggle (Oswald 500 13px, active white, inactive `--on-black-muted`), then a primary button **"Planifikoni vizitën"** (min-height 40px in the header).
 - **Phone (show at 375px):** 60px bar. Emblem 36px + wordmark line 1 only at 15px. Right: a menu button (three-line icon, 48px target) with its spoken label held in the copy deck as `a11y.menu_btn` (section 16.11). Opened: full-screen `--sign-black` sheet, nav items Oswald 600 28px uppercase stacked, 56px rows, primary button at the bottom, full width.
+  ⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked.
 - Seven nav items do not fit below about 1100px. Below 1100px use the phone pattern.
 
 ### Hero sample (one, full width)
@@ -305,6 +307,7 @@ Why 65%: over the brightest possible photo, a 65% `#141210` overlay still gives 
     - **c.** Sea: `#1E4A55` band with four thin horizontal lines in `#8DB8BF` at 25%, some broken.
     - **d.** Label: now held in the copy deck as `imgfx.placeholder` (section 16.8); the real photo's alt text and caption are the `photo1` to `photo6` keys (section 18.6).
     - **e.** No sun, no gold, no cross in the scenery. The cross lives in the emblem only.
+        ⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked.
 3. **Tile C:** plain placeholder box `[Foto: bashkësia]` with a caption line in `--muted`.
 
 ### Crops (show as a row of outlined frames with the ratio printed inside)
@@ -323,7 +326,11 @@ Crop rule: keep faces and the main subject in the right 55% of hero crops, so th
 
 ## f. Emblem placeholder (stand-in SVG)
 
+⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked.
+
 A simple redraw of the sign's emblem, built by hand. It is a **placeholder**, labeled as one, until the church supplies its original art. It is NOT the VUSH logo, and nothing from the VUSH logo is drawn.
+
+⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (standing rules): the official VUSH logo file is now used, unchanged, in the VUSH section of the site; it is still never drawn or redrawn.
 
 - **Tile:** `viewBox="0 0 100 120"`. A `--sign-black` rounded rectangle, `rx="8"`, fills the whole box. The dove is white, so the emblem always sits on black, like on the sign. Never place the white dove on a light background.
 - **Dove (top, white `#FFFFFF`), flying up and to the right:**
@@ -359,6 +366,7 @@ A simple redraw of the sign's emblem, built by hand. It is a **placeholder**, la
   4. **D · Components:** buttons (all states, on light and on black), the inline link sample, the nav bar at desktop width and at 375px (closed and open), the card, then the hero.
   5. **E · Image treatment:** tiles A, B, C, the full-width Sarandë strip, then the crop frames.
   6. **F · Emblem:** the three sizes, the lockup, the favicon.
+     ⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked.
 - Footer of the board: a `--sign-black` band with the 4px rust bottom-of-sign band reversed on top. Text: "Look-and-feel board v2. Placeholders in [brackets]." in English.
 - Phone width: 16px side gutter, no horizontal scroll. Swatch grid 2 columns, crop frames stack.
 
@@ -381,6 +389,8 @@ Never copied: their text, tagline, logo, photos or colors.
 ## Open questions for Rob (max 4)
 
 1. **Emblem art:** can the church send the original dove-cross-book artwork (or a clear photo of it)? Until then the site uses the stand-in, labeled as a placeholder.
+   ⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked.
 2. **VUSH:** does the church want to show its VUSH membership on the site? If yes, only as plain text (wording checked by the Albanian linguist), never the VUSH logo, and only with the church's OK.
+   ⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (standing rules): the official VUSH logo file is now used, unchanged, in the VUSH section of the site; it is still never drawn or redrawn.
 3. **The sea:** keep the Ionian duotone (Treatment B) for Sarandë photos, or stay strictly black, white, red and rust?
 4. **Photos:** can the church send real photos (building, a service, people who agreed to be shown, the sea view)? The look changes most when real photos land.

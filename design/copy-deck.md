@@ -126,6 +126,8 @@ Note: card 3 implies the church runs a kids' program. Check this with the church
 
 ## 9. Location and contact
 
+⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): `loc.city` (English is now "Saranda, Albania"), the `loc.ph_*` placeholders (real address, phone and email) and `loc.btn_directions` (retired; the button is now `map.open_link`, "Open in Google Maps").
+
 | Key | AL | EN |
 |---|---|---|
 | loc.heading | Ku ndodhemi | Where to Find Us |
@@ -210,6 +212,7 @@ Source: the Albanian Bible on YouVersion (bible.com), version code **ALBB**, lab
     - **a.** **Sarandë** is the base form. Use it in addresses, on maps, on the city line, and after *në* ("në Sarandë" = in Sarandë).
     - **b.** **Saranda** is the "the" form. Use it when the town is the subject of a sentence ("Saranda është...") or after *nga* ("nga Saranda" = from Sarandë).
     - **c.** **English:** use "Sarandë" in the address, to match Google Maps. "Saranda" is fine in English running text.
+      ⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): 15.2.c only. Rob gave the English address as "Rruga Musa Demi 1, Saranda, Albania", so the English town line is "Saranda, Albania" (`loc.city`). Albanian pages keep "Sarandë".
 
 ## 16. Look-and-feel board (added 2026-10-23)
 
@@ -228,7 +231,7 @@ Source: the Albanian Bible on YouVersion (bible.com), version code **ALBB**, lab
 2. **Tagline: [verify].** The photo is a low-resolution capture. The words fit the letter shapes and the line is correct Albanian, but the small letters are blurry. Keep `[verify]` until someone checks a sharper photo or asks the church.
     - **a.** Grammar is sound: *ndërtojmë* (we build), *kishën* (the church, object form), *ndërsa* (while / as), *ecim* (we walk), *me Perëndinë* (with God).
     - **b.** It is not a known published motto. A web search found no other use of the phrase, so it is likely the church's own line.
-3. **Membership line: wording only, not the logo.** The sign carries the VUSH logo. We do not copy that logo.
+3. **Membership line: wording only, not the logo.** The sign carries the VUSH logo. We do not copy or redraw the logo from the sign. (Since 2026-11-12 the VUSH section shows VUSH's official logo file, unchanged; see 21.9.)
     - **a.** *Anëtare* is the feminine form because it agrees with *Kisha* (the church). The masculine *anëtar i* would be wrong here.
     - **b.** Use the full name. Do not write "e VUSH-it" or "e VUSH-së": how the bare acronym takes endings is not settled, and the full name avoids the problem.
     - **c.** English: "Evangelical Brotherhood of Albania" is the literal name. "Albanian Evangelical Alliance" is also used in the international press. Pick one and keep it.
@@ -316,6 +319,8 @@ The church name stays in Albanian in the English version too. It is a proper nam
 | imgfx.placeholder | [Foto e kishës] | [Church photo] |
 
 ### 16.9 Emblem
+
+*RETIRED on the site 2026-11-12 (KJT-SI-004 edit 18). Rob: "You can remove, "[Emblem placeholder] · The real emblem will come from the church sign."" The emblem stand-in and its note are gone from the header and footer, and `emblem.placeholder` and `emblem.note` are deleted from the 3 live strings files. The 10 held files still carry them (unused). This table, `board.emblem` (16.2) and the BIBLA note (16.11 note 4.a) are board history only.*
 
 | Key | AL | EN |
 |---|---|---|
@@ -499,7 +504,7 @@ home.tagline.trans_note is optional. Use it only if the design labels the Englis
 | about.mission.heading | Misioni ynë | Our Mission |
 | about.mission.ph | [Deklarata e misionit] | [Mission statement] |
 | about.beliefs.heading | Çfarë besojmë | What We Believe |
-| about.beliefs.intro | Më poshtë janë pikat kryesore të besimit tonë. | Below are the core points of our faith. |
+| about.beliefs.intro (RETIRED 2026-11-12, see 21.8) | Më poshtë janë pikat kryesore të besimit tonë. | Below are the core points of our faith. |
 | about.beliefs.item1 | [Pika e besimit 1] | [Belief point 1] |
 | about.beliefs.item2 | [Pika e besimit 2] | [Belief point 2] |
 | about.beliefs.item3 | [Pika e besimit 3] | [Belief point 3] |
@@ -666,7 +671,7 @@ events.btn_calendar is optional. In a skeleton it can be shown but should do not
 
 ## 18. Concept update (added 2026-10-23, ticket KJT-SK-002)
 
-*PARTLY RETIRED 2026-11-12 (KJT-SI-004): section 18 describes the 7-page build. Its placement notes (pages, forms, notice.form, flag.confirm calm lines, leader cards, events, the About page, the English band and callouts) are history. The two facts (18.1, 18.2), the example data (18.4), the alt text and captions (18.6) and the VUSH wording (18.7) are still the source for their keys. What the one page uses now: section 21.*
+*PARTLY RETIRED 2026-11-12 (KJT-SI-004): section 18 describes the 7-page build. Its placement notes (pages, forms, notice.form, flag.confirm calm lines, leader cards, events, the About page, the English band and callouts) are history. The two facts (18.1, 18.2), the alt text and captions (18.6) and the VUSH wording (18.7) are still the source for their keys. The example contact data (18.4) is superseded by the real data in 21.11. What the one page uses now: section 21.*
 
 **Summary:** The skeleton becomes a polished design concept to show the pastor. Two real facts are now known: the Sunday service is at 10:00, and services usually have English translation. Contact details become harmless example data. A slim ribbon on every page says this is a design concept, not the church's official site. Unknown facts stay unconfirmed, but are shown as calm sentences with a small flag instead of bare brackets. Same rules as section 0: polite "ju", every ë and ç kept, Albanian sentence case.
 
@@ -748,6 +753,8 @@ The meaning is "services usually have English translation". *Zakonisht* = usuall
 
 ### 18.4 Example contact data
 
+⚠ SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): Rob gave the real address, phone and email (KJT-SI-004 edit 9). The example values below (Lagjja nr. 1, postcode 9701, +355 69 000 0000, info@example.com), `contact.example_note` and the town-only "Merrni udhëzime" link are history. Notes 2 and 3 (no `tel:` / `mailto:`) no longer apply: the real phone and email are links now.
+
 | Key | AL | EN |
 |---|---|---|
 | loc.address (replaces loc.ph_address) | Lagjja nr. 1 | Lagjja nr. 1 |
@@ -792,7 +799,8 @@ The meaning is "services usually have English translation". *Zakonisht* = usuall
 
 #### 18.5.2 Calm text for unconfirmed sections
 
-*RETIRED 2026-11-12 (KJT-SI-004), except the four `about.beliefs.item1` to `item4` topic headings (still used in `#besimi`). The calm sentence plus `[Për t'u konfirmuar me kishën]` is gone; unknown sections are now lorem placeholder blocks with `ph.flag` (21.5).*
+*RETIRED 2026-11-12 (KJT-SI-004), except the four `about.beliefs.item1` to `item4` topic headings (still used in `#besimi`, now as labels over VUSH's statement, 21.10). The calm sentence plus `[Për t'u konfirmuar me kishën]` is gone; unknown sections are now lorem placeholder blocks with `ph.flag` (21.5). `about.beliefs.item_text` is retired.*
+⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md 21.10 (the docs writer): `#besimi` is no longer a placeholder. It quotes VUSH's Statement of Faith; note 1 below ("make no statement of what is believed") applies to the labels only.
 
 Pattern: one short sentence that claims nothing, plus the small flag.confirm `[Për t'u konfirmuar me kishën]` in muted small type. No bare brackets as body text.
 
@@ -880,7 +888,9 @@ Launch note only, not for this concept: before the real site goes public, the ch
 
 ### 18.7 VUSH membership line
 
-Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (VUSH)"** / "Member of the Evangelical Brotherhood of Albania (VUSH)". Feminine *Anëtare* agrees with *Kisha*. **I recommend showing it** as plain text (no logo) (now in the `#vush` section of the one page; the About page is retired), since it is on the church's own sign, with the small `[verify]` flag kept until the church confirms the membership is current.
+Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (VUSH)"** / "Member of the Evangelical Brotherhood of Albania (VUSH)". Feminine *Anëtare* agrees with *Kisha*. **I recommend showing it** as plain text (now in the `#vush` section of the one page; the About page is retired), since it is on the church's own sign, with the small `[verify]` flag kept until the church confirms the membership is current.
+
+⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md 21.9 (docs writer): "(no logo)". The `#vush` section now shows VUSH's official logo file, unchanged, plus real text about VUSH. The membership line itself is unchanged and still plain text with [verify].
 
 ### 18.8 Keys whose values change (checklist for the engineer)
 
@@ -905,6 +915,7 @@ Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (
 *PARTLY RETIRED 2026-11-12 (KJT-SI-004): Gheg text for the removed pages and forms (19.3.7 About, 19.3.8 Ministries, 19.3.9 Sermons and Events, 19.3.10 Contact, 19.3.11 Plan Your Visit) is retired. The Gheg for the new one-page keys is in section 21. The 10 held languages (19.2a) still carry the old 7-page keys and must be updated from the final text before any is published.*
 
 **Summary:** Every page exists once per published language; 3 today (Tosk, Gheg, English in full below). 10 more are held, not published (19.2a). Tosk = the current Albanian pages at `site/` root, unchanged, and still the default. Gheg = new pages in `site/geg/`, same filenames. English stays in `site/en/`. Facts are the same in all versions (Sunday 10:00; usually English translation; the same example contact data). The concept ribbon shows in all of them.
+⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): "the same example contact data". The contact data is real now and the same in all versions.
 
 ### 19.1 Decisions
 
@@ -927,7 +938,7 @@ Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (
     - **c.** **Kept standard on purpose:** final *-ë* stays where the standard writes it. The circumflex (nasal *â*) appears only in *âsht* and the *bâ-* forms, so the text is easy to read. Words that are the same in both dialects stay the same. A row that matches Tosk is correct Gheg, not a gap.
     - **d.** **Avoided "njoftoj" for "announce".** In Gheg *njoftoj* means "to know, get to know", so "Orari do të njoftohet" would read wrongly. I used *shpall* (announce) and *lajmëroj* (let know). *Njoftohuni me…* is used where "get to know" is meant.
     - **e.** **Bible verse: the standard text stays, marked `lang="sq"`.** The 19th-century Gheg New Testament exists, but I cannot verify its exact wording for 1 Corinthians 15:57, and its old spelling would not suit the site. I will not invent a Gheg quotation. The verse and its reference stay exactly as in section 13.
-    - **f.** **Proper names stay as written:** church name, sign tagline (still `[verify]`, `lang="sq"`), the VUSH organisation name, "Sarandë", the example address "Lagjja nr. 1".
+    - **f.** **Proper names stay as written:** church name, sign tagline (still `[verify]`, `lang="sq"`), the VUSH organisation name, "Sarandë", the street (now the real "Rruga Musa Demi 1", 21.11; it was the example "Lagjja nr. 1").
 
 3. **`lang` and `hreflang` codes**
     - **a.** **Tosk: `lang="sq"`, `hreflang="sq"`.** Plain "sq" means standard Albanian, which is what this page is. I rejected "als" (the ISO code for Tosk): no screen reader or browser maps it to an Albanian voice, and Wikipedia uses "als" for Alemannic German, so tools mislabel it.
@@ -1047,6 +1058,7 @@ Grammar: *prej* takes the ablative, so "prej **Kishës** Jeta Triumfale" (the st
 #### 19.3.4 Footer (all pages)
 
 *PARTLY RETIRED 2026-11-12 (KJT-SI-004): `footer.col_about`, `footer.about_text` and `footer.col_links` are retired. The footer translation line now uses `trans.short`.*
+⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): the `footer.contact.*` rows (example address, phone, email). The footer builds its contact lines from `loc.label_*` + `loc.address`, `loc.city`, `loc.phone`, `loc.email`.
 
 | Key | GEG |
 |---|---|
@@ -1064,8 +1076,8 @@ Grammar: *prej* takes the ablative, so "prej **Kishës** Jeta Triumfale" (the st
 | footer.contact.email (new key) | Email: info@example.com |
 | footer.col_follow | Na ndiqni |
 | footer.copyright | © 2026 Kisha Jeta Triumfale. Të gjitha të drejtat e rezervueme. |
-| emblem.placeholder | [Vendi për emblemën] |
-| emblem.note | Emblema e vërtetë ka me ardhë prej tabelës së kishës. |
+| ~~emblem.placeholder~~ RETIRED (edit 18, 21.8) | [Vendi për emblemën] |
+| ~~emblem.note~~ RETIRED (edit 18, 21.8) | Emblema e vërtetë ka me ardhë prej tabelës së kishës. |
 
 *Tue jetue* is the Gheg form of *duke jetuar* ("living"). The footer link list reuses the nav labels plus header.btn.
 
@@ -1126,6 +1138,8 @@ Grammar: *prej* takes the ablative, so "prej **Kishës** Jeta Triumfale" (the st
 
 #### 19.3.6 Location and example contact data
 
+⚠ SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): the Gheg example values below (Lagjja nr. 1, 9701, +355 69 000 0000, info@example.com), `loc.btn_directions` and `contact.example_note` are history. Current Gheg: 21.11.
+
 | Key | GEG |
 |---|---|
 | loc.label_address | Adresa |
@@ -1154,7 +1168,7 @@ Grammar: *prej* takes the ablative, so "prej **Kishës** Jeta Triumfale" (the st
 | about.mission.text | Së shpejti kemi me nda këtu misionin tonë. |
 | sign.member | Anëtare e Vëllazërisë Ungjillore të Shqipërisë (VUSH) [verify] (unchanged: the organisation's own name) |
 | about.beliefs.heading | Çka besojmë |
-| about.beliefs.intro | Ma poshtë janë pikat kryesore të besimit tonë. |
+| about.beliefs.intro (RETIRED 2026-11-12, see 21.8) | Ma poshtë janë pikat kryesore të besimit tonë. |
 | about.beliefs.item1 | Bibla |
 | about.beliefs.item2 | Perëndia |
 | about.beliefs.item3 | Jezu Krishti |
@@ -1344,7 +1358,7 @@ Code review found that the people-count field on Planifikoni vizitën showed the
 
 ## 21. One-page site (added 2026-11-12, ticket KJT-SI-004)
 
-Rob: "I want to really simplify the site so that it just has the information we need." The 7 pages became one scrolling page per language. Strings below are copied from `tools/strings/sq.json`, `sq-x-geg.json` and `en.json`. The strings files are the source; update both together. Same rules as section 0: polite "ju", keep every ë and ç. Gheg follows 19.1.2. The 10 held languages do not have these keys yet.
+Rob: "I want to really simplify the site so that it just has the information we need." The 7 pages became one scrolling page per language. Phase 2 (same day): real VUSH text, history and logo (21.9), VUSH's Statement of Faith (21.10) and the pastor title "Pastor" (21.4). Strings below are copied from `tools/strings/sq.json`, `sq-x-geg.json` and `en.json`. The strings files are the source; update both together. Same rules as section 0: polite "ju", keep every ë and ç. Gheg follows 19.1.2. The 10 held languages do not have these keys yet.
 
 ### 21.1 Page sections (order and ids)
 
@@ -1354,8 +1368,9 @@ Rob: "I want to really simplify the site so that it just has the information we 
 
 1. **Pastor bio** (keys `pastor.*`): Rob's own text. Tosk is his, with one typo fix: "kishes" to "kishës". Gheg and English were written by the Albanian linguist, adding nothing.
 2. **Denomination:** the bio calls the church "ungjillore" (evangelical). That is the church's own text. No other section adds a denomination. This partly supersedes 18.5.2 note 3.
-3. **Other real text:** Sunday 10:00, English translation usually available, the Facebook link, and the FAQ answer in 21.6 (`pv.faq.a5`).
-4. **Not real (example data):** address, phone, email. The VUSH membership line stays plain text marked [verify].
+3. **Other real text:** Sunday 10:00, English translation usually available, the Facebook link, all 5 FAQ answers in 21.6 (`pv.faq.a1` to `a5`), the church's address, phone and email in 21.11, the VUSH section text in 21.9 (facts about VUSH, not about the church), and VUSH's Statement of Faith in 21.10 (VUSH's text, marked [verify] until the pastor confirms the church holds it).
+4. **Example data:** none left. Address, phone and email are real since KJT-SI-004 edit 9 (21.11). The VUSH membership line stays plain text marked [verify]; the membership is not verified (21.9).
+   ⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): the earlier "Not real (example data): address, phone, email".
 
 ### 21.3 Jump menu and headings (new keys)
 
@@ -1381,14 +1396,19 @@ Rob: "I want to really simplify the site so that it just has the information we 
 | Key | Tosk | Gheg | English |
 |---|---|---|---|
 | pastor.name | Elmas Shehu | Elmas Shehu | Elmas Shehu |
-| pastor.title | Pastor \| Predikues \| Bachelor në Teologji | Pastor \| Predikues \| Bachelor në Teologji | Pastor \| Preacher \| Bachelor in Theology |
+| pastor.title | Pastor | Pastor | Pastor |
 | pastor.bio1 | Elmas Shehu është pastor dhe predikues i krishterë në Sarandë, Shqipëri. Ai ka përfunduar studimet Bachelor në Teologji pranë International School of Theology and Leadership (ISTL Albania). | Elmas Shehu âsht pastor dhe predikues i krishterë në Sarandë, Shqipni. Ai ka përfundue studimet Bachelor në Teologji pranë International School of Theology and Leadership (ISTL Albania). | Elmas Shehu is a Christian pastor and preacher in Sarandë, Albania. He completed his Bachelor's studies in Theology at the International School of Theology and Leadership (ISTL Albania). |
 | pastor.bio2 | Ai shërben në kishën ungjillore "Jeta Triumfale", ku i është përkushtuar predikimit të Fjalës së Perëndisë, formimit të dishepujve dhe ndërtimit të një komuniteti të mbështetur në dashurinë, besimin dhe shpresën në Krishtin. | Ai shërben në kishën ungjillore "Jeta Triumfale", ku i âsht përkushtue predikimit të Fjalës së Perëndisë, formimit të dishepujve dhe ndërtimit të nji komuniteti të mbështetun në dashurinë, besimin dhe shpresën në Krishtin. | He serves at the evangelical church "Jeta Triumfale", where he is devoted to preaching the Word of God, forming disciples, and building a community grounded in love, faith and hope in Christ. |
 | pastor.bio3 | Vizioni i tij është të ndihmojë njerëzit të gjejnë jetë tek Perëndia, të ecin me Perëndinë dhe të bëhen pjesë aktive e ndërtimit të kishës. | Vizioni i tij âsht me ndihmue njerëzit që të gjejnë jetë tek Perëndia, të ecin me Perëndinë dhe të bâhen pjesë aktive e ndërtimit të kishës. | His vision is to help people find life in God, walk with God, and become an active part of building the church. |
-| pastor.photo.label | [Vendi për foton e pastorit] | [Vendi për foton e pastorit] | [Pastor photo placeholder] |
-| pastor.photo.alt | Vendi për foton e pastorit. Kjo nuk është foto e tij. | Vendi për foton e pastorit. Kjo nuk âsht foto e tij. | Placeholder for the pastor's photo. This is not a picture of him. |
+| pastor.photo.alt (changed, edit 15) | Pastori Elmas Shehu | Pastori Elmas Shehu | Pastor Elmas Shehu |
+| ~~pastor.photo.label~~ RETIRED (edit 15) | [Vendi për foton e pastorit] | [Vendi për foton e pastorit] | [Pastor photo placeholder] |
 
-### 21.5 Placeholders, English Club (new keys)
+1. **pastor.title** changed 2026-11-12. Rob: "Change the titles under Elmas Shehu to just "Pastor"". It was "Pastor | Predikues | Bachelor në Teologji" (Tosk and Gheg) / "Pastor | Preacher | Bachelor in Theology" (English). The bio is unchanged; it still names the degree.
+2. **Pastor photo (edit 15, 2026-11-12).** Rob: "Use this image for the pastor. You can crop this down, but zoom in on the guy in the cap and gown". The real photo replaced the stand-in tile. `pastor.photo.alt` is now the plain name (copied verbatim from the 3 live strings files). It was "Vendi për foton e pastorit. Kjo nuk është foto e tij." / "Vendi për foton e pastorit. Kjo nuk âsht foto e tij." / "Placeholder for the pastor's photo. This is not a picture of him." `pastor.photo.label` is deleted from the 3 live files (linkcheck fails if it returns).
+   ⚠ PARTLY SUPERSEDED 2026-11-29 by CLAUDE.md "Pastor photo (edit 19)" (the docs writer): the photo source in this item (the graduation photo, "the guy in the cap and gown"). The alt-text change in this item still holds.
+3. **Pastor photo file (edit 19, 2026-11-29).** Rob: "replace the image we have for Elmas Shehu with this one, and see how it looks locally." `pastor-elmas-shehu.jpg` is now 432×540, cropped from `design/elmas.jpg` (part of the church's baptism photo). `pastor.photo.alt` is unchanged. Deployed to the login-protected preview on 2026-11-29. Details: CLAUDE.md "Pastor photo (edit 19)".
+
+### 21.5 Placeholders and English Club (new keys; the club is real text since edit 8)
 
 | Key | Tosk | Gheg | English |
 |---|---|---|---|
@@ -1397,22 +1417,44 @@ Rob: "I want to really simplify the site so that it just has the information we 
 | ph.lorem1 | Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. | (same) | (same) |
 | ph.lorem2 | Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. | (same) | (same) |
 | club.label_place | Vendi | Vendi | Place |
-| club.ph_day | [Dita] | [Dita] | [Day] |
-| club.ph_time | [Ora] | [Ora] | [Time] |
-| club.ph_place | [Vendi] | [Vendi] | [Place] |
+| club.text | Një grup i vogël të rriturish dhe fëmijësh që mësojnë të flasin anglisht si gjuhë të dytë. Sponsorizohet nga Kisha Jeta Triumfale. | Nji grup i vogël të rritunish dhe fëmijësh që mësojnë me folë anglisht si gjuhë të dytë. Sponsorizohet nga Kisha Jeta Triumfale. | A small group of adults and children learning to speak English as a second language. Sponsored by Kisha Jeta Triumfale. |
+| club.day | E mërkurë | E mërkurë | Wednesday |
+| club.time | 17:30 | 17:30 | 5:30 PM |
+| club.place | Kisha Jeta Triumfale | Kisha Jeta Triumfale | Kisha Jeta Triumfale |
+| ~~club.ph_day~~ RETIRED (edit 8) | [Dita] | [Dita] | [Day] |
+| ~~club.ph_time~~ RETIRED (edit 8) | [Ora] | [Ora] | [Time] |
+| ~~club.ph_place~~ RETIRED (edit 8) | [Vendi] | [Vendi] | [Place] |
 
 1. The lorem keys are the same in all three files on purpose (not translated). The lorem paragraphs carry `lang="la"` and `aria-hidden`; screen readers hear ph.sr_note instead.
-2. English Club day, time and place use the existing labels `service.label_day` and `service.label_time`, plus `club.label_place`.
+2. RETIRED (KJT-SI-004 edit 8): the English Club is no longer a placeholder. Its rows still use the labels `service.label_day`, `service.label_time` and `club.label_place`; the values are now `club.day`, `club.time`, `club.place`.
+3. English Club source (Rob, KJT-SI-004 edit 8): "English Club / Content = "A small group of adults and children learning to speak English as a second language. Sponsored by Kisha Jeta Triumfale" / Day: Wednesday / Time: 5:30PM / Place: Kisha Jeta Triumfale". English adds a final full stop; "5:30PM" shows as "5:30 PM" to match "10:00 AM". No cost or sign-up info (Rob gave none).
+4. **Club address (edit 14, 2026-11-12).** Rob: "For the English Club, add this below "Kisha Jeta Triumfale" "Rruga Musa Demi 1 Saranda, Albania". The address can be on one line, and a map pin so clicking it opens Maps in a new tab". No new keys: the line is `loc.address` + ", " + `loc.city` (21.11), so it shows "Rruga Musa Demi 1, Sarandë, Shqipëri" (Tosk), "Rruga Musa Demi 1, Sarandë, Shqipni" (Gheg), "Rruga Musa Demi 1, Saranda, Albania" (English). The link also carries the hidden `a11y.new_tab` note.
 
 ### 21.6 FAQ
 
 1. **Kept, real, shown first and open:** `pv.faq.q5` + `pv.faq.a5` ("A ka përkthim në anglisht?" / "Po, zakonisht shërbesat kanë përkthim në anglisht.").
-2. **Questions kept, answers are placeholders** (lorem + flag): `pv.faq.q1` (what to wear), `q2` (how long the service is), `q3` (kids' program), `q4` (first time in church).
+2. **Answers 1 to 4 are real (Rob, KJT-SI-004 edit 12, 2026-11-12).** Each is one plain paragraph; no placeholder. Copied verbatim from the 3 live strings files:
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| pv.faq.q1 | Si duhet të vishem? | Si duhet me u veshë? | What should I wear? |
+| pv.faq.a1 (changed, edit 16) | Vishuni rehat. Veshje e përditshme, kostum apo fustan, varet nga ju. | Veshuni rehat. Veshje e përditshme, kostum apo fustan, varet prej jush. | Dress comfortably. Casual attire, a suit, or a dress, it's up to you. |
+| pv.faq.q2 | Sa zgjat shërbesa? | Sa zgjat shërbesa? | How long is the service? |
+| pv.faq.a2 (new) | Shërbesa zgjat rreth një orë e gjysmë. | Shërbesa zgjat rreth nji orë e gjysmë. | The service runs about 1.5 hours. |
+| pv.faq.q3 | A ka program për fëmijët? | A ka program për fëmijët? | Is there a program for kids? |
+| pv.faq.a3 (new) | Ka një kënd lojërash për fëmijët. | Ka nji kënd lojërash për fëmijët. | There is a play area for the children. |
+| pv.faq.q4 | A mund të vij nëse nuk kam qenë kurrë në kishë? | A mundem me ardhë nëse nuk kam kenë kurrë në kishë? | Can I come if I've never been to church? |
+| pv.faq.a4 (new) | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja më e rëndësishme për ju këtë javë. | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja ma e rëndësishme për ju këtë javë. | Absolutely! Make it the highest priority you have this week. |
+
+   - **a0.** **a1 changed (edit 16, 2026-11-12).** Rob: "Change "Dress comfortably. If you like casual attire, a suit or a dress, then wear that." to "Dress comfortably. Casual attire, a suit, or a dress, it's up to you."" The table shows the new text in all 3 languages. Old a1: "Vishuni rehat. Qoftë veshje e përditshme, kostum apo fustan, vishni atë që ju pëlqen." / "Veshuni rehat. Qoftë veshje e përditshme, kostum apo fustan, veshni atë që ju pëlqen." / "Dress comfortably. If you like casual attire, a suit or a dress, then wear that."
+   - **a.** English is Rob's wording with small fixes: "suit" and "a" in a1 (history: the old a1), and a2 written as "The service runs about 1.5 hours." The kids' answer (a3) is only "There is a play area for the children."; nothing more is said about a kids' program.
+   - **b.** Tosk and Gheg follow Rob's English, polite "ju". All Albanian is checked by the Albanian linguist before it ships (standing rule).
+   ⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.6 (the docs writer): the earlier note 2, "Questions kept, answers are placeholders (lorem + flag)".
 3. `pv.faq.answer` ("Përgjigjja do të shtohet së shpejti.") is no longer used.
 
 ### 21.7 Reused keys (unchanged)
 
-`title.home`, `meta.home`, `skip.link`, `header.menu_btn`, `top.link`, the ribbon keys, `lang.group_label`, `lang.label`, the `hero.*` keys (primary button jumps to `#oraret`, the "About us" button to `#historia`), `trans.short` (hero line and footer), `service.heading`, `service.name`, `service.label_day`, `service.label_time`, `service.label_lang`, `service.day`, `service.time`, `service.lang` (the times card), `loc.*` (address, example data), `contact.subtitle`, `contact.example_note`, `footer.col_contact`, `footer.col_follow`, `footer.col_times`, `footer.times_line`, `footer.tagline`, `footer.copyright`, `emblem.*`, `about.story.heading` (History heading), `about.vush`, `about.beliefs.intro` and `about.beliefs.item1` to `item4` (faith topic headings), `pv.faq.heading`, `photo1.alt` (bay hero), `photo4.alt` and `photo4.caption` (shared meal).
+`title.home`, `meta.home`, `skip.link`, `header.menu_btn`, `top.link`, the ribbon keys, `lang.group_label`, `lang.label`, the `hero.*` keys (primary button jumps to `#oraret`, the "About us" button to `#historia`), `trans.short` (hero line and footer), `service.heading`, `service.name`, `service.label_day`, `service.label_time`, `service.label_lang`, `service.day`, `service.time`, `service.lang` (the times card), `loc.*` (labels, address, phone, email, Facebook button; values changed in 21.11), `contact.subtitle`, `footer.col_contact`, `footer.col_follow`, `footer.col_times`, `footer.times_line`, `footer.tagline`, `footer.copyright`, `about.story.heading` (History heading), `about.vush`, `about.beliefs.item1` to `item4` (faith topic labels; `item5` to `item7` are new, 21.10), `pv.faq.heading`, `photo1.alt` (bay hero), `photo4.alt` and `photo4.caption` (shared meal).
 
 1. The jump menu is labelled by its visible text (`jump.label`, through `aria-labelledby`). It has no separate label key.
 2. **Kept in the files but not used today:** `photo1.caption` (the hero has no caption) and the alt and caption keys of `photo2`, `photo3`, `photo5`, `photo6`. They are kept on purpose, with their reviewed text, so a photo can be swapped back in (see the photo list in `tools/build-site.js`).
@@ -1422,3 +1464,102 @@ Rob: "I want to really simplify the site so that it just has the information we 
 Retired with the 6 inner pages and the removed parts: `title.about` to `title.visit`, `meta.about` to `meta.visit`, `nav.about` to `nav.contact`, `crumb.*`, `notice.form`, `contact.form.*`, `pv.form.*`, `pv.title`, `pv.subtitle`, `pv.parking.*`, `pv.kids.*`, `pv.faq.answer`, `visit.*`, `min.*`, `msg.*`, `sermons.*`, `events.*`, `about.title`, `about.subtitle`, `about.mission.*`, `about.leaders.*`, `about.leader1` to `about.leader3.*`, `about.cta.*`, `welcome.*`, `verse.*`, `sign.tagline`, `footer.col_about`, `footer.about_text`, `nav.aria_footer`. Whether each is still present in the strings files is the engineer's cleanup; the build does not read them. (The photo2, photo3, photo5 and photo6 keys are NOT retired: they are kept on purpose, 21.7 note 2.) Sections 3, 5 to 8, 11, 17.3 to 17.8, 19.3.7 to 19.3.11 and 20 above are marked retired.
 
 **Removed in the review fix loop (2026-11-12).** The English band under the hero, the English-translation callout, the lead line in `#oraret` and the long translation paragraph are gone. These keys were deleted from the 3 live strings files (`sq.json`, `sq-x-geg.json`, `en.json`): `service.when_text`, `trans.full`, `trans.callout.heading`, `trans.callout.text`, `nav.aria_main`, and (in `en.json` and `sq-x-geg.json` only) `en.trans.banner.lead` and `en.trans.banner.rest`. The 10 held strings files still contain them; they are dropped when those files are updated from the final text. The other `en.trans.*` and `pv.trans.*` keys are retired too (18.2). Sunday 10:00 now shows in the hero, the times card and the footer. "English translation usually available" shows in the hero, the times card (Language row), the footer and FAQ q5.
+
+**Retired in phase 2 (2026-11-12):** `about.beliefs.intro` ("Më poshtë janë pikat kryesore të besimit tonë." / "Below are the core points of our faith."). It said "our faith"; the IP ruling says the lead must name VUSH as the source instead (`faith.lead`, 21.10). It is gone from the 3 live strings files; the 10 held files still have it. The faith placeholder block (lorem + flag under the four topics) is retired too; `#besimi` now holds VUSH's real text.
+
+**Retired in edits 15 and 18 (2026-11-12):** `pastor.photo.label` (the stand-in tile is gone; the real photo uses `pastor.photo.alt`, 21.4) and `emblem.placeholder`, `emblem.note` (the emblem stand-in is gone, 16.9). Deleted from the 3 live strings files; the 10 held files still have `emblem.*`. (`emblem.*` was listed as reused in 21.7 until edit 18.)
+
+**Retired in edits 9 to 12 (2026-11-12):** `contact.example_note` ("Adresa, telefoni dhe emaili janë shembuj për këtë propozim." / "The address, phone and email are examples for this concept."): the contact data is real now. `loc.btn_directions` ("Merrni udhëzime" / "Get Directions"): replaced by `map.open_link` ("Hapeni në Google Maps" / "Open in Google Maps"; Rob, edit 11: "Or just change "GET DIRECTIONS" to "OPEN IN GOOGLE MAPS""). Neither key is in the 3 live strings files any more; the 10 held files may still have them. The FAQ answer placeholder blocks are retired too (21.6).
+
+### 21.9 VUSH section (new keys, KJT-SI-004 phase 2, 2026-11-12)
+
+Rob: "For the VUSH section, use this page and their logo and flesh out a information about VUSH, and a link to their official site: https://vush.al/". Then (edit 4): "With Vush, provide a paragraph on what happened to it before 1992. Let's do at least a paragraph or 2 on it's history." Written fresh by the Albanian linguist. Facts from vush.al, the U.S. Department of State (2000) and the Konrad Adenauer Foundation (2025); Albanian Wikipedia was a fact check only. No sentence is copied or translated from any source (IP attorney's rulings 1 and 2). VUSH's president is not named, on purpose. Copied verbatim from the 3 live strings files.
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| vush.text1 | VUSH flet në emër të kishave ungjillore të Shqipërisë, të bashkimeve të tyre dhe të organizatave ungjillore. | VUSH flet në emën të kishave ungjillore të Shqipnisë, të bashkimeve të tyne dhe të organizatave ungjillore. | VUSH speaks on behalf of Albania's evangelical churches, their unions and the country's evangelical organisations. |
+| vush.text2 (changed) | Vëllazëria u krijua në vitin 1892 nga Gjerasim Qiriazi dhe disa atdhetarë, me qëllim që të përhapnin Ungjillin, të botonin letërsi në shqip dhe të ngrinin shkolla shqipe. Ungjillorët e asaj kohe hapën në Korçë një kishë, një shkollë vajzash dhe një shkollë të së dielës, dhe nxorën gazetën "Letra e Vëllazërisë". Në vitin 1908 ata ishin ndër organizatorët e Kongresit të Manastirit. Bashkësia ungjillore u rrit me vite dhe në vitin 1940 numëronte disa qindra anëtarë. Regjimi komunist i persekutoi ungjillorët, dhe në vitin 1967 shteti ndaloi çdo praktikë fetare e mbylli institucionet fetare. Në fund të asaj kohe, kisha ungjillore që Korça kishte pasur para luftës ishte pakësuar në rreth pesë burra besimtarë. | Vëllazëria u krijue në vitin 1892 prej Gjerasim Qiriazit dhe disa atdhetarësh, për me përhapë Ungjillin, për me botue letërsi në shqip dhe për me ngritë shkolla shqipe. Ungjillorët e asaj kohe hapën në Korçë nji kishë, nji shkollë vajzash dhe nji shkollë të së dielës, dhe nxorën gazetën "Letra e Vëllazërisë". Në vitin 1908 ata ishin ndër organizatorët e Kongresit të Manastirit. Bashkësia ungjillore u rrit me vite dhe në vitin 1940 numëronte disa qindra anëtarë. Regjimi komunist i persekutoi ungjillorët, dhe në vitin 1967 shteti ndaloi çdo praktikë fetare e mbylli institucionet fetare. Në fund të asaj kohe, kisha ungjillore që Korça kishte pasë para luftës ishte pakësue në rreth pesë burra besimtarë. | The Brotherhood was founded in 1892 by Gjerasim Qiriazi and several patriots, with the aim of spreading the Gospel, publishing literature in Albanian and setting up Albanian schools. Evangelicals of that time opened a church, a girls' school and a Sunday school in Korçë, and published the newspaper "Letra e Vëllazërisë" (The Brotherhood's Letter). In 1908 they were among the organisers of the Congress of Manastir. The evangelical community grew over the years, and in 1940 it numbered several hundred members. The communist regime persecuted evangelicals, and in 1967 the state banned all religious practice and closed religious institutions. By the end of that period, Korçë's pre-war evangelical church was down to about five believing men. |
+| vush.text3 (changed) | Me rënien e komunizmit u rikthye liria fetare. Në vitin 1992 Vëllazëria e nisi sërish punën, duke vazhduar rrugën e Gjerasim Qiriazit, Grigor Cilkës, Kristo Dakos dhe ungjillorëve të tjerë të hershëm. Sot ka kisha ungjillore në çdo qytet të Shqipërisë, dhe VUSH i nxit ato të jenë më të bashkuara e mbështet ungjillizimin në vend. | Me rënien e komunizmit u rikthye liria fetare. Në vitin 1992 Vëllazëria e nisi prap punën, tue vazhdue rrugën e Gjerasim Qiriazit, Grigor Cilkës, Kristo Dakos dhe ungjillorëve të tjerë të hershëm. Sot ka kisha ungjillore në çdo qytet të Shqipnisë, dhe VUSH i nxit ato me kenë ma të bashkueme e mbështet ungjillizimin në vend. | With the fall of communism, religious freedom returned. In 1992 the Brotherhood began its work again, carrying on the path of Gjerasim Qiriazi, Grigor Cilka, Kristo Dako and other early evangelicals. Today there are evangelical churches in every city in Albania, and VUSH encourages them to be more united and supports evangelism in the country. |
+| vush.text4 | VUSH njihet me ligj nga shteti shqiptar si bashkësi fetare dhe bën pjesë në Aleancën Ungjillore Evropiane e në Aleancën Ungjillore Botërore. | VUSH njihet me ligj prej shtetit shqiptar si bashkësi fetare dhe bân pjesë në Aleancën Ungjillore Evropiane e në Aleancën Ungjillore Botërore. | VUSH is recognised in law by the Albanian state as a religious community and belongs to the European Evangelical Alliance and the World Evangelical Alliance. |
+| vush.link_label | Faqja zyrtare: vush.al | Faqja zyrtare: vush.al | Official website: vush.al |
+| vush.source (changed) | Burimet: vush.al; Departamenti i Shtetit i SHBA-së (2000); Fondacioni Konrad Adenauer (2025) | Burimet: vush.al; Departamenti i Shtetit i SHBA-së (2000); Fondacioni Konrad Adenauer (2025) | Sources: vush.al; U.S. Department of State (2000); Konrad Adenauer Foundation (2025) |
+| vush.logo_alt | Logoja e Vëllazërisë Ungjillore të Shqipërisë (VUSH) | Logoja e Vëllazërisë Ungjillore të Shqipërisë (VUSH) | Logo of the Evangelical Brotherhood of Albania (VUSH) |
+
+1. **Order on the page:** `vush.heading` (21.3) · the official logo on a white tile, linked to https://vush.al/ (alt `vush.logo_alt`) · `vush.text1` to `text4` · text link `vush.link_label` to https://vush.al/ · small credit line `vush.source` (plain text, no links) · membership line `about.vush` with [verify].
+2. **Changed in phase 2 (edit 4):** `vush.text2` and `vush.text3` are now two history paragraphs (before 1992, then 1992 to today). The earlier one-sentence versions are replaced. `vush.source` now names three sources; it was "Burimi: vush.al" / "Source: vush.al". Do not add Wikipedia to the source line (IP ruling 2).
+3. **Qiriazi link (Rob, edit 5):** "Create a hyperlink using "Gjerasim Qiriazi" to go to https://sq.wikipedia.org/wiki/Gjerasim_Qiriazi". The build links the first mention only, the whole word ("Gjerasim Qiriazi" in Tosk and English, "Gjerasim Qiriazit" in Gheg). The strings stay plain text; do not add a link to them.
+4. **Membership is NOT verified.** No source names Kisha Jeta Triumfale or a member church in Sarandë. Until it is confirmed, the section is information about VUSH, not a membership claim. `about.vush` keeps its [verify] mark.
+5. **Wording rule:** never "approved by", "endorsed by" or "official partner", in any language. The logo alt text must not claim membership or approval.
+6. **Logo:** the official file only, unchanged, once, in this section only, after the heading, at most 180×90 px. Never draw, redraw or alter it (IP rulings 1 and 2). Go-live conditions: `design/site-spec.md` section 9.
+
+### 21.10 Statement of Faith (new keys, KJT-SI-004 phase 2, 2026-11-12)
+
+Rob (edit 3): "For "Statement of Faith" look through the VUSH site and see if you can find it". The text is VUSH's own "Deklarata e Besimit e VUSH", all 7 articles word for word, from https://vush.al/wp-content/uploads/2020/08/Deklarata-e-Besimit-te-VUSH.pdf (linked, never re-hosted). Copied verbatim from the 3 live strings files.
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| faith.lead | Më poshtë është Deklarata e Besimit e Vëllazërisë Ungjillore të Shqipërisë (VUSH), fjalë për fjalë. | Ma poshtë âsht Deklarata e Besimit e Vëllazërisë Ungjillore të Shqipërisë (VUSH), fjalë për fjalë. | Below is the Statement of Faith of the Evangelical Brotherhood of Albania (VUSH), translated from Albanian. |
+| faith.we_believe | Ne besojmë në… | Ne besojmë në… | We believe in… |
+| about.beliefs.item1 | Bibla | Bibla | The Bible |
+| about.beliefs.item2 | Perëndia | Perëndia | God |
+| about.beliefs.item3 | Jezu Krishti | Jezu Krishti | Jesus Christ |
+| about.beliefs.item4 | Shpëtimi | Shpëtimi | Salvation |
+| about.beliefs.item5 (new) | Fryma e Shenjtë | Fryma e Shenjtë | The Holy Spirit |
+| about.beliefs.item6 (new) | Kisha | Kisha | The Church |
+| about.beliefs.item7 (new) | Ringjallja | Ringjallja | The Resurrection |
+| faith.text1 | Shkrimin e Shenjtë të Biblës siç u dha fillimisht nga Perëndia, të frymëzuar në mënyrë hyjnore, të pagabueshëm, tërësisht të besueshëm; dhe si autoritetin më të lartë në të gjitha çështjet e besimit dhe të sjelljes. | (same as Tosk) | The Holy Scripture of the Bible as originally given by God, divinely inspired, infallible, entirely trustworthy; and as the highest authority in all matters of faith and conduct. |
+| faith.text2 | Një Perëndi, përjetësisht ekzistues në tre persona, Ati, Biri dhe Fryma e Shenjtë. | (same as Tosk) | One God, eternally existing in three persons, the Father, the Son and the Holy Spirit. |
+| faith.text3 | Zotin tonë Jezu Krisht—Perëndia i shfaqur në mish, lindjen e tij virgjërore, jetën e tij njerëzore pa mëkat, mrekullitë e Tij hyjnore, vdekjen e Tij zëvendësuese dhe shlyese, ringjalljen e Tij trupore, ngritjen e Tij në Qiell, veprën e Tij ndërmjetësuese, dhe kthimin e Tij personal në pushtet dhe lavdi. | (same as Tosk) | Our Lord Jesus Christ—God manifested in the flesh, His virgin birth, His sinless human life, His divine miracles, His substitutionary and atoning death, His bodily resurrection, His ascension into Heaven, His mediating work, and His personal return in power and glory. |
+| faith.text4 | Shpëtimin e njeriut të humbur dhe mëkatar përmes gjakut të derdhur të Zotit tonë Jezu Krisht me anë të besimit pavarësisht nga veprat, dhe ripërtëritjen me anë të Frymës së Shenjtë. | (same as Tosk) | The salvation of lost and sinful man through the shed blood of our Lord Jesus Christ, by faith apart from works, and regeneration by the Holy Spirit. |
+| faith.text5 | Frymën e Shenjtë, brenda-banimi i së Cilit aftëson besimtarin të jetojë një jetë të shenjtë, që të mund të dëshmojë dhe punojë për Zotin Jezu Krisht. | (same as Tosk) | The Holy Spirit, whose indwelling enables the believer to live a holy life, so that he may witness and work for the Lord Jesus Christ. |
+| faith.text6 | Unitetin e Frymës së të gjithë besimtarëve të vërtetë, Kishës, Trupit të Krishtit. | (same as Tosk) | The unity of the Spirit of all true believers, the Church, the Body of Christ. |
+| faith.text7 | Ringjalljen si për të shpëtuarit ashtu edhe për të humburit; ata që janë shpëtuar në ringjalljen e jetës, ata që janë të humbur në ringjalljen e mallkimit. | (same as Tosk) | The resurrection of both the saved and the lost; those who are saved to the resurrection of life, those who are lost to the resurrection of damnation. |
+| faith.translation_note | (not in this file) | (not in this file) | This is an unofficial translation. The Albanian original is the official text. |
+| faith.source | Burimi: Deklarata e Besimit e VUSH, vush.al | Burimi: Deklarata e Besimit e VUSH, vush.al | Source: VUSH Statement of Faith, vush.al (translated from Albanian) |
+| faith.link_label | Dokumenti origjinal (PDF, vush.al) | Dokumenti origjinal (PDF, vush.al) | Original document in Albanian (PDF, vush.al) |
+
+1. **Order on the page:** `faith.heading` (21.3) · `faith.lead` + [verify] · one quote: `faith.we_believe`, then 7 numbered items, each a small topic label (`about.beliefs.itemN`, ours, not VUSH's) over `faith.textN` (VUSH's) · English only: `faith.translation_note` · `faith.source` · `faith.link_label` (link to the PDF).
+2. **Word for word.** `faith.text1` to `text7` and `faith.we_believe` are VUSH's text, unchanged, including its spelling ("tij" / "Tij"). Never edit them. The only allowed change: VUSH's row of dots became one "…".
+3. **Gheg quotes the standard Tosk text** (`lang="sq"` on the quote). The Gheg file must hold the exact Tosk values for `faith.we_believe` and `faith.text1` to `text7`; the check compares them. Gheg's own words are only in `faith.lead`.
+4. **English is unofficial.** It is the linguist's literal translation, not WEA's wording. The note (`faith.translation_note`, English file only) says so; the IP ruling set its wording.
+5. **The lead names VUSH, never "our faith".** [verify] stays until the pastor confirms the church holds this statement. Then the linguist puts this in Albanian: "Our church holds the Statement of Faith of the Evangelical Brotherhood of Albania (VUSH)." Never "approved by VUSH".
+6. **Topic labels 5 to 7 are new** (Fryma e Shenjtë, Kisha, Ringjallja). Labels 1 to 4 are the old headings (18.5.2), reused.
+7. **No "social justice" wording** (Rob, edit 7: "Remove anything that remotely states "social justice""). This applies to every key in every language. VUSH's statement has none. If quoted material ever has it, drop that line; never reword it.
+
+### 21.11 Address, contact and map (KJT-SI-004 edits 9 and 11, 2026-11-12)
+
+Rob (edit 9): "WHere to find us: / Address: Rruga Musa Demi 1, Saranda, Albania / Phone: 0695731274 / Email: kishasarande@gmail.com / Update the map to be a real Google Map so the end-user can zoom in and out". Edit 11: "Leave the "SHOW MAP" button, since we want to warn people about tracking cookies and IP address. Still, remove the link "Open in GOogle Maps", because it is too busy. … Or just change "GET DIRECTIONS" to "OPEN IN GOOGLE MAPS"". Copied verbatim from the 3 live strings files.
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| loc.heading | Ku ndodhemi | Ku gjindemi | Where to Find Us |
+| loc.label_address | Adresa | Adresa | Address |
+| loc.address (changed) | Rruga Musa Demi 1 | Rruga Musa Demi 1 | Rruga Musa Demi 1 |
+| loc.city (changed) | Sarandë, Shqipëri | Sarandë, Shqipni | Saranda, Albania |
+| loc.label_phone | Telefoni | Telefoni | Phone |
+| loc.phone (changed) | 069 573 1274 | 069 573 1274 | 069 573 1274 |
+| loc.label_email | Email | Email | Email |
+| loc.email (changed) | kishasarande@gmail.com | kishasarande@gmail.com | kishasarande@gmail.com |
+| loc.btn_facebook | Na ndiqni në Facebook | Na ndiqni në Facebook | Follow Us on Facebook |
+| img.map (stand-in tag) | [Harta] | [Harta] | [Map] |
+| map.title (new; iframe title) | Harta: Kisha Jeta Triumfale, Rruga Musa Demi 1, Sarandë | Harta: Kisha Jeta Triumfale, Rruga Musa Demi 1, Sarandë | Map: Kisha Jeta Triumfale, Rruga Musa Demi 1, Saranda |
+| map.show_btn (new) | Shfaqni hartën | Shfaqni hartën | Show map |
+| map.notice (new) | Harta ofrohet nga Google. Ngarkimi i hartës i lejon Google të marrë adresën tuaj IP dhe të vendosë cookies. | Harta ofrohet prej Google. Ngarkimi i hartës i lejon Google me marrë adresën tuej IP dhe me vendosë cookies. | The map is provided by Google. Loading it lets Google receive your IP address and set cookies. |
+| map.open_link (new; the red button) | Hapeni në Google Maps | Hapeni në Google Maps | Open in Google Maps |
+
+1. **The street stays in Albanian on every page** (`lang="sq"` on English). The town line: "Sarandë" on Albanian pages; English uses Rob's "Saranda, Albania" (this supersedes 15.2.c). No postcode.
+2. **Phone:** shown as "069 573 1274" (local form, grouped for reading); the link is `tel:+355695731274` (international form, leading 0 dropped). **Email:** a `mailto:` link. Both link targets live in `tools/contact-links.js`, not in the strings.
+3. **Map wording:** `map.notice` sits next to "Show map" and warns before anything loads (compliance ruling 1). When the privacy page exists (go-live item G-1), the note links to it.
+4. **One button:** `map.open_link` replaced `loc.btn_directions` ("Merrni udhëzime" / "Get Directions", retired, 21.8). There is no second "Open in Google Maps" link in the map panel.
+5. Where they show: `#adresa` (street, town, button, map), `#kontakt` and the footer (street, town, phone, email).
+
+### 21.12 New-tab note (KJT-SI-004 edit 13, 2026-11-12)
+
+Rob: "Make all links to external sites use a new tab."
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| a11y.new_tab (new; screen readers only) | (hapet në një skedë të re) | (hapet në nji skedë të re) | (opens in a new tab) |
+
+1. Visually hidden, at the end of every link to another site; the build adds it (`extLink`). Never type it into a string.
+2. It is in the page's language, also when the link text itself is marked as another language (for example the Albanian "Gjerasim Qiriazi" on the English page).

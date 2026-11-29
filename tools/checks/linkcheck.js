@@ -1,13 +1,15 @@
 'use strict';
 // Static checks for the built site (links, images, a11y basics, every language version).
 // Since KJT-SI-004 the site is ONE scrolling page (index.html) per language: the checks below also
-// cover its sections, the "on this page" jump menu, the placeholder-text blocks and the pastor
-// photo stand-in, and fail if any retired inner page (or any other stray .html) is left behind.
+// cover its sections, the "on this page" jump menu, the placeholder-text blocks, the pastor photo
+// (one local file, no metadata), the two Google Maps links, and fail if any retired inner page (or any
+// other stray .html) is left behind.
 // The language versions come only from tools/strings/languages.json (via tools/languages.js).
 // Run from the repo root:  node tools/checks/linkcheck.js [siteDir]   (default: site/)
 // Exit code: 0 = no problems, 1 = at least one problem (so scripts and CI can rely on it).
 const fs = require('fs'), path = require('path');
 const SITE = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'site'));
+const { baseLang } = require('../languages');
 const LANGS = require('../languages').loadOrExit('linkcheck');
 const VERSIONS = LANGS.versions;
 const DEFAULT = LANGS.defaultVersion;
@@ -18,17 +20,75 @@ const KNOWN_PAGES = ['index.html'];
 const SECTIONS = ['oraret', 'adresa', 'pastori', 'historia', 'besimi', 'vush', 'klubi', 'pyetje', 'kontakt'];
 // Sections that must hold a placeholder block (no real text yet). The rule is property-based: every
 // .ph block carries its own flag + screen-reader note, and every ph-text sits inside one.
-const PLACEHOLDER_SECTIONS = ['historia', 'besimi', 'vush', 'klubi', 'pyetje'];
+const PLACEHOLDER_SECTIONS = ['historia'];
+// 1 = history only. The faith section holds VUSH's real statement (phase 2), the English Club has real
+// text (edit 8), and the 4 FAQ answers q1-q4 have real text (pv.faq.a1-a4, edit 12).
+const PH_BLOCKS = 1;
+// The visually hidden "opens in a new tab" note (a11y.new_tab) at the end of every link to another site.
+const NT_RE = /<span class="vh"([^>]*)>([^<]*)<\/span>/g;
+const dropNT = x => x.replace(NT_RE, '');
+// VUSH's Statement of Faith PDF (linked, never re-hosted) and the Gjerasim Qiriazi article (first mention in #vush).
+const FAITH_PDF = 'https://vush.al/wp-content/uploads/2020/08/Deklarata-e-Besimit-te-VUSH.pdf';
+const QIRIAZI = 'https://sq.wikipedia.org/wiki/Gjerasim_Qiriazi';
+const LOGO_SHA = '8f3c175b5de0dac7eba3589725f9169e571cfcb388934157e7412d878031e52b';   // the untouched official file
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const IMGDIR = path.join(SITE, 'assets', 'img');
 const files = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.html')) files.push(p); } })(SITE);
+// Map and contact links (KJT-SI-004 edit 9): the one source is tools/contact-links.js. In the HTML,
+// "&" is written "&amp;". Only these exact Google addresses are allowed (never google.com as a whole).
+const LINKS = require('../contact-links');
+const attrUrl = u => u.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const MAP_OPEN = attrUrl(LINKS.MAP_OPEN), MAP_EMBED = attrUrl(LINKS.MAP_EMBED);
+// The embed must be Google's own keyless "Share > Embed a map" form.
+if (!/^https:\/\/www\.google\.com\/maps\/embed\?pb=[^\s"'<>&]+$/.test(LINKS.MAP_EMBED)) { console.error('linkcheck: tools/contact-links.js MAP_EMBED is not a keyless https://www.google.com/maps/embed?pb=... link'); process.exit(1); }
 const ALLOWED = [
   /^https:\/\/fonts\.googleapis\.com(\/|$)/,
   /^https:\/\/fonts\.gstatic\.com$/,
+  /^https:\/\/vush\.al\/$/,
+  /^https:\/\/vush\.al\/wp-content\/uploads\/2020\/08\/Deklarata-e-Besimit-te-VUSH\.pdf$/,
+  /^https:\/\/sq\.wikipedia\.org\/wiki\/Gjerasim_Qiriazi$/,
   /^https:\/\/www\.facebook\.com\/profile\.php\?id=100082502967281$/,
-  /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=Sarand%C3%AB%2C%20Albania$/,
+  new RegExp('^' + reEsc(MAP_OPEN) + '$'),
 ];
+// Any Google address in a page must be one of these exactly (fonts, the open link, the embed).
+const GOOGLE_OK = new Set([MAP_OPEN, MAP_EMBED]);
+const isFontUrl = u => /^https:\/\/fonts\.(googleapis|gstatic)\.com(\/|$)/.test(u);
 let refs = 0, imgs = 0, problems = [];
+// VUSH logo file: read and hashed ONCE. A missing or unreadable file is one clear problem, not a crash.
+const sha = b => require('crypto').createHash('sha256').update(b).digest('hex');
+let logoSha = null;
+try { logoSha = sha(fs.readFileSync(path.join(IMGDIR, 'vush-logo.jpg'))); }
+catch (e) { problems.push(`VUSH: vush-logo.jpg missing (${e.code || e.message})`); }
+if (logoSha && logoSha !== LOGO_SHA) problems.push('VUSH: vush-logo.jpg differs from the official file (never alter the logo)');
+// Pastor photo (edit 15): the cropped file must carry no EXIF/GPS/XMP (no APP1 segment, no "Exif" bytes).
+try {
+  const pb = fs.readFileSync(path.join(IMGDIR, 'pastor-elmas-shehu.jpg'));
+  if (pb[0] !== 0xFF || pb[1] !== 0xD8) problems.push('pastor: pastor-elmas-shehu.jpg is not a JPEG');
+  let app1 = false;
+  for (let i = 2; i + 3 < pb.length;) {
+    if (pb[i] !== 0xFF) break;
+    const mk = pb[i + 1];
+    if (mk === 0xDA || mk === 0xD9) break;
+    if (mk === 0xE1) app1 = true;
+    i += 2 + pb.readUInt16BE(i + 2);
+  }
+  if (app1 || pb.includes('Exif') || pb.includes('http://ns.adobe.com/xap')) problems.push('pastor: pastor-elmas-shehu.jpg carries EXIF/XMP metadata (re-encode it so no camera/GPS data ships)');
+} catch (e) { problems.push(`pastor: pastor-elmas-shehu.jpg missing (${e.code || e.message})`); }
+// An image file counts as the logo if it is named vush-logo.* or has the logo's bytes under another name.
+const shaCache = new Map();
+const isLogoFile = abs => {
+  if (/vush-logo\.[a-z]+$/i.test(abs)) return true;
+  if (!logoSha) return false;
+  if (!shaCache.has(abs)) { try { shaCache.set(abs, sha(fs.readFileSync(abs))); } catch (_) { shaCache.set(abs, null); } }
+  return shaCache.get(abs) === logoSha;
+};
+// The logo is never in the stylesheet or the script (no background image, no icon): IP ruling 2, condition 2.
+for (const a of ['style.css', 'site.js']) {
+  let t = '';
+  try { t = fs.readFileSync(path.join(SITE, 'assets', a), 'utf8'); } catch (_) { continue; }
+  if (/vush-logo\.[a-z]+/i.test(t) || /url\([^)]*vush/i.test(t)) problems.push(`assets/${a}: references the VUSH logo file (allowed only as the one <img> in #vush)`);
+}
 const ids = {};
 for (const f of files) { const s = fs.readFileSync(f, 'utf8'); ids[f] = new Set([...s.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])); }
 for (const f of files) {
@@ -39,8 +99,8 @@ for (const f of files) {
     const v = m[2];
     if (v.startsWith('/')) { problems.push(`${rel}: leading slash ${v}`); continue; }
     if (/^file:/i.test(v)) { problems.push(`${rel}: file: ${v}`); continue; }
-    if (/^tel:/i.test(v)) { problems.push(`${rel}: tel: link ${v}`); continue; }
-    if (/^mailto:/i.test(v)) { if (!/@example\.com$/i.test(v)) problems.push(`${rel}: mailto not example.com ${v}`); continue; }
+    if (/^tel:/i.test(v)) { if (v !== LINKS.TEL) problems.push(`${rel}: tel: link ${v} (only ${LINKS.TEL})`); continue; }
+    if (/^mailto:/i.test(v)) { if (v !== LINKS.MAILTO) problems.push(`${rel}: mailto ${v} (only ${LINKS.MAILTO})`); continue; }
     if (/^https?:/i.test(v)) { if (!ALLOWED.some(r => r.test(v))) problems.push(`${rel}: external not allowed ${v}`); continue; }
     if (v === '' || v === '#') { problems.push(`${rel}: empty/# link`); continue; }
     const [p, hash] = v.split('#');
@@ -78,12 +138,25 @@ for (const f of files) {
   for (const m of s.matchAll(/aria-(controls|describedby|labelledby)="([^"]+)"/g)) for (const idv of m[2].split(/\s+/)) if (!ids[f].has(idv)) problems.push(`${rel}: aria-${m[1]} -> missing #${idv}`);
   const all = [...s.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]); const dup = all.filter((x, i) => all.indexOf(x) !== i); if (dup.length) problems.push(`${rel}: duplicate ids ${dup.join(',')}`);
   // skip link must be the first focusable element after <body>
-  const afterBody = s.slice(s.indexOf('<body>'));
+  const bodyAt = s.search(/<body\b/);
+  const afterBody = bodyAt < 0 ? '' : s.slice(bodyAt);
   const firstFocusable = afterBody.match(/<(a|button|input|textarea|select|summary)\b[^>]*>/);
   if (!firstFocusable || !/class="skip"/.test(firstFocusable[0])) problems.push(`${rel}: skip link is not first focusable`);
   const ribbons = (s.match(/class="concept-ribbon"/g) || []).length;
   if (SHOW_RIBBON && ribbons !== 1) problems.push(`${rel}: ribbon count ${ribbons}, expected 1`);
   if (!SHOW_RIBBON && ribbons !== 0) problems.push(`${rel}: ribbon present but showConceptRibbon is false`);
+  // Google (compliance ruling 1): every Google address anywhere in the page is a font address or
+  // exactly the open link or the embed; no <iframe> in the built page (the map loads only on "Show map").
+  for (const m of s.matchAll(/https?:\/\/[^\s"'<>]*(?:google|gstatic|googleapis|googleusercontent|ggpht|doubleclick|youtube)[^\s"'<>]*/gi)) {
+    if (!isFontUrl(m[0]) && !GOOGLE_OK.has(m[0])) problems.push(`${rel}: Google address not allowed ${m[0].slice(0, 120)}`);
+  }
+  if (/<iframe\b/i.test(s)) problems.push(`${rel}: an <iframe> in the built page (the map must load only after "Show map")`);
+  if (/AIza[0-9A-Za-z_-]{10,}/.test(s) || /google[^"'\s]*[?&](amp;)?key=/i.test(s)) problems.push(`${rel}: looks like a Google API key`);
+}
+// No API key in the hand-kept files or the link list either.
+for (const f of [path.join(SITE, 'assets', 'site.js'), path.join(SITE, 'assets', 'style.css'), path.join(__dirname, '..', 'contact-links.js')]) {
+  let t = ''; try { t = fs.readFileSync(f, 'utf8'); } catch (_) { continue; }
+  if (/AIza[0-9A-Za-z_-]{10,}/.test(t) || /google[^"'\s]*[?&]key=/i.test(t)) problems.push(`${path.basename(f)}: looks like a Google API key`);
 }
 // ---------- every language version in languages.json (the first one at the site root) ----------
 const pagesIn = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.html')).sort() : [];
@@ -116,6 +189,21 @@ for (const v of VERSIONS) {
     const htmlTag = (s.match(/<html\b[^>]*>/) || [''])[0];
     if (attr(htmlTag, 'lang') !== v.code) problems.push(`${rel}: html lang="${attr(htmlTag, 'lang')}" expected "${v.code}"`);
     if ((attr(htmlTag, 'dir') === 'rtl') !== rtl) problems.push(`${rel}: html dir="${attr(htmlTag, 'dir')}" but textDir is ${rtl ? 'rtl' : 'ltr'}`);
+    // Remembered language (KJT-SI-004 edit 10): every page lists exactly the published codes; ONLY the
+    // default page carries the redirect table (every other published version -> its own page, which
+    // exists). Held languages never appear in either.
+    const wantCodes = VERSIONS.map(w => w.code).join(' ');
+    if (attr(htmlTag, 'data-lang-codes') !== wantCodes) problems.push(`${rel}: html data-lang-codes="${attr(htmlTag, 'data-lang-codes')}" expected "${wantCodes}"`);
+    const redir = attr(htmlTag, 'data-lang-redirect');
+    if (v === DEFAULT) {
+      const wantRedir = VERSIONS.filter(w => w !== DEFAULT).map(w => `${w.code}=${w.dir}/${f}`).join(' ');
+      if (redir !== wantRedir) problems.push(`${rel}: html data-lang-redirect="${redir}" expected "${wantRedir}"`);
+      for (const pair of (redir || '').split(/\s+/).filter(Boolean)) {
+        const [code, target] = pair.split('=');
+        if (!VERSIONS.some(w => w.code === code && w !== DEFAULT)) problems.push(`${rel}: redirect table names "${code}", not a published non-default version`);
+        if (!target || !/^[a-z0-9-]+\/index\.html$/.test(target) || !fs.existsSync(path.join(SITE, target))) problems.push(`${rel}: redirect target "${target}" is not an existing folder/index.html`);
+      }
+    } else if (redir !== null) problems.push(`${rel}: data-lang-redirect on a page that is not the default (only the root page may redirect)`);
     // head: one alternate per version + x-default (the root page), relative, pointing at the same page
     const head = s.slice(0, s.indexOf('</head>'));
     const alts = [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]);
@@ -158,7 +246,13 @@ for (const v of VERSIONS) {
       if (!href || /^(\/|https?:)/.test(href)) problems.push(`${rel}: dropdown link ${w.code} href not relative: ${href}`);
       else if (resolve(href) !== expect(w)) problems.push(`${rel}: dropdown link ${w.code} -> ${href} (expected ${path.relative(SITE, expect(w))})`);
       if ((attr(a, 'aria-current') === 'true') !== (w.code === v.code)) problems.push(`${rel}: aria-current wrong on dropdown link ${w.code}`);
+      // site.js remembers a click only on links marked data-lang-pick
+      if (!/\sdata-lang-pick(\s|>|=)/.test(a)) problems.push(`${rel}: dropdown link ${w.code} has no data-lang-pick (its pick would not be remembered)`);
     });
+    // data-lang-pick only on the dropdown links and the review notice's link (never e.g. the Qiriazi link)
+    const pickN = (s.match(/<a\b[^>]*\sdata-lang-pick[\s>=]/g) || []).length;
+    const noteN = LANGS.isReviewed(v) ? 0 : 1;
+    if (pickN !== VERSIONS.length + noteN) problems.push(`${rel}: ${pickN} links carry data-lang-pick, expected ${VERSIONS.length + noteN} (dropdown links${noteN ? ' + the review notice link' : ''} only)`);
     if (f === 'index.html') onePage(s, rel, T);
     // Unchecked-translation notice: exactly one, first in <main>, on every page of a version with
     // "nativeReviewed": false; none on reviewed versions. Its link goes to the same page in the
@@ -175,6 +269,7 @@ for (const v of VERSIONS) {
       if (!nh) problems.push(`${rel}: unchecked-translation notice has no link`);
       else if (resolve(nh) !== expect(DEFAULT)) problems.push(`${rel}: notice link -> ${nh} (expected ${path.relative(SITE, expect(DEFAULT))})`);
       if (attr(na, 'hreflang') !== DEFAULT.code) problems.push(`${rel}: notice link hreflang="${attr(na, 'hreflang')}" expected "${DEFAULT.code}"`);
+      if (!/\sdata-lang-pick(\s|>|=)/.test(na)) problems.push(`${rel}: notice link has no data-lang-pick (a click on it must be remembered like a dropdown pick)`);
       const txt = decode(notes[0].replace(/^[\s\S]*<p>/, '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
       if (txt !== `${T['review.notice']} ${T['review.link']}`.replace(/\s+/g, ' ').trim()) problems.push(`${rel}: notice text does not match review.notice + review.link`);
     }
@@ -184,6 +279,13 @@ for (const v of VERSIONS) {
 // ---------- the one page: sections, jump menu, placeholders, pastor tile, no forms ----------
 function onePage(s, rel, T) {
   const P = m => problems.push(`${rel}: ${m}`);
+  // Back to top (KJT-SI-004 item 17): the footer link goes to #top, and #top is the <body>, never the
+  // sticky header (a sticky target moves the page only by its scroll margin). The browser check clicks it.
+  if (!/<body id="top">/.test(s)) P('#top is not the <body> ("Back to top" target)');
+  if (/<header\b[^>]*\sid="top"/.test(s)) P('id="top" on the sticky header (Back to top would not reach the top)');
+  if (!/<footer\b[\s\S]*<a href="#top" class="to-top">[\s\S]*<\/footer>/.test(s)) P('"Back to top" link to #top missing in the footer');
+  // The emblem stand-in and its placeholder note were removed (KJT-SI-004 item 18): they must not come back.
+  if (/<symbol id="em"|<use href="#em"|class="em-note"/.test(s)) P('emblem stand-in or its placeholder note is back (removed in KJT-SI-004)');
   const main = (s.match(/<main id="main"[^>]*>([\s\S]*)<\/main>/) || [])[1] || '';
   if (!main) { P('no <main id="main">'); return; }
   // sections in <main>: the hero, then exactly SECTIONS in order; each labelled by its own h2
@@ -223,8 +325,7 @@ function onePage(s, rel, T) {
   const sectionHtml = id => (main.match(new RegExp(`<section class="sec[^"]*" id="${id}"[\\s\\S]*?</section>`)) || [''])[0];
   // Property-based: every element with class "ph-text" has lang="la" aria-hidden="true" and sits inside
   // a <div class="ph"> block; every .ph block (no nested <div>) carries ITS OWN screen-reader note
-  // (ph.sr_note), ITS OWN visible flag (ph.flag) and at least one ph-text. The faith list is one block;
-  // each FAQ answer is its own block.
+  // (ph.sr_note), ITS OWN visible flag (ph.flag) and at least one ph-text.
   const phTexts = [...main.matchAll(/<(\w+)\b[^>]*class="ph-text"[^>]*>/g)];
   for (const m of phTexts) if (attr(m[0], 'lang') !== 'la' || attr(m[0], 'aria-hidden') !== 'true') P('placeholder text without lang="la" aria-hidden="true"');
   const phBlocks = [...main.matchAll(/<div class="ph">([\s\S]*?)<\/div>/g)];
@@ -247,31 +348,227 @@ function onePage(s, rel, T) {
     if (!h) { P(`section #${id} not found`); continue; }
     if (!/<div class="ph">/.test(h)) P(`#${id}: no placeholder block`);
   }
-  if (phBlocks.length !== 8) P(`${phBlocks.length} placeholder blocks, expected 8 (history, faith, VUSH, club, 4 FAQ answers)`);
-  // FAQ: q5 first and open with its real answer; q1-q4 with placeholder answers
+  if (phBlocks.length !== PH_BLOCKS) P(`${phBlocks.length} placeholder blocks, expected ${PH_BLOCKS} (history only)`);
+  // English Club: real text (club.text) and the day / time / place values, no placeholder
+  const club = sectionHtml('klubi');
+  if (!club) P('section #klubi not found');
+  else {
+    if (/class="ph-text"|<div class="ph">|class="flag ph-flag"/.test(club)) P('club: placeholder text or flag in #klubi (it has real text)');
+    // the build wraps the church name in <span lang="sq"> on non-Albanian pages; compare the text without it
+    const clubTxt = club.replace(/<[/]?span[^>]*>/g, '');
+    if (!clubTxt.includes(`<p>${escHtml(T['club.text'])}</p>`)) P('club: club.text paragraph missing from #klubi');
+    for (const k of ['club.day', 'club.time', 'club.place']) if (!clubTxt.includes(`<dd>${escHtml(T[k])}</dd>`)) P(`club: ${k} value missing from #klubi`);
+  }
+  // lorem anywhere on the page outside a .ph-text element (it would carry no flag and no note)
+  const noPh = s.replace(/<(\w+)\b[^>]*class="ph-text"[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+  if (/\blorem\b|\bipsum\b|dolor sit amet|consectetur adipiscing/i.test(noPh)) P('lorem text outside a .ph-text element');
+  // FAQ: q5 first and open with its real answer; q1-q4 each with its real answer (pv.faq.a1-a4,
+  // edit 12) as one plain paragraph, with no placeholder text, flag or note
   const faq = sectionHtml('pyetje');
   const det = [...faq.matchAll(/<details( open)?>\s*<summary>([^<]*)<\/summary>([\s\S]*?)<\/details>/g)];
   if (det.length !== 5) P(`FAQ has ${det.length} questions, expected 5`);
   else {
     if (!det[0][1] || decode(det[0][2]) !== T['pv.faq.q5'] || !det[0][3].includes(escHtml(T['pv.faq.a5']))) P('FAQ: q5 (English translation) is not first, open, with its answer');
-    det.slice(1).forEach((d, i) => { if (decode(d[2]) !== T[`pv.faq.q${i + 1}`] || !/class="ph-text"/.test(d[3])) P(`FAQ q${i + 1}: question or placeholder answer wrong`); });
+    det.slice(1).forEach((d, i) => {
+      const n = i + 1;
+      if (decode(d[2]) !== T[`pv.faq.q${n}`]) P(`FAQ q${n}: question wrong`);
+      if (!T[`pv.faq.a${n}`] || d[3].trim() !== `<div class="answer"><p>${escHtml(T[`pv.faq.a${n}`])}</p></div>`) P(`FAQ a${n}: answer is not pv.faq.a${n} as one plain paragraph`);
+      if (/class="ph-text"|<div class="ph">|class="flag ph-flag"/.test(d[3])) P(`FAQ a${n}: placeholder text or flag in the answer (it has real text)`);
+    });
   }
-  // pastor: real bio, no placeholder text; photo stand-in is role="img" with pastor.photo.alt and
-  // its visible label, and there is no <img> (no church photo may stand in for his face)
+  // pastor (edit 15): real bio, no placeholder text; exactly ONE <img> in #pastori: the local cropped file
+  // assets/img/pastor-elmas-shehu.jpg (only him in the file), alt = pastor.photo.alt, inside .pastor-photo.
+  // The old stand-in tile (role="img", visible label, pastor.photo.label) is gone.
   const pas = sectionHtml('pastori');
-  const tile = (pas.match(/<div class="pastor-photo"[^>]*>/) || [''])[0];
-  if (!tile) P('pastor: no photo stand-in');
+  const pImgs = [...pas.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
+  if (pImgs.length !== 1) P(`pastor: ${pImgs.length} images in #pastori, expected exactly the one pastor-elmas-shehu.jpg`);
   else {
-    if (attr(tile, 'role') !== 'img' || decode(attr(tile, 'aria-label') || '') !== T['pastor.photo.alt']) P('pastor: photo stand-in needs role="img" and aria-label = pastor.photo.alt');
-    if (!pas.includes(`<span class="pastor-photo-label">${escHtml(T['pastor.photo.label'])}</span>`)) P('pastor: visible pastor.photo.label missing');
+    if (!/^(\.\.\/)*assets\/img\/pastor-elmas-shehu\.jpg$/.test(attr(pImgs[0], 'src') || '')) P(`pastor: the image is not the local assets/img/pastor-elmas-shehu.jpg (${attr(pImgs[0], 'src')})`);
+    if (!(attr(pImgs[0], 'alt') || '').trim() || decode(attr(pImgs[0], 'alt')) !== T['pastor.photo.alt']) P('pastor: photo alt missing or not pastor.photo.alt');
+    if (!/<div class="pastor-photo"><img\b/.test(pas)) P('pastor: the photo is not inside div.pastor-photo');
   }
+  if (/role="img"|pastor-photo-label/.test(pas)) P('pastor: the old photo stand-in tile is still in #pastori');
+  if ('pastor.photo.label' in T) P('pastor: pastor.photo.label is still in the strings file (retired)');
   for (const k of ['pastor.name', 'pastor.bio1', 'pastor.bio2', 'pastor.bio3']) if (!decode(pas.replace(/<span lang="[^"]+">([^<]*)<\/span>/g, '$1')).includes(T[k])) P(`pastor: ${k} text missing`);
-  if (/<img\b/.test(pas)) P('pastor: an <img> in the pastor section');
   if (/class="ph-text"/.test(pas)) P('pastor: placeholder text in the pastor section (his bio is real)');
-  // VUSH: membership line stays plain text with [verify]; no picture in the section (never the VUSH logo)
+  // VUSH: membership line stays plain text with [verify]; the section holds exactly one picture, the official VUSH logo (checked below)
   const vush = sectionHtml('vush');
   if (!/<p class="member">[\s\S]*?\[verify\]/.test(vush)) P('VUSH: membership line with [verify] missing');
-  if (/<img\b/.test(vush) || (vush.match(/<svg\b/g) || []).length !== (vush.match(/<svg class="ic[ "]/g) || []).length) P('VUSH: a picture in the VUSH section (never draw the VUSH logo)');
+  if (/class="ph-text"|<div class="ph">/.test(vush)) P('VUSH: placeholder text in the VUSH section (it has real text)');
+  // VUSH logo (IP ruling 2026-11-12): exactly one image, the local official file, with alt, inside a link to https://vush.al/; no other picture; no drawn svg
+  const vImgs = [...vush.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
+  if (vImgs.length !== 1) P(`VUSH: ${vImgs.length} images in the VUSH section, expected exactly the one vush-logo.jpg`);
+  else {
+    if (!/^(\.\.\/)*assets\/img\/vush-logo\.jpg$/.test(attr(vImgs[0], 'src') || '')) P('VUSH: the image is not the local assets/img/vush-logo.jpg');
+    if (!(attr(vImgs[0], 'alt') || '').trim() || decode(attr(vImgs[0], 'alt')) !== T['vush.logo_alt']) P('VUSH: logo alt missing or not vush.logo_alt');
+    if (!/<a href="https:\/\/vush\.al\/"[^>]*>\s*<img\b/.test(vush)) P('VUSH: the logo is not inside a link to https://vush.al/');
+  }
+  if ((vush.match(/<svg\b/g) || []).length !== (vush.match(/<svg class="ic[ "]/g) || []).length) P('VUSH: a drawn picture (svg) in the VUSH section (never draw the VUSH logo)');
+  if (!/<a href="https:\/\/vush\.al\/"[^>]*class="inline-link"[^>]*>[^<]+(<span class="vh"[^>]*>[^<]*<\/span>)?<\/a>/.test(vush)) P('VUSH: text link to https://vush.al/ missing');
+  const qRe = new RegExp('<a\\b[^>]*href="' + reEsc(QIRIAZI) + '"[^>]*>([^<]*)(?:<span class="vh"[^>]*>[^<]*</span>)?</a>', 'g');
+  const vushPlain = vush.replace(qRe, '$1');
+  for (const k of ['vush.text1', 'vush.text2', 'vush.text3', 'vush.text4', 'vush.source', 'vush.link_label']) if (!vushPlain.includes(escHtml(T[k]))) P(`VUSH: ${k} text missing`);
+  // Gjerasim Qiriazi link (Rob, edit 5): exactly once on the page, inside #vush, on the FIRST mention of his name
+  const qAll = [...s.matchAll(qRe)], qIn = [...vush.matchAll(qRe)];
+  if (qAll.length !== 1 || qIn.length !== 1) P(`VUSH: Gjerasim Qiriazi link ${qAll.length} time(s) on the page, ${qIn.length} in #vush; expected exactly 1, in #vush`);
+  else {
+    if (!/^Gjerasim Qiriazi\p{L}*$/u.test(qIn[0][1])) P(`VUSH: Gjerasim Qiriazi link text is "${qIn[0][1]}"`);
+    if (vush.slice(0, qIn[0].index).replace(/<[^>]+>/g, '').includes('Gjerasim Qiriazi')) P('VUSH: the Gjerasim Qiriazi link is not on the first mention of his name');
+    // looks like the other links; it opens in a new tab like every external link (rule at the end of onePage)
+    if (attr(qIn[0][0], 'class') !== 'inline-link') P('VUSH: Gjerasim Qiriazi link must look like the other links (class inline-link)');
+  }
+  // Logo placement (IP ruling 2, condition 2): exactly once on the whole page, only inside #vush, after
+  // its heading. Never in the header, hero, menu, footer or head (favicon, og:image, twitter:image).
+  const pageDir = path.dirname(path.join(SITE, rel));
+  const logoRefs = [...s.matchAll(/\s(?:src|href|content|srcset|poster)="([^"]*)"/g)]
+    .filter(m => m[1].split(/[\s,]+/).some(u => u && !/^[a-z]+:/i.test(u) && /\.(jpe?g|png|gif|webp|svg|ico|avif)$/i.test(u.split('#')[0]) && isLogoFile(path.resolve(pageDir, u.split('#')[0]))));
+  const vStart = s.indexOf(vush), vEnd = vStart + vush.length;
+  if (logoRefs.length !== 1) P(`VUSH: the logo is referenced ${logoRefs.length} time(s) on the page, expected exactly 1 (in #vush)`);
+  const outside = logoRefs.filter(m => !vush || m.index < vStart || m.index > vEnd);
+  if (outside.length) P(`VUSH: the logo is referenced outside #vush (${outside.map(m => m[1]).join(', ')})`);
+  const head = s.slice(0, s.indexOf('</head>'));
+  if (/vush/i.test(head)) P('VUSH: the page head (favicon, og:image, twitter:image ...) mentions vush');
+  if ((s.match(/class="vush-logo"/g) || []).length !== (vush.match(/class="vush-logo"/g) || []).length) P('VUSH: a .vush-logo element outside #vush');
+  const hIdx = vush.search(/<h2\b/), lIdx = vush.search(/class="vush-logo"/);
+  if (lIdx >= 0 && (hIdx < 0 || lIdx < hIdx)) P('VUSH: the logo comes before the section heading');
+  // Statement of Faith (#besimi, IP ruling 2 section 3): VUSH's text in ONE blockquote (cite = the PDF),
+  // the credit line and the PDF link directly under it, [verify] until the pastor confirms, no placeholder.
+  const fa = sectionHtml('besimi');
+  const bqs = fa.match(/<blockquote\b[^>]*>/g) || [];
+  if (bqs.length !== 1) P(`faith: ${bqs.length} blockquotes in #besimi, expected 1`);
+  else {
+    if (attr(bqs[0], 'cite') !== FAITH_PDF) P('faith: blockquote cite is not the VUSH PDF URL');
+    // Albanian pages other than the default (Gheg) quote the standard text, marked with the default lang
+    const ver = VERSIONS.find(x => STRINGS[x.code] === T);
+    const albanianOther = ver && ver.code !== DEFAULT.code && baseLang(ver.code) === baseLang(DEFAULT.code);
+    if (albanianOther && attr(bqs[0], 'lang') !== DEFAULT.code) P(`faith: blockquote needs lang="${DEFAULT.code}" (the quote is the standard Albanian text)`);
+    if (albanianOther) for (const k of ['faith.we_believe', ...[1, 2, 3, 4, 5, 6, 7].map(i => 'faith.text' + i)]) if (T[k] !== STRINGS[DEFAULT.code][k]) P(`faith: ${k} differs from the default version (VUSH's text is quoted unchanged)`);
+    const other = ver && baseLang(ver.code) !== baseLang(DEFAULT.code);
+    const notes = (fa.match(/<p class="faith-note">([^<]*)<\/p>/g) || []);
+    if (other && (notes.length !== 1 || !fa.includes(`<p class="faith-note">${escHtml(T['faith.translation_note'] || '')}</p>`))) P('faith: translation note (faith.translation_note) missing on a translated page');
+    if (!other && notes.length) P('faith: translation note on an Albanian page');
+  }
+  if (!new RegExp('<a href="' + reEsc(FAITH_PDF) + '"[^>]*>[^<]+(<span class="vh"[^>]*>[^<]*</span>)?</a>').test(fa)) P('faith: link to the VUSH PDF missing');
+  if (!/<\/blockquote>\s*(<p class="faith-note">[^<]*<\/p>\s*)?<p class="faith-source">[^<]*<\/p>\s*<p class="faith-link"><a\b/.test(fa)) P('faith: credit line and PDF link are not directly under the quote');
+  if (!fa.includes(`<p class="faith-source">${escHtml(T['faith.source'])}</p>`)) P('faith: faith.source credit line missing');
+  if (!/\[verify\]/.test(fa)) P('faith: [verify] mark missing (it stays until the pastor confirms)');
+  if (/class="ph-text"|<div class="ph">|class="flag ph-flag"/.test(fa)) P('faith: placeholder text or flag in #besimi');
+  const faPlain = decode(fa.replace(/<span lang="[^"]+">([^<]*)<\/span>/g, '$1'));
+  for (const k of ['faith.lead', 'faith.we_believe', 'faith.link_label', ...[1, 2, 3, 4, 5, 6, 7].flatMap(i => ['about.beliefs.item' + i, 'faith.text' + i])]) if (!faPlain.includes(T[k])) P(`faith: ${k} text missing`);
+  // ---- Contact data and map (KJT-SI-004 edit 9) ----
+  // Real data now: no example-data note, no old example values, the retired key is gone.
+  if (/class="example-note"/.test(s)) P('contact: the example-data note is still on the page');
+  if ('contact.example_note' in T) P('contact: contact.example_note is still in the strings file (retired)');
+  for (const old of ['example.com', '69 000 0000', 'Lagjja nr. 1', '9701']) if (s.includes(old)) P(`contact: old example value "${old}" still on the page`);
+  const footer = (s.match(/<footer class="site-footer[\s\S]*?<\/footer>/) || [''])[0];
+  const adr = sectionHtml('adresa'), kon = sectionHtml('kontakt');
+  const plain = x => decode(x.replace(/<[^>]+>/g, ''));
+  // address (street + city) in #adresa, #kontakt and the footer
+  for (const [where, h] of [['#adresa', adr], ['#kontakt', kon], ['footer', footer]]) {
+    if (!plain(h).includes(T['loc.address']) || !plain(h).includes(T['loc.city'])) P(`contact: address (loc.address + loc.city) missing in ${where}`);
+  }
+  // phone and email: in #kontakt and the footer, each a link (tel:+355... / mailto:) showing loc.phone / loc.email
+  const telRe = new RegExp('<a href="' + reEsc(LINKS.TEL) + '"[^>]*>' + reEsc(escHtml(T['loc.phone'])) + '</a>');
+  const mailRe = new RegExp('<a href="' + reEsc(LINKS.MAILTO) + '"[^>]*>' + reEsc(escHtml(T['loc.email'])) + '</a>');
+  for (const [where, h] of [['#kontakt', kon], ['footer', footer]]) {
+    if (!telRe.test(h)) P(`contact: phone link ${LINKS.TEL} showing "${T['loc.phone']}" missing in ${where}`);
+    if (!mailRe.test(h)) P(`contact: email link ${LINKS.MAILTO} showing "${T['loc.email']}" missing in ${where}`);
+  }
+  if (!s.includes(`href="${LINKS.TEL}"`)) P(`contact: no ${LINKS.TEL} link on the page`);
+  if (!s.includes(`href="${LINKS.MAILTO}"`)) P(`contact: no ${LINKS.MAILTO} link on the page`);
+  // map panel: exactly one, in #adresa; embed address only in data-map-src (exact); title = map.title;
+  // "Show map" button and the note start hidden (no JS = no button); the drawn stand-in inside the frame;
+  // the open link = MAP_OPEN, text map.open_link, new tab.
+  if ((s.match(/\sdata-map[\s>]/g) || []).length !== 1 || !/\sdata-map[\s>]/.test(adr)) P('map: expected exactly one map panel (data-map), inside #adresa');
+  const frameTag = (adr.match(/<div class="map-frame"[^>]*>/) || [''])[0];
+  if (!frameTag) P('map: no map frame (div.map-frame) in #adresa');
+  else {
+    if (attr(frameTag, 'data-map-src') !== MAP_EMBED) P(`map: data-map-src is not the embed link from tools/contact-links.js (${(attr(frameTag, 'data-map-src') || '').slice(0, 80)})`);
+    if (decode(attr(frameTag, 'data-map-title') || '') !== T['map.title']) P('map: data-map-title is not map.title');
+  }
+  if (!/<div class="map-frame"[^>]*>\s*<div class="map-standin" aria-hidden="true">/.test(adr)) P('map: the drawn stand-in is not what the map frame shows on load');
+  const showBtn = adr.match(/<button\b([^>]*)\sdata-map-show\b([^>]*)>([\s\S]*?)<\/button>/);
+  if (!showBtn) P('map: no "Show map" button (data-map-show)');
+  else {
+    if (!/\shidden(\s|$)/.test(showBtn[1] + showBtn[2] + ' ')) P('map: the "Show map" button is not hidden in the HTML (it must do nothing without JS)');
+    if (plain(showBtn[3]).trim() !== T['map.show_btn']) P('map: button text is not map.show_btn');
+    if (!/type="button"/.test(showBtn[1])) P('map: the "Show map" button needs type="button"');
+  }
+  const note = adr.match(/<p class="map-note"([^>]*)>([\s\S]*?)<\/p>/);
+  if (!note) P('map: no map note (map.notice)');
+  else {
+    if (plain(note[2]).trim() !== T['map.notice']) P('map: note text is not map.notice');
+    if (!/\sdata-map-note\b/.test(note[1]) || !/\shidden\b/.test(note[1])) P('map: the note must carry data-map-note and start hidden (shown with the button)');
+  }
+  // exactly TWO Google Maps links on the page (edit 14): the button (data-directions) in #adresa, text
+  // map.open_link, and the club address link (data-club-map) in #klubi. Both MAP_OPEN, new tab, rel
+  // noopener noreferrer; no separate link inside the map panel.
+  const mapLinks = (s.match(/<a\b[^>]*>/g) || []).filter(x => attr(x, 'href') === MAP_OPEN || /google\.[a-z.]+\/maps/.test(attr(x, 'href') || ''));
+  if (mapLinks.length !== 2) P(`map: expected exactly two Google Maps links on the page (#adresa button + #klubi address), found ${mapLinks.length}`);
+  if (mapLinks.filter(x => /\sdata-directions\b/.test(x)).length !== 1 || mapLinks.filter(x => /\sdata-club-map\b/.test(x)).length !== 1) P('map: the two Google Maps links must be the data-directions button and the data-club-map address');
+  // club address link: in #klubi, one line loc.address + ", " + loc.city (the same keys as #adresa),
+  // street in lang="<default>" on non-Albanian pages, a map pin svg (aria-hidden), no aria-label (its
+  // name is the visible address, WCAG 2.5.3)
+  const ca = (club || '').match(/<dd class="club-addr"><a\b([^>]*)>([\s\S]*?)<\/a><\/dd>/);
+  if (!ca) P('club: no address link (dd.club-addr > a) in #klubi');
+  else {
+    const tag = '<a' + ca[1] + '>';
+    if (attr(tag, 'href') !== MAP_OPEN) P('club: address link does not go to MAP_OPEN');
+    if (attr(tag, 'target') !== '_blank') P('club: address link must open in a new tab (target="_blank")');
+    const rl = (attr(tag, 'rel') || '').split(/\s+/);
+    if (!rl.includes('noopener') || !rl.includes('noreferrer')) P('club: address link rel must contain noopener and noreferrer');
+    if (!/\sdata-club-map\b/.test(ca[1])) P('club: address link has no data-club-map');
+    if (/\saria-label(ledby)?=/.test(ca[1])) P('club: address link has an aria-label; its name must be the visible address (WCAG 2.5.3)');
+    const shown = plain(dropNT(ca[2])).trim();
+    if (shown !== `${T['loc.address']}, ${T['loc.city']}`) P(`club: address text is "${shown}", expected loc.address + ", " + loc.city`);
+    const svgs = ca[2].match(/<svg\b[^>]*>/g) || [];
+    if (svgs.length !== 1 || !/aria-hidden="true"/.test(svgs[0]) || /<use\b/.test(ca[2])) P('club: address link needs exactly one inline pin svg with aria-hidden="true"');
+    const ver = VERSIONS.find(x => STRINGS[x.code] === T);
+    if (ver && baseLang(ver.code) !== baseLang(DEFAULT.code) && !ca[2].includes(`<span lang="${DEFAULT.code}">${escHtml(T['loc.address'])}</span>`)) P(`club: street name not wrapped in lang="${DEFAULT.code}" on a non-Albanian page`);
+  }
+  const dir = adr.match(/<a\b([^>]*)\sdata-directions\b([^>]*)>([\s\S]*?)<\/a>/);
+  if (!dir) P('map: no directions button (data-directions) in #adresa');
+  else {
+    const tag = '<a' + dir[1] + ' ' + dir[2] + '>';
+    if (attr(tag, 'href') !== MAP_OPEN) P('map: directions button does not link to MAP_OPEN');
+    if (attr(tag, 'target') !== '_blank') P('map: directions button must open in a new tab (target="_blank")');
+    const rel = (attr(tag, 'rel') || '').split(/\s+/);
+    if (!rel.includes('noopener') || !rel.includes('noreferrer')) P('map: directions button rel must contain noopener and noreferrer');
+    if (plain(dropNT(dir[3])).trim() !== T['map.open_link']) P('map: directions button text is not map.open_link');
+    if (/\sclass="[^"]*\bmap-open\b/.test(tag)) P('map: stray map-open class');
+  }
+  if (/\bmap-open\b/.test(adr.replace(/<a\b[^>]*data-directions[^>]*>/, ''))) P('map: the separate "Open in Google Maps" link (map-open) is still in the page');
+  // ---- New tab for every link to another site (Rob, KJT-SI-004 edit 13) ----
+  // Every <a href="http(s)://..."> has target="_blank", rel with noopener AND noreferrer, and ends with
+  // ONE visually hidden note: <span class="vh"> + " " + a11y.new_tab, in the page's language (it carries
+  // lang="<page>" only when the link itself has another lang, e.g. the Albanian name on the English page).
+  // Internal links (#jumps, language menu, other versions), tel: and mailto: have NO target.
+  // (This replaces the old "same tab" rules for the Gjerasim Qiriazi, vush.al and Facebook links.)
+  const NT = T['a11y.new_tab'];
+  if (!NT) P('new tab: a11y.new_tab missing from the strings file');
+  const pageLang = attr((s.match(/<html\b[^>]*>/) || [''])[0], 'lang');
+  let ext = 0;
+  for (const m of s.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+    const tag = '<a' + m[1] + '>', href = attr(tag, 'href') || '';
+    if (/^https?:/i.test(href)) {
+      ext++;
+      const who = 'external link ' + decode(href).slice(0, 70);
+      if (attr(tag, 'target') !== '_blank') P(`new tab: ${who} has no target="_blank"`);
+      const rel = (attr(tag, 'rel') || '').split(/\s+/);
+      if (!rel.includes('noopener') || !rel.includes('noreferrer')) P(`new tab: ${who} rel must contain noopener and noreferrer (rel="${attr(tag, 'rel') || ''}")`);
+      const notes = [...m[2].matchAll(NT_RE)];
+      if (notes.length !== 1 || !m[2].endsWith(notes[0][0]) || decode(notes[0][2]) !== ' ' + NT) P(`new tab: ${who} needs exactly one hidden a11y.new_tab note at its end`);
+      else {
+        const nl = attr('<x' + notes[0][1] + '>', 'lang'), want = attr(tag, 'lang') !== null ? pageLang : null;
+        if (nl !== want) P(`new tab: ${who} note lang="${nl}" (expected ${want === null ? 'none: it inherits the page' : want})`);
+      }
+      if (!dropNT(m[2]).replace(/<[^>]+>/g, '').trim() && !/<img\b[^>]*\salt="[^"]+"/.test(m[2])) P(`new tab: ${who} has no visible text or image alt`);
+    } else if (attr(tag, 'target') !== null) P(`new tab: internal link ${href} has target="${attr(tag, 'target')}" (internal, tel: and mailto: links open in the same tab)`);
+  }
+  if (ext < 8) P(`new tab: ${ext} external links on the page, expected at least 8 (directions, club address, faith PDF, VUSH logo, Qiriazi, vush.al, Facebook x2)`);
+  // the note span is used only inside external links: one per link, nowhere else
+  const allNotes = (s.match(NT_RE) || []).length;
+  if (allNotes !== ext) P(`new tab: ${allNotes} hidden new-tab notes on the page for ${ext} external links (one each, nowhere else)`);
 }
 function escHtml(x) { return String(x).replace(/&(?![a-z#0-9]+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 console.log(`versions=${VERSIONS.map(v => (v.dir || 'root') + ':' + v.code).join(' ')} pages/version=${rootPages.length} language checks=${langChecks} unchecked-translation notices checked=${noteChecks}`);

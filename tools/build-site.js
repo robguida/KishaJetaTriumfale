@@ -12,6 +12,11 @@
 // menu jumps to them (SECTIONS below). Where the church has not given text yet, the body is
 // lorem ipsum with a small visible flag (function placeholder): never a made-up fact.
 //
+// Address section map: click-to-load (function mapPanel; links in tools/contact-links.js). Two links open
+// Google Maps (MAP_OPEN): the "Open in Google Maps" button in #adresa and the club address in #klubi.
+// Remembered language: <html data-lang-codes / data-lang-redirect>, used by site/assets/site.js, which is
+// the first thing in <head> (before the stylesheets) so a redirect does not wait for any CSS.
+//
 // Adding a language: one new strings file + one entry in languages.json, then rebuild.
 //
 // How to run (from the repo root, Node 18 or newer, no packages needed):
@@ -59,8 +64,20 @@ if (OUT !== SITE_DIR && !looksLikeBuildRoot(OUT)) {
 }
 
 const FB = 'https://www.facebook.com/profile.php?id=100082502967281';
-// General map search for the town only (no pin, no embed, no script). Copy deck 18.4.4.
-const MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=Sarand%C3%AB%2C%20Albania';
+// VUSH's own Statement of Faith (one-page PDF on vush.al). Linked, never re-hosted (IP ruling 2, 3.A.6).
+const FAITH_PDF = 'https://vush.al/wp-content/uploads/2020/08/Deklarata-e-Besimit-te-VUSH.pdf';
+// The first mention of Gjerasim Qiriazi in the VUSH text links here (Rob, edit 5). Same URL in every language.
+const QIRIAZI = 'https://sq.wikipedia.org/wiki/Gjerasim_Qiriazi';
+const FAITH_ITEMS = [1, 2, 3, 4, 5, 6, 7];   // the 7 articles of the statement, quoted whole (option A)
+// Map and contact links (KJT-SI-004 edit 9): kept in ONE place, tools/contact-links.js (the checks read it too).
+// MAPS = the open-in-Google-Maps link for the real address; MAP_EMBED = Google's keyless embed, loaded only
+// after the visitor presses "Show map" (compliance ruling 1: nothing from Google before that click).
+const LINKS = require('./contact-links');
+const attrUrl = u => u.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const MAPS = attrUrl(LINKS.MAP_OPEN);
+const MAP_EMBED = attrUrl(LINKS.MAP_EMBED);
+const TEL = attrUrl(LINKS.TEL);
+const MAILTO = attrUrl(LINKS.MAILTO);
 // Oswald and Cormorant Garamond have no Greek letters. Fira Sans Extra Condensed (next to Oswald) and
 // EB Garamond (next to Cormorant) sit second in those font stacks in style.css: the browser uses them
 // only for letters the first font lacks (Greek), so Latin and Cyrillic pages never download them.
@@ -150,8 +167,20 @@ function build(version) {
   const hrefFor = v => v.dir === DIR ? PAGE.file : UP + (v.dir ? v.dir + '/' : '') + PAGE.file;
   const verify = '<span class="mark" lang="en">[verify]</span>';   // always English, even inside a lang="sq" line
   const ic = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
-  // Example street: Albanian in every version (18.4.1.c)
+  // Street name: Albanian in every version (18.4.1.c)
   const street = () => OTHER ? `<span lang="${DLANG}">${h('loc.address')}</span>` : h('loc.address');
+  // Tap-to-call and email links (shown text from the strings; link targets from tools/contact-links.js)
+  const phoneLink = () => `<a href="${TEL}" class="contact-link">${h('loc.phone')}</a>`;
+  const emailLink = () => `<a href="${MAILTO}" class="contact-link">${h('loc.email')}</a>`;
+  // Every link to another site goes through extLink (Rob, KJT-SI-004 edit 13): it opens in a new tab
+  // (target="_blank" rel="noopener noreferrer") and ends with a visually hidden a11y.new_tab note so a
+  // screen reader says so. `attrs` = extra attributes (class, hreflang, lang, data-*). If the link has
+  // its own lang (e.g. the Albanian name on the English page), the note is marked with the page's lang.
+  // Internal links (#jumps, language menu, other versions), tel: and mailto: never use it.
+  const extLink = (href, inner, attrs = '') => {
+    const noteLang = /\slang="/.test(attrs) ? ` lang="${lang}"` : '';
+    return `<a href="${href}"${attrs} target="_blank" rel="noopener noreferrer">${inner}<span class="vh"${noteLang}> ${h('a11y.new_tab')}</span></a>`;
+  };
 
   // <img>: local copy only, alt from the deck, intrinsic width/height.
   //   eager: the hero (fetchpriority high). Everything else is lazy.
@@ -169,6 +198,20 @@ function build(version) {
         </figure>`;
   }
 
+  // Pastor photo (Rob, KJT-SI-004 edit 15; photo replaced in edit 19): a REAL cropped file, not a CSS
+  // crop. Source since edit 19: design/elmas.jpg (untouched), which also shows another person's hand and
+  // forearm; the file is cropped (source box x86 y28 432x540) so only Pastor Elmas Shehu is in it.
+  // Re-encoded through a browser canvas, so it carries no EXIF/GPS. alt = pastor.photo.alt.
+  const PASTOR = { file: 'pastor-elmas-shehu.jpg', w: 432, h: 540 };
+  const pastorImg = () => `<img src="${assets}img/${PASTOR.file}" alt="${a('pastor.photo.alt')}" width="${PASTOR.w}" height="${PASTOR.h}" loading="lazy" decoding="async">`;
+
+  // English Club address (Rob, KJT-SI-004 edit 14): one line under the place, loc.address + ", " +
+  // loc.city (the same keys as #adresa), with a small map pin. Pin + address are ONE link to MAP_OPEN in a
+  // new tab (extLink). Its accessible name is the visible address (+ the hidden new-tab note); the pin is
+  // aria-hidden and there is no aria-label (WCAG 2.5.3). Inline SVG in currentColor: works in light and dark.
+  const pinSvg = '<svg class="club-pin" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 21.5s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>';
+  const clubAddr = () => extLink(MAPS, `${pinSvg}<span class="club-addr-text">${street()}, ${h('loc.city')}</span>`, ' class="club-addr-link" data-club-map');
+
   // Placeholder text (no real text yet). The lorem is hidden from screen readers (an Albanian voice
   // reading Latin is noise); they hear ph.sr_note instead. Sighted readers see the lorem plus the
   // small ph.flag, so nobody takes it for church fact. Lorem never names people, dates or places.
@@ -183,23 +226,6 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
   function sprite() {
     return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Emblem stand-in: hand-built placeholder (dove, cross, open book). Not the church's original art. -->
-    <symbol id="em" viewBox="0 0 100 120">
-      <rect width="100" height="120" rx="8" style="fill:var(--sign-black)"/>
-      <g transform="translate(2 4) scale(0.85)" style="fill:var(--sign-white)">
-        <path d="M28 26 C34 18 44 15 53 19 L67 11 C63 21 59 25 53 27 C46 31 37 31 28 26 Z"/>
-        <path d="M42 21 L49 6 L56 19 Z"/>
-        <path d="M28 26 L20 22 L22 30 Z"/>
-      </g>
-      <g style="fill:var(--cross-red)">
-        <rect x="46" y="36" width="8" height="58"/>
-        <rect x="35" y="48" width="30" height="8"/>
-      </g>
-      <g style="fill:var(--book-rust)">
-        <path d="M49 88 Q32 81 12 85 L12 108 Q32 104 49 111 Z"/>
-        <path d="M51 88 Q68 81 88 85 L88 108 Q68 104 51 111 Z"/>
-      </g>
-    </symbol>
     <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 28s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z"/><circle cx="16" cy="14" r="3"/></symbol>
     <symbol id="i-phone" viewBox="0 0 32 32"><path d="M9 5h5l2 6-3 2a14 14 0 0 0 6 6l2-3 6 2v5a2 2 0 0 1-2 2C14 25 7 18 7 7a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 32 32"><path d="M5 8h22v16H5zM5 9l11 8 11-8"/></symbol>
@@ -207,8 +233,6 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
     <symbol id="i-up" viewBox="0 0 32 32"><path d="M16 26V7M8 15l8-8 8 8"/></symbol>
     <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3 3.2 4.5 7 4.5 11S19 23.8 16 27M16 5c-3 3.2-4.5 7-4.5 11S13 23.8 16 27"/></symbol>
     <symbol id="i-cross" viewBox="0 0 32 32"><path d="M16 4v24M9 11h14"/></symbol>
-    <!-- Neutral person outline for the pastor photo stand-in: no face, no initials. -->
-    <symbol id="i-person" viewBox="0 0 32 32"><circle cx="16" cy="11" r="5.5"/><path d="M5.5 28c0-6.2 4.7-10.5 10.5-10.5S26.5 21.8 26.5 28"/></symbol>
   </defs>
 </svg>`;
   }
@@ -225,13 +249,14 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
   // Unchecked-translation notice (KJT-GL-003): only on versions with "nativeReviewed": false in
   // languages.json. First thing in <main>. Strings review.notice + review.link (required only in
   // those versions' files). The link goes to the page in the default version; hreflang names the
-  // default language. (No lang="" on the link: its words are in this page's language.)
+  // default language. (No lang="" on the link: its words are in this page's language.) data-lang-pick: a
+  // click on it is remembered like a dropdown pick (site.js), so the root page does not send the visitor back.
   function reviewNote() {
     if (LANGS.isReviewed(version)) return '';
     return `<div class="review-note" role="note" data-review-note>
       <div class="wrap">
         ${ic('info', 'ic ic-sm')}
-        <p>${h('review.notice')} <a href="${hrefFor(DEFAULT)}" hreflang="${DLANG}" class="inline-link">${h('review.link')}</a></p>
+        <p>${h('review.notice')} <a href="${hrefFor(DEFAULT)}" hreflang="${DLANG}" class="inline-link" data-lang-pick>${h('review.link')}</a></p>
       </div>
     </div>
 `;
@@ -243,11 +268,12 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
   //     "Gjuha: Shqip · toskërisht" / "Language: English"; it contains the visible text (WCAG 2.5.3).
   //   - List: one real link per version, in languages.json order, each to that version's page,
   //     named in its own language (lang + hreflang, dir="rtl" if needed). The current one
-  //     has aria-current="true" and a visible check mark.
+  //     has aria-current="true" and a visible check mark. data-lang-pick marks the links whose click
+  //     site.js remembers (these and the review notice's link; never any other link with hreflang).
   //   - Works with no JS (native <details>). site.js adds: Escape closes and returns focus to the
   //     button, a click outside closes, tabbing out of the list closes.
   function langSwitch() {
-    const items = VERSIONS.map(v => `<li><a href="${hrefFor(v)}" lang="${v.code}" hreflang="${v.code}"${rtlAttr(v)}${v.code === lang ? ' aria-current="true"' : ''}><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">${esc(v.full)}</span></a></li>`);
+    const items = VERSIONS.map(v => `<li><a href="${hrefFor(v)}" lang="${v.code}" hreflang="${v.code}" data-lang-pick${rtlAttr(v)}${v.code === lang ? ' aria-current="true"' : ''}><svg class="lang-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg><span class="lang-name">${esc(v.full)}</span></a></li>`);
     return `<details class="lang" data-lang-menu>
             <summary class="lang-btn">${ic('globe', 'ic lang-globe')}<span class="lang-word">${h('lang.label')}:</span> <span class="lang-cur" lang="${lang}"${rtlAttr(version)}>${esc(version.full)}</span><svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></summary>
             <ul class="lang-list" id="lang-list" aria-label="${a('lang.group_label')}">
@@ -264,9 +290,9 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
   // (the page behind the open sheet is inert, so nothing after the sheet can take focus).
   function header() {
     const items = SECTIONS.map(s => `<li><a href="#${s.id}">${h(s.jump)}</a></li>`).join('\n              ');
-    return `<header class="site-header" id="top">
+    return `<header class="site-header">
     <div class="bar">
-      <a href="${PAGE.file}" class="brand"><svg class="em" width="37" height="44" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#em"/></svg><span class="wm"${OTHER ? ` lang="${DLANG}"` : ''}><span class="wm-a">Kisha Jeta Triumfale</span><span class="wm-b">Sarandë</span></span></a>
+      <a href="${PAGE.file}" class="brand"><span class="wm"${OTHER ? ` lang="${DLANG}"` : ''}><span class="wm-a">Kisha Jeta Triumfale</span><span class="wm-b">Sarandë</span></span></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="${a('header.menu_btn')}">
         <svg class="i-open" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
         <svg class="i-close" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M6 6l14 14M20 6L6 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
@@ -286,12 +312,14 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
   </header>`;
   }
 
-  // Footer, kept short: service time, example contact data, Facebook.
+  // Footer, kept short: service time, contact data, Facebook.
+  // "Back to top" links to #top, which is the <body> (KJT-SI-004 item 17). Never put id="top" on the
+  // sticky header: a sticky element always sits at the top of the screen, so the browser thinks it is
+  // already in view and moves the page only by the scroll margin (76px phone, 148px wide). Works without JS.
   function footer() {
     return `<footer class="site-footer on-black">
     <div class="wrap">
       <div class="foot-brand">
-        <svg class="em" width="53" height="64" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#em"/></svg>
         <div class="txt">
           <p class="wm1"${OTHER ? ` lang="${DLANG}"` : ''}>Kisha Jeta Triumfale</p>
           <p class="wm2"${OTHER ? ` lang="${DLANG}"` : ''}>Sarandë</p>
@@ -308,21 +336,20 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
           <h2>${h('footer.col_contact')}</h2>
           <address>
             <p>${h('loc.label_address')}: ${street()}<br>${h('loc.city')}</p>
-            <p>${h('loc.label_phone')}: ${h('loc.phone')}</p>
-            <p>${h('loc.label_email')}: ${h('loc.email')}</p>
+            <p>${h('loc.label_phone')}: ${phoneLink()}</p>
+            <p>${h('loc.label_email')}: ${emailLink()}</p>
           </address>
         </div>
         <div>
           <h2>${h('footer.col_follow')}</h2>
           <ul>
-            <li><a href="${FB}">${h('loc.btn_facebook')}</a></li>
+            <li>${extLink(FB, h('loc.btn_facebook'))}</li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
         <p>${h('footer.copyright')}</p>
         <a href="#top" class="to-top">${h('top.link')} ${ic('up', 'ic ic-sm')}</a>
-        <p class="em-note">${h('emblem.placeholder')} · ${h('emblem.note')}</p>
       </div>
     </div>
   </footer>`;
@@ -339,7 +366,23 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
         </div>`;
   }
 
-  const exampleNote = () => `<p class="example-note">${ic('info', 'ic ic-sm')}<span>${h('contact.example_note')}</span></p>`;
+  // Map panel, click-to-load (KJT-SI-004 edit 9, compliance ruling 1). On load the page shows only the
+  // drawn stand-in below: NOTHING is requested from Google. Under it: the "Show map" button with the
+  // one-line note (map.notice) (the "Open in Google Maps" button sits in the left column, outside this panel).
+  // site.js un-hides the button and the note; pressing the button swaps the stand-in for Google's
+  // iframe (src = data-map-src, title = data-map-title, loading lazy). Not remembered: every page view
+  // starts with the stand-in again. Without JS the button and note stay hidden.
+  function mapPanel() {
+    return `<div class="map-panel" data-map>
+          <div class="map-frame" data-map-frame data-map-src="${MAP_EMBED}" data-map-title="${a('map.title')}">
+            ${mapStandIn()}
+          </div>
+          <div class="map-actions">
+            <button type="button" class="btn btn-secondary map-show" data-map-show hidden>${ic('pin', 'ic ic-sm')}${h('map.show_btn')}</button>
+          </div>
+          <p class="map-note" data-map-note hidden>${ic('info', 'ic ic-sm')}<span>${h('map.notice')}</span></p>
+        </div>`;
+  }
 
   // Static map stand-in: drawn shapes only, no map script, no embed, no pin on a real place.
   function mapStandIn() {
@@ -362,6 +405,29 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
 ${inner}
     </section>`;
   const h2 = (id, key) => `<h2 class="t-h2" id="${id}-h">${h(key)}</h2>`;
+
+  // VUSH text: the strings stay plain; the build links the FIRST mention of Gjerasim Qiriazi (any word
+  // form, e.g. Gheg "Gjerasim Qiriazit": the whole word is the link text) to his sq.wikipedia page.
+  // New tab (extLink), same look as the vush.al link. A text with no mention at all fails the build.
+  let qiriaziLinked = false;
+  const vushP = k => {
+    let s = h(k);
+    if (!qiriaziLinked) s = s.replace(/Gjerasim Qiriazi\p{L}*/u, m => {
+      qiriaziLinked = true;
+      return extLink(QIRIAZI, m, ` hreflang="${DLANG}"${OTHER ? ` lang="${DLANG}"` : ''} class="inline-link"`);
+    });
+    return s;
+  };
+  const vushText = [1, 2, 3, 4].map(i => `          <p>${vushP('vush.text' + i)}</p>`).join('\n');
+  if (!qiriaziLinked) MISSING.push({ lang, file: version.strings, key: 'vush.text1-4 (no "Gjerasim Qiriazi" to link)' });
+
+  // Statement of Faith: VUSH's own text, quoted word for word in ONE <blockquote> (cite = the PDF),
+  // with the credit line and the PDF link right under it. The topic labels and numbers are ours and
+  // are styled as small labels, not as quoted text. Albanian pages that are not the default (Gheg)
+  // show the standard Albanian quote unchanged, marked lang="sq" (their labels keep the page language).
+  // Non-Albanian pages (English) show the translation plus faith.translation_note.
+  const quoteLang = (!OTHER && lang !== DLANG) ? ` lang="${DLANG}"` : '';
+  const topicLang = quoteLang ? ` lang="${lang}"` : '';
 
   // ---------- page body ----------
   const body = () => `<section class="hero on-black" id="ballina" aria-labelledby="page-title">
@@ -395,21 +461,17 @@ ${inner}
           <ul class="info" style="margin-top:28px">
             <li>${ic('pin')}<div class="val"><span class="lbl">${h('loc.label_address')}</span><br>${street()}<br>${h('loc.city')}</div></li>
           </ul>
-          ${exampleNote()}
           <div class="btn-row" style="margin-top:28px">
-            <a href="${MAPS}" class="btn btn-primary">${ic('pin', 'ic ic-sm')}${h('loc.btn_directions')}</a>
+            ${extLink(MAPS, `${ic('pin', 'ic ic-sm')}${h('map.open_link')}`, ' class="btn btn-primary" data-directions')}
           </div>
         </div>
-        ${mapStandIn()}
+        ${mapPanel()}
       </div>`)}
 
     ${sec('pastori', true, `      <div class="wrap">
         ${h2('pastori', 'pastor.heading')}
         <div class="pastor">
-          <div class="pastor-photo" role="img" aria-label="${a('pastor.photo.alt')}">
-            ${ic('person', 'ic pastor-icon')}
-            <span class="pastor-photo-label">${h('pastor.photo.label')}</span>
-          </div>
+          <div class="pastor-photo">${pastorImg()}</div>
           <div class="pastor-text">
             <h3 class="t-h3 pastor-name">${h('pastor.name')}</h3>
             <p class="pastor-title">${h('pastor.title')}</p>
@@ -432,22 +494,26 @@ ${inner}
         <div class="read">
           <div class="sec-head">
             ${h2('besimi', 'faith.heading')}
-            <p class="t-lead">${h('about.beliefs.intro')}</p>
+            <p class="t-lead">${h('faith.lead')} ${verify}</p>
           </div>
-          <div class="ph">
-          <p class="vh">${h('ph.sr_note')}</p>
-          <ol class="beliefs">
-${[1, 2, 3, 4].map(i => `            <li><h3 class="t-h3">${h(`about.beliefs.item${i}`)}</h3><p class="ph-text" lang="la" aria-hidden="true">${h('ph.lorem1')}</p></li>`).join('\n')}
-          </ol>
-          <p class="flag ph-flag" aria-hidden="true">${h('ph.flag')}</p>
-          </div>
+          <blockquote class="faith-quote" cite="${FAITH_PDF}"${quoteLang}>
+            <p class="faith-intro">${h('faith.we_believe')}</p>
+            <ol class="beliefs">
+${FAITH_ITEMS.map(i => `              <li><p class="faith-topic"${topicLang}>${h(`about.beliefs.item${i}`)}</p><p class="faith-text">${h(`faith.text${i}`)}</p></li>`).join('\n')}
+            </ol>
+          </blockquote>
+${OTHER ? `          <p class="faith-note">${h('faith.translation_note')}</p>\n` : ''}          <p class="faith-source">${h('faith.source')}</p>
+          <p class="faith-link">${extLink(FAITH_PDF, h('faith.link_label'), ' class="inline-link"')}</p>
         </div>
       </div>`)}
 
     ${sec('vush', false, `      <div class="wrap">
         <div class="read prose">
           ${h2('vush', 'vush.heading')}
-          ${placeholder()}
+          ${extLink('https://vush.al/', `<img src="${assets}img/vush-logo.jpg" width="1411" height="656" decoding="async" alt="${a('vush.logo_alt')}" loading="lazy">`, ' class="vush-logo"')}
+${vushText}
+          <p class="vush-link">${extLink('https://vush.al/', h('vush.link_label'), ' class="inline-link"')}</p>
+          <p class="vush-source">${h('vush.source')}</p>
           <p class="member">${ic('cross', 'ic ic-sm')}<span>${h('about.vush')} ${verify}</span></p>
         </div>
       </div>`)}
@@ -455,13 +521,13 @@ ${[1, 2, 3, 4].map(i => `            <li><h3 class="t-h3">${h(`about.beliefs.ite
     ${sec('klubi', true, `      <div class="wrap grid-2">
         <div class="prose">
           ${h2('klubi', 'club.heading')}
-          ${placeholder(['ph.lorem1'])}
+          <p>${h('club.text')}</p>
         </div>
         <div class="times">
           <dl>
-            <div><dt>${h('service.label_day')}</dt><dd>${h('club.ph_day')}</dd></div>
-            <div><dt>${h('service.label_time')}</dt><dd>${h('club.ph_time')}</dd></div>
-            <div class="wide"><dt>${h('club.label_place')}</dt><dd>${h('club.ph_place')}</dd></div>
+            <div><dt>${h('service.label_day')}</dt><dd>${h('club.day')}</dd></div>
+            <div><dt>${h('service.label_time')}</dt><dd>${h('club.time')}</dd></div>
+            <div class="wide"><dt>${h('club.label_place')}</dt><dd>${h('club.place')}</dd><dd class="club-addr">${clubAddr()}</dd></div>
           </dl>
         </div>
       </div>`)}
@@ -478,7 +544,7 @@ ${[1, 2, 3, 4].map(i => `            <li><h3 class="t-h3">${h(`about.beliefs.ite
             </details>
 ${[1, 2, 3, 4].map(i => `            <details>
               <summary>${h(`pv.faq.q${i}`)}</summary>
-              <div class="answer">${placeholder(['ph.lorem1'])}</div>
+              <div class="answer"><p>${h(`pv.faq.a${i}`)}</p></div>
             </details>`).join('\n')}
           </div>
         </div>
@@ -492,12 +558,11 @@ ${[1, 2, 3, 4].map(i => `            <details>
         <div>
           <ul class="info">
             <li>${ic('pin')}<div class="val"><span class="lbl">${h('loc.label_address')}</span><br>${street()}<br>${h('loc.city')}</div></li>
-            <li>${ic('phone')}<div class="val"><span class="lbl">${h('loc.label_phone')}</span><br>${h('loc.phone')}</div></li>
-            <li>${ic('mail')}<div class="val"><span class="lbl">${h('loc.label_email')}</span><br>${h('loc.email')}</div></li>
+            <li>${ic('phone')}<div class="val"><span class="lbl">${h('loc.label_phone')}</span><br>${phoneLink()}</div></li>
+            <li>${ic('mail')}<div class="val"><span class="lbl">${h('loc.label_email')}</span><br>${emailLink()}</div></li>
           </ul>
-          ${exampleNote()}
           <div class="btn-row" style="margin-top:28px">
-            <a href="${FB}" class="btn btn-secondary">${h('loc.btn_facebook')}</a>
+            ${extLink(FB, h('loc.btn_facebook'), ' class="btn btn-secondary"')}
           </div>
         </div>
       </div>`)}`;
@@ -506,21 +571,31 @@ ${[1, 2, 3, 4].map(i => `            <details>
   // One alternate per version, plus x-default -> the root (default) page (copy deck 19.1.3.d).
   const alternates = VERSIONS.map(v => `<link rel="alternate" hreflang="${v.code}" href="${hrefFor(v)}">`)
     .concat(`<link rel="alternate" hreflang="x-default" href="${hrefFor(DEFAULT)}">`).join('\n');
+  // Remembered language (KJT-SI-004 edit 10, compliance ruling 2). Fixed tables written by the build
+  // from the PUBLISHED versions only (held languages can never appear), read by site.js:
+  //   data-lang-codes     every page: the codes a dropdown pick may store (the stored value comes
+  //                       from this list, never from anything else)
+  //   data-lang-redirect  the default (root) page ONLY: code=relative page for every other version.
+  //                       site.js sends a visitor whose stored pick is one of these codes to that
+  //                       page. No other page redirects, so every page stays reachable by direct link.
+  const langCodes = ` data-lang-codes="${VERSIONS.map(v => v.code).join(' ')}"`;
+  const langRedirect = version === DEFAULT
+    ? ` data-lang-redirect="${VERSIONS.filter(v => v !== DEFAULT).map(v => `${v.code}=${v.dir}/${PAGE.file}`).join(' ')}"` : '';
   const html = `<!doctype html>
-<html lang="${lang}"${rtlAttr(version)}>
+<html lang="${lang}"${rtlAttr(version)}${langCodes}${langRedirect}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${a(PAGE.title)}</title>
 <meta name="description" content="${a(PAGE.meta)}">
 ${alternates}
+<script src="${assets}site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${assets}style.css">
-<script src="${assets}site.js"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">${h('skip.link')}</a>
   ${sprite()}
 

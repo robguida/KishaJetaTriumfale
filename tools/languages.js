@@ -21,8 +21,9 @@
 //                      files of unreviewed versions. Default true. The first (default) version
 //                      cannot be unreviewed: it is the original the notice points to.
 //   published  optional  false = this version is NOT built or shown: no pages, no dropdown link, no
-//                      hreflang alternate, no notice; its strings file is not even read, and any
-//                      generated folder it left in site/ is removed by the build. Default true (a
+//                      hreflang alternate, no notice; its strings file is not even read. A folder it
+//                      left in site/ is removed by the build ONLY if it holds nothing but generated
+//                      pages; otherwise it is left in place, reported, and the build exits 1. Default true (a
 //                      missing field means published). The first (default) version cannot be
 //                      unpublished. Set it to true (or remove it) and rebuild to bring it back.
 // The order of "versions" is the order of the dropdown.

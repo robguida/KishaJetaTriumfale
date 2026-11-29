@@ -2,7 +2,7 @@
    Kisha Jeta Triumfale: concept site stylesheet
    Source of truth for the look: design/look-and-feel-v1.html
    (approved style board). Tokens, type, buttons, header,
-   hero, card and emblem are taken from the board unchanged.
+   hero and card are taken from the board unchanged.
    Photo treatments A / B / C follow the board's section E.
    ========================================================= */
 
@@ -32,6 +32,8 @@
   --white-50:rgba(255,255,255,.5);
   --white-15:rgba(255,255,255,.15);
   --focus-on-black:#FFFFFF;
+  /* VUSH logo plate: the official logo always sits on white, in both modes (IP ruling, condition 1) */
+  --logo-plate:#FFFFFF;
 
   /* Semantic tokens: LIGHT mode */
   --bg:#FAF8F5;
@@ -144,6 +146,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 /* In-page jumps land below the sticky header (phone header ~60px; wide header has two rows) */
 [id]{scroll-margin-top:76px}
 @media (min-width:1100px){[id]{scroll-margin-top:148px}}
+/* "Back to top" (#top = <body>) goes to the very top, ribbon included */
+#top{scroll-margin-top:0}
 main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus target after the skip link; every interactive element keeps its ring */
 
 /* Skip link: first thing in <body> */
@@ -206,18 +210,12 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .btn .ic{width:20px;height:20px;stroke:currentColor}
 
 /* =========================================================
-   EMBLEM
-   ========================================================= */
-.em{display:block;flex:none;height:auto}
-
-/* =========================================================
    SITE HEADER: the sign as the top bar
    ========================================================= */
 .site-header{position:sticky;top:0;z-index:50;background:var(--sign-black);color:var(--sign-white);border-bottom:1px solid var(--bar-line);--focus:var(--focus-on-black);--link:var(--sign-white)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:72px;max-width:1200px;margin:0 auto;padding:12px 16px}
 @media (min-width:768px){.bar{padding:12px 32px}}
 .brand{display:flex;align-items:center;gap:12px;color:var(--sign-white);text-decoration:none;min-height:44px;min-width:0}
-.brand .em{width:37px}
 .brand .wm{min-width:0}
 .wm-a{display:block;font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.1;letter-spacing:.04em;text-transform:var(--upper)}
 .wm-b{display:block;font-family:var(--font-display);font-weight:500;font-size:11px;line-height:1.3;letter-spacing:.24em;text-transform:var(--upper);color:var(--on-black-muted);margin-top:3px}
@@ -261,7 +259,6 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 @media (max-width:1099px){
   .bar{min-height:60px;padding:6px 6px 6px 16px;gap:8px}
   .brand{flex:1 1 auto;gap:10px}
-  .brand .em{width:30px}
   .wm-a{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wm-b{display:none}
   /* Without JS the menu simply sits under the bar, fully usable */
@@ -401,11 +398,25 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .times dt{font-family:var(--font-display);font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:var(--upper);color:var(--muted)}
 .times dd{font-family:var(--font-display);font-weight:500;font-size:1.375rem;line-height:1.3;margin-top:2px}
 .times .wide dd{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;font-size:1.0625rem}
+/* English Club address: pin + address are one link to Google Maps (new tab); >= 44px tall tap target */
+.times .wide dd.club-addr{margin-top:4px;font-weight:400;font-size:1rem}
+.club-addr-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.club-addr-link:hover{text-decoration-thickness:2px}
+.club-pin{flex:none;width:20px;height:20px}
 
 /* =========================================================
-   MAP STAND-IN (drawn shapes; no map service)
+   MAP: drawn stand-in, swapped for Google's map only when the visitor presses
+   "Show map" (click-to-load, KJT-SI-004 edit 9; site.js does the swap)
    ========================================================= */
-.map-standin{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.map-panel{min-width:0}
+.map-panel [hidden]{display:none!important}
+.map-frame{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:var(--map-land)}
+.map-frame>iframe{display:block;width:100%;height:100%;border:0}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:16px}
+.map-actions:not(:has(>:not([hidden]))){display:none}
+.map-note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.875rem;color:var(--muted)}
+.map-note .ic{width:18px;height:18px;margin-top:2px}
+.map-standin{position:relative;height:100%;overflow:hidden}
 .map-standin>svg:first-child{display:block;width:100%;height:100%}
 .m-land{fill:var(--map-land)}
 .m-sea{fill:var(--sea)}
@@ -427,14 +438,13 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .ph>*+*{margin-top:12px}
 .ph-text{color:var(--muted);max-width:68ch}
 .flag.ph-flag{margin-top:12px}
-.faq .ph{margin-top:4px}
 
-/* Pastor: neutral photo stand-in (outline, no face, no initials) beside the real bio */
+/* Pastor: his photo beside the real bio. Photo treatment C (rounded frame, fixed ratio). The file
+   itself is the crop (pastor-elmas-shehu.jpg, 4:5, only him); no CSS crop box, object-fit only. */
 .pastor{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px;margin-top:40px;align-items:start}
 @media (min-width:768px){.pastor{grid-template-columns:minmax(220px,300px) minmax(0,1fr)}}
-.pastor-photo{display:grid;place-items:center;align-content:center;gap:14px;aspect-ratio:4/5;max-width:300px;padding:16px;border:2px dashed var(--input-border);border-radius:6px;background:var(--surface);text-align:center}
-.pastor-photo .pastor-icon{width:96px;height:96px;stroke:var(--muted);stroke-width:1.4}
-.pastor-photo-label{font-family:ui-monospace,Consolas,monospace;font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.pastor-photo{aspect-ratio:4/5;max-width:300px;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:var(--surface-alt);box-shadow:0 1px 2px var(--shadow-card)}
+.pastor-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .pastor-text>*+*{margin-top:14px}
 .pastor-name{font-size:1.75rem;font-weight:600}
 .pastor-title{font-family:var(--font-display);font-weight:500;font-size:.9375rem;letter-spacing:.08em;text-transform:var(--upper);color:var(--accent-ink);margin-top:6px!important}
@@ -442,13 +452,27 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .beliefs{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:b}
 .beliefs li{counter-increment:b;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:18px 0;border-top:1px solid var(--border)}
 .beliefs li::before{content:counter(b);grid-row:span 2;font-family:var(--font-display);font-weight:700;font-size:1.75rem;line-height:1;color:var(--accent-ink)}
-.beliefs .t-h3{font-weight:600;text-transform:var(--upper);letter-spacing:.04em}
-.beliefs p{color:var(--muted)}
+/* Statement of Faith: VUSH's text is a quote (left rule, full text colour). The numbers and topic
+   labels are OURS, so they are small accent-coloured labels, never styled like the quoted text. */
+.faith-quote{margin:0;padding:2px 0 2px 20px;border-left:3px solid var(--accent-ink)}
+.faith-intro{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:1.375rem;line-height:1.4}
+.faith-quote .beliefs{margin-top:12px}
+.faith-topic{font-family:var(--font-display);font-weight:500;font-size:.8125rem;line-height:1.5;letter-spacing:.1em;text-transform:var(--upper);color:var(--accent-ink)}
+.faith-text{color:var(--text)}
+.faith-note,.faith-source{margin-top:20px;font-size:.875rem;color:var(--muted)}
+.faith-note+.faith-source{margin-top:4px}
+.faith-link a{display:inline-flex;align-items:center;min-height:44px}
 
+/* VUSH logo (IP ruling 2, condition 2): once, only in #vush after the heading. Rendered image at most
+   180x90 px at every width (here 120-170 px wide, ratio 1411:656); white tile at most 210 px wide. */
+.vush-logo{display:block;width:clamp(150px,34vw,200px);max-width:210px;background:var(--logo-plate);padding:10px 14px;border:1px solid var(--border);border-radius:6px}
+.vush-logo img{display:block;width:100%;height:auto;max-width:180px;max-height:90px;object-fit:contain}
+.vush-link a{display:inline-flex;align-items:center;min-height:44px}
+.vush-source{font-size:.875rem;color:var(--muted)}
 .member{display:flex;gap:10px;align-items:flex-start;margin-top:40px!important;padding-top:20px;border-top:1px solid var(--border);font-size:.9375rem;color:var(--muted)}
 .member .ic{margin-top:1px}
-.example-note{display:flex;gap:8px;align-items:flex-start;margin-top:20px;font-size:.875rem;color:var(--muted)}
-.example-note .ic{width:18px;height:18px;margin-top:2px}
+/* Contact links (KJT-SI-004 edit 9): tap-to-call and email, a full 44px tap height on their own line. */
+.contact-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
 
 .faq{border-top:1px solid var(--border)}
 .faq details{border-bottom:1px solid var(--border)}
@@ -463,7 +487,6 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
    ========================================================= */
 .site-footer{border-top:4px solid var(--book-rust);padding:56px 0 24px;font-size:.9375rem;line-height:1.6}
 .foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--white-15)}
-.foot-brand .em{width:53px}
 .foot-brand .wm1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,4.6vw,1.6875rem);line-height:1.15;letter-spacing:.04em;text-transform:var(--upper)}
 .foot-brand .wm2{font-family:var(--font-display);font-weight:500;font-size:1.03rem;line-height:1.3;letter-spacing:.24em;text-transform:var(--upper);color:var(--on-black-muted);margin-top:2px}
 .foot-brand .tagline{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:1.25rem;color:var(--white-90);margin-top:8px}
@@ -481,5 +504,4 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .foot-cols li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .foot-cols address{font-style:normal}
 .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:40px;padding-top:16px;border-top:1px solid var(--white-15);color:var(--on-black-muted);font-size:.875rem}
-.foot-bottom .em-note{flex:1 1 100%}
 .to-top{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--font-display);font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:var(--upper)}
