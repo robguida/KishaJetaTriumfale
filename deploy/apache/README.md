@@ -100,6 +100,8 @@ Rob: "when we deploy the site, make sure to clear the cache for apache/ngix, so 
 
 State as of 2026-12-10 (checked on the box): Apache's cache modules are loaded but not enabled (no `CacheEnable`, no `CacheRoot`, `/var/cache/httpd` empty); no nginx; no Varnish; no CDN. Nothing caches this site on the server today.
 
+Deploy record, 2026-12-10 10:48 UTC (release `releases/20261210T104852Z`): cache check run after the deploy. Nothing caches the site (no Apache cache, no nginx, no Varnish, no CDN), so there was nothing to clear. HTML, CSS and JS answer with `no-cache` and an `ETag`.
+
 ## HTTPS note
 
 Basic auth over plain HTTP sends the password in readable form. If the domain has HTTPS, add the `*:443` vhost (the login block already covers it) and redirect HTTP to it.

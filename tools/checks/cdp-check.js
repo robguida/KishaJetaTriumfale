@@ -376,7 +376,7 @@ const LOGO_JS = `() => {
               first: document.querySelector('main').firstElementChild === ne, underHeader: Math.abs(nb.top - hb) < 1.5,
               href: na ? na.href : null, hreflang: na ? na.getAttribute('hreflang') : null, linkText: na ? na.innerText.trim() : '' });
           }
-          return { iframes: document.querySelectorAll('iframe').length, url: location.href, forms: document.querySelectorAll('form').length, sw: de.scrollWidth, vw, h1: document.querySelectorAll('h1').length, off: off.slice(0, 8), small: small.slice(0, 10), hasJs: de.classList.contains('js'), badImg, rib: !!rib && ribVisible, ribTxt, skipFirst: firstTab && firstTab.classList.contains('skip'), themeOk, logoBad: logo.bad, logoSize: logo.size, lum: Math.round(lum * 100) / 100, gutter, note };
+          return { iframes: document.querySelectorAll('iframe').length, url: location.href, forms: document.querySelectorAll('form').length, sw: de.scrollWidth, vw, h1: document.querySelectorAll('h1').length, off: off.slice(0, 8), small: small.slice(0, 10), hasJs: de.classList.contains('js'), badImg, rib: !!rib && ribVisible, ribTxt, verifyTag: /\\[verify\\]/i.test(document.body.innerText) || !!document.querySelector('.mark'), skipFirst: firstTab && firstTab.classList.contains('skip'), themeOk, logoBad: logo.bad, logoSize: logo.size, lum: Math.round(lum * 100) / 100, gutter, note };
         })()`);
           // menu check (phone width only): open, sheet under header, one jump link per section, targets >= 44,
           // Escape closes AND returns focus to the button; then tapping a jump link closes the menu and lands on its section
@@ -830,6 +830,7 @@ const LOGO_JS = `() => {
     if (r.badImg.length) probs.push('badimg');
     if (SHOW_RIBBON && !r.rib) probs.push('ribbon');
     if (!SHOW_RIBBON && r.ribTxt) probs.push('ribbon-present-but-switched-off');
+    if (r.verifyTag) probs.push('verify-tag-on-page');
     if (!r.skipFirst) probs.push('skip-not-first');
     if (r.logoBad) probs.push('vush-logo(' + r.logoBad + ')');
     else if (r.mode === 'pref-light') logoSizes.push(r.w + ' ' + r.f + ' ' + r.logoSize);

@@ -166,7 +166,17 @@ function build(version) {
   const assets = UP + 'assets/';
   // Relative link from this version's folder to the page in version v (opens from disk).
   const hrefFor = v => v.dir === DIR ? PAGE.file : UP + (v.dir ? v.dir + '/' : '') + PAGE.file;
-  const verify = '<span class="mark" lang="en">[verify]</span>';   // always English, even inside a lang="sq" line
+  // Church name and town in the header and footer. A version may give its own (keys brand.name / brand.city,
+  // today English: 'Triumphant Life Church' / 'Saranda'). Versions without those keys show the Albanian name and
+  // town, tagged with the default language on a non-Albanian page (the old behaviour, unchanged).
+  const own = k => typeof STRINGS[lang][k] === 'string';
+  const BRAND_OWN = own('brand.name') && own('brand.city');
+  const brandName = BRAND_OWN ? esc(raw('brand.name')) : 'Kisha Jeta Triumfale';
+  const brandCity = BRAND_OWN ? esc(raw('brand.city')) : 'Sarandë';
+  const brandLang = OTHER && !BRAND_OWN ? ` lang="${DLANG}"` : '';
+  // The Albanian name as written on the church sign: only a version that has loc.sign_name shows it, once,
+  // as the first line of the address block in #adresa, marked with the default (Albanian) language.
+  const signName = () => own('loc.sign_name') ? `<span class="sign-name" lang="${DLANG}">${esc(raw('loc.sign_name'))}</span><br>` : '';
   const ic = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
   // Street name: Albanian in every version (18.4.1.c)
   const street = () => OTHER ? `<span lang="${DLANG}">${h('loc.address')}</span>` : h('loc.address');
@@ -295,7 +305,7 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
     const items = SECTIONS.map(s => `<li><a href="#${s.id}">${h(s.jump)}</a></li>`).join('\n              ');
     return `<header class="site-header">
     <div class="bar">
-      <a href="${PAGE.file}" class="brand"><span class="wm"${OTHER ? ` lang="${DLANG}"` : ''}><span class="wm-a">Kisha Jeta Triumfale</span><span class="wm-b">Sarandë</span></span></a>
+      <a href="${PAGE.file}" class="brand"><span class="wm"${brandLang}><span class="wm-a">${brandName}</span><span class="wm-b">${brandCity}</span></span></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="${a('header.menu_btn')}">
         <svg class="i-open" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
         <svg class="i-close" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M6 6l14 14M20 6L6 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
@@ -324,8 +334,8 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
     <div class="wrap">
       <div class="foot-brand">
         <div class="txt">
-          <p class="wm1"${OTHER ? ` lang="${DLANG}"` : ''}>Kisha Jeta Triumfale</p>
-          <p class="wm2"${OTHER ? ` lang="${DLANG}"` : ''}>Sarandë</p>
+          <p class="wm1"${brandLang}>${brandName}</p>
+          <p class="wm2"${brandLang}>${brandCity}</p>
           <p class="tagline">${h('footer.tagline')}</p>
         </div>
       </div>
@@ -465,7 +475,7 @@ ${SHOW_HISTORY ? `            <a href="#historia" class="btn btn-secondary">${h(
         <div>
           ${h2('adresa', 'loc.heading')}
           <ul class="info" style="margin-top:28px">
-            <li>${ic('pin')}<div class="val"><span class="lbl">${h('loc.label_address')}</span><br>${street()}<br>${h('loc.city')}</div></li>
+            <li>${ic('pin')}<div class="val"><span class="lbl">${h('loc.label_address')}</span><br>${signName()}${street()}<br>${h('loc.city')}</div></li>
           </ul>
           <div class="btn-row" style="margin-top:28px">
             ${extLink(MAPS, `${ic('pin', 'ic ic-sm')}${h('map.open_link')}`, ' class="btn btn-primary" data-directions')}
@@ -500,7 +510,7 @@ ${SHOW_HISTORY ? `            <a href="#historia" class="btn btn-secondary">${h(
         <div class="read">
           <div class="sec-head">
             ${h2('besimi', 'faith.heading')}
-            <p class="t-lead">${h('faith.lead')} ${verify}</p>
+            <p class="t-lead">${h('faith.lead')}</p>
           </div>
           <blockquote class="faith-quote" cite="${FAITH_PDF}"${quoteLang}>
             <p class="faith-intro">${h('faith.we_believe')}</p>
@@ -520,7 +530,7 @@ ${OTHER ? `          <p class="faith-note">${h('faith.translation_note')}</p>\n`
 ${vushText}
           <p class="vush-link">${extLink('https://vush.al/', h('vush.link_label'), ' class="inline-link"')}</p>
           <p class="vush-source">${h('vush.source')}</p>
-          <p class="member">${ic('cross', 'ic ic-sm')}<span>${h('about.vush')} ${verify}</span></p>
+          <p class="member">${ic('cross', 'ic ic-sm')}<span>${h('about.vush')}</span></p>
         </div>
       </div>`)}
 

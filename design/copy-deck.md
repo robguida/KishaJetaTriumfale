@@ -1372,6 +1372,7 @@ Rob: "I want to really simplify the site so that it just has the information we 
 2. **Denomination:** the bio calls the church "ungjillore" (evangelical). That is the church's own text. No other section adds a denomination. This partly supersedes 18.5.2 note 3.
 3. **Other real text:** Sunday 10:00, English translation usually available, the Facebook link, all 5 FAQ answers in 21.6 (`pv.faq.a1` to `a5`), the church's address, phone and email in 21.11, the VUSH section text in 21.9 (facts about VUSH, not about the church), and VUSH's Statement of Faith in 21.10 (VUSH's text, marked [verify] until the pastor confirms the church holds it).
 4. **Example data:** none left. Address, phone and email are real since KJT-SI-004 edit 9 (21.11). The VUSH membership line stays plain text marked [verify]; the membership is not verified (21.9).
+   ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "marked [verify]" in items 3 and 4 above. The tag is gone from the pages (Rob: "Remove all [verify] tags"); the membership is still not verified.
    ⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): the earlier "Not real (example data): address, phone, email".
 
 ### 21.3 Jump menu and headings (new keys)
@@ -1419,10 +1420,10 @@ Rob: "I want to really simplify the site so that it just has the information we 
 | ph.lorem1 | Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. | (same) | (same) |
 | ph.lorem2 | Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. | (same) | (same) |
 | club.label_place | Vendi | Vendi | Place |
-| club.text | Një grup i vogël të rriturish dhe fëmijësh që mësojnë të flasin anglisht si gjuhë të dytë. Sponsorizohet nga Kisha Jeta Triumfale. | Nji grup i vogël të rritunish dhe fëmijësh që mësojnë me folë anglisht si gjuhë të dytë. Sponsorizohet nga Kisha Jeta Triumfale. | A small group of adults and children learning to speak English as a second language. Sponsored by Kisha Jeta Triumfale. |
+| club.text | Një grup i vogël të rriturish dhe fëmijësh që mësojnë të flasin anglisht si gjuhë të dytë. Sponsorizohet nga Kisha Jeta Triumfale. | Nji grup i vogël të rritunish dhe fëmijësh që mësojnë me folë anglisht si gjuhë të dytë. Sponsorizohet nga Kisha Jeta Triumfale. | A small group of adults and children learning to speak English as a second language. Sponsored by Triumphant Life Church. |
 | club.day | E mërkurë | E mërkurë | Wednesday |
 | club.time | 17:30 | 17:30 | 5:30 PM |
-| club.place | Kisha Jeta Triumfale | Kisha Jeta Triumfale | Kisha Jeta Triumfale |
+| club.place | Kisha Jeta Triumfale | Kisha Jeta Triumfale | Triumphant Life Church (English changed 2026-12-10, see 21.13) |
 | ~~club.ph_day~~ RETIRED (edit 8) | [Dita] | [Dita] | [Day] |
 | ~~club.ph_time~~ RETIRED (edit 8) | [Ora] | [Ora] | [Time] |
 | ~~club.ph_place~~ RETIRED (edit 8) | [Vendi] | [Vendi] | [Place] |
@@ -1444,17 +1445,26 @@ Rob: "I want to really simplify the site so that it just has the information we 
 | pv.faq.q2 | Sa zgjat shërbesa? | Sa zgjat shërbesa? | How long is the service? |
 | pv.faq.a2 (new) | Shërbesa zgjat rreth një orë e gjysmë. | Shërbesa zgjat rreth nji orë e gjysmë. | The service runs about 1.5 hours. |
 | pv.faq.q3 | A ka program për fëmijët? | A ka program për fëmijët? | Is there a program for kids? |
-| pv.faq.a3 (new) | Ka një kënd lojërash për fëmijët. | Ka nji kënd lojërash për fëmijët. | There is a play area for the children. |
+| pv.faq.a3 (new) | Ka një kënd lojërash për fëmijët. | Ka nji kënd lojërash për fëmijët. | Yes, we have a play area available for children during the service, where parents can supervise their children and still hear the message. |
+|   | ⚠ PARTLY SUPERSEDED 2026-12-10 by tools/strings/sq.json, sq-x-geg.json and en.json (the docs writer): the Albanian cells and the English cell of the a3 row above. They are OLD. Current, live since 2026-12-10 10:48 UTC: see the "a3 current" row just below. | (same) | Rob, 2026-12-10, item 4. Old English: "There is a play area for the children." |
+| pv.faq.a3 (current, live) | Po! Na gëzon shumë kur familjet janë mes nesh, ndaj gjatë shërbesës kemi një kënd lojërash të posaçëm për fëmijët. Jeni të mirëpritur të qëndroni aty me të vegjlit tuaj sa herë që ju duhet. Këndi është rregulluar që edhe aty ta dëgjoni qartë predikimin, ndërsa fëmijët tuaj luajnë. | Po! Na gëzon shumë kur familjet janë mes nesh, ndaj gjatë shërbesës kemi nji kënd lojërash të posaçëm për fëmijët. Jeni të mirëpritun me qëndrue aty me të vegjlit tuej sa herë që ju duhet. Këndi âsht rregullue që edhe aty ta ndigjoni qartë predikimin, ndërsa fëmijët tuej luajnë. | Yes! We love having families with us, so we offer a dedicated play area during the service. You are welcome to stay with your little ones there whenever you need to—it’s set up so you can still clearly hear the message while your children play. |
+|   | Albanian by the Albanian linguist, from Rob's English. "The message" is "predikimin" (the sermon), as in the pastor bio. | (same) | Rob, 2026-12-10: "I changed the FAQ for "Is there a program for kids?" to ... and we need that translated for Tosk and Geg". |
 | pv.faq.q4 | A mund të vij nëse nuk kam qenë kurrë në kishë? | A mundem me ardhë nëse nuk kam kenë kurrë në kishë? | Can I come if I've never been to church? |
-| pv.faq.a4 (new) | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja më e rëndësishme për ju këtë javë. | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja ma e rëndësishme për ju këtë javë. | We’d love for you to join us at church this week—make it the highlight of your Sunday! |
+| pv.faq.a4 (new) | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja më e rëndësishme për ju këtë javë. | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja ma e rëndësishme për ju këtë javë. | Absolutely! Whether you are exploring faith for the first time or just visiting Saranda, we would love to welcome you. |
+|   | ⚠ PARTLY SUPERSEDED 2026-12-10 by tools/strings/sq.json and sq-x-geg.json (the docs writer): the 2 Albanian cells of the a4 row above are the OLD wording. Current, live: see the "a4 current" row just below. The English cell stands. | (same) | Rob, 2026-12-10, item 3. Old English: "We’d love for you to join us at church this week—make it the highlight of your Sunday!" |
+| pv.faq.a4 (current, live) | Patjetër! Qoftë nëse po njiheni me besimin për herë të parë, qoftë nëse thjesht po e vizitoni Sarandën, do të gëzohemi shumë t'ju mirëpresim. | Patjetër! Qoftë nëse po njiheni me besimin për herë të parë, qoftë nëse thjesht po e vizitoni Sarandën, kemi me u gëzue shumë me ju mirëpritë. | Absolutely! Whether you are exploring faith for the first time or just visiting Saranda, we would love to welcome you. |
+|   | Albanian by the Albanian linguist. It was rewritten because the old Albanian said something different ("make coming to church the most important thing for you this week"). | (same) | Same as the English cell above. |
 
    Old English (kept as history): "Absolutely! Make it the highest priority you have this week."
    ⚠ PARTLY SUPERSEDED 2026-12-10 by tools/strings/en.json (the docs writer): English pv.faq.a4 (the old English line just above; the English column now shows Rob's own wording, with a curly ’ and an em dash —).
    - **Translation hold:** the Tosk and Gheg texts of `pv.faq.a4` are unchanged and wait on Rob's site review (translation hold, Rob, 2026-12-10). Until then they no longer match the English. The new English is not live yet either (deploys are on hold).
+     ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): this whole bullet. Rob, 2026-12-10: "I upped my limit so we can finish and deploy." The hold ended; Tosk and Gheg a3 and a4 are translated and live (release `releases/20261210T104852Z`), and so is the new English.
    - **Fact:** question q4 is "Can I come if I've never been to church?". The new answer does not begin with "yes" but still reads as an answer.
 
    - **a0.** **a1 changed (edit 16, 2026-11-12).** Rob: "Change "Dress comfortably. If you like casual attire, a suit or a dress, then wear that." to "Dress comfortably. Casual attire, a suit, or a dress, it's up to you."" The table shows the new text in all 3 languages. Old a1: "Vishuni rehat. Qoftë veshje e përditshme, kostum apo fustan, vishni atë që ju pëlqen." / "Veshuni rehat. Qoftë veshje e përditshme, kostum apo fustan, veshni atë që ju pëlqen." / "Dress comfortably. If you like casual attire, a suit or a dress, then wear that."
    - **a.** English is Rob's wording with small fixes: "suit" and "a" in a1 (history: the old a1), and a2 written as "The service runs about 1.5 hours." The kids' answer (a3) is only "There is a play area for the children."; nothing more is said about a kids' program.
+     ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): the a3 sentence above. The English a3 is now Rob's longer play-area answer; the Albanian a3 is unchanged and waits.
+     ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "the Albanian a3 is unchanged and waits". The Albanian a3 is translated and live.
    - **b.** Tosk and Gheg follow Rob's English, polite "ju". All Albanian is checked by the Albanian linguist before it ships (standing rule).
    ⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.6 (the docs writer): the earlier note 2, "Questions kept, answers are placeholders (lorem + flag)".
 3. `pv.faq.answer` ("Përgjigjja do të shtohet së shpejti.") is no longer used.
@@ -1497,6 +1507,7 @@ Rob: "For the VUSH section, use this page and their logo and flesh out a informa
 2. **Changed in phase 2 (edit 4):** `vush.text2` and `vush.text3` are now two history paragraphs (before 1992, then 1992 to today). The earlier one-sentence versions are replaced. `vush.source` now names three sources; it was "Burimi: vush.al" / "Source: vush.al". Do not add Wikipedia to the source line (IP ruling 2).
 3. **Qiriazi link (Rob, edit 5):** "Create a hyperlink using "Gjerasim Qiriazi" to go to https://sq.wikipedia.org/wiki/Gjerasim_Qiriazi". The build links the first mention only, the whole word ("Gjerasim Qiriazi" in Tosk and English, "Gjerasim Qiriazit" in Gheg). The strings stay plain text; do not add a link to them.
 4. **Membership is NOT verified.** No source names Kisha Jeta Triumfale or a member church in Sarandë. Until it is confirmed, the section is information about VUSH, not a membership claim. `about.vush` keeps its [verify] mark.
+   ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "keeps its [verify] mark". The mark is gone from the page; the line shows with no tag. The membership is still NOT verified.
 5. **Wording rule:** never "approved by", "endorsed by" or "official partner", in any language. The logo alt text must not claim membership or approval.
 6. **Logo:** the official file only, unchanged, once, in this section only, after the heading, at most 180×90 px. Never draw, redraw or alter it (IP rulings 1 and 2). Go-live conditions: `design/site-spec.md` section 9.
 
@@ -1506,7 +1517,8 @@ Rob (edit 3): "For "Statement of Faith" look through the VUSH site and see if yo
 
 | Key | Tosk | Gheg | English |
 |---|---|---|---|
-| faith.lead | Më poshtë është Deklarata e Besimit e Vëllazërisë Ungjillore të Shqipërisë (VUSH), fjalë për fjalë. | Ma poshtë âsht Deklarata e Besimit e Vëllazërisë Ungjillore të Shqipërisë (VUSH), fjalë për fjalë. | Below is the Statement of Faith of the Evangelical Brotherhood of Albania (VUSH), translated from Albanian. |
+| faith.lead | Më poshtë është Deklarata e Besimit e Vëllazërisë Ungjillore të Shqipërisë (VUSH), fjalë për fjalë. | Ma poshtë âsht Deklarata e Besimit e Vëllazërisë Ungjillore të Shqipërisë (VUSH), fjalë për fjalë. | Below is the Statement of Faith of the Evangelical Brotherhood of Albania (VUSH). |
+|   | (unchanged) | (unchanged) | ⚠ English changed 2026-12-10 (Rob, item 5): the words ", translated from Albanian" are dropped from the lead; the note at the bottom (`faith.translation_note`) says it once. |
 | faith.we_believe | Ne besojmë në… | Ne besojmë në… | We believe in… |
 | about.beliefs.item1 | Bibla | Bibla | The Bible |
 | about.beliefs.item2 | Perëndia | Perëndia | God |
@@ -1526,11 +1538,12 @@ Rob (edit 3): "For "Statement of Faith" look through the VUSH site and see if yo
 | faith.source | Burimi: Deklarata e Besimit e VUSH, vush.al | Burimi: Deklarata e Besimit e VUSH, vush.al | Source: VUSH Statement of Faith, vush.al (translated from Albanian) |
 | faith.link_label | Dokumenti origjinal (PDF, vush.al) | Dokumenti origjinal (PDF, vush.al) | Original document in Albanian (PDF, vush.al) |
 
-1. **Order on the page:** `faith.heading` (21.3) · `faith.lead` + [verify] · one quote: `faith.we_believe`, then 7 numbered items, each a small topic label (`about.beliefs.itemN`, ours, not VUSH's) over `faith.textN` (VUSH's) · English only: `faith.translation_note` · `faith.source` · `faith.link_label` (link to the PDF).
+1. **Order on the page:** `faith.heading` (21.3) · `faith.lead` + [verify] (the tag is gone since 2026-12-10, see 21.13) · one quote: `faith.we_believe`, then 7 numbered items, each a small topic label (`about.beliefs.itemN`, ours, not VUSH's) over `faith.textN` (VUSH's) · English only: `faith.translation_note` · `faith.source` · `faith.link_label` (link to the PDF).
 2. **Word for word.** `faith.text1` to `text7` and `faith.we_believe` are VUSH's text, unchanged, including its spelling ("tij" / "Tij"). Never edit them. The only allowed change: VUSH's row of dots became one "…".
 3. **Gheg quotes the standard Tosk text** (`lang="sq"` on the quote). The Gheg file must hold the exact Tosk values for `faith.we_believe` and `faith.text1` to `text7`; the check compares them. Gheg's own words are only in `faith.lead`.
 4. **English is unofficial.** It is the linguist's literal translation, not WEA's wording. The note (`faith.translation_note`, English file only) says so; the IP ruling set its wording.
 5. **The lead names VUSH, never "our faith".** [verify] stays until the pastor confirms the church holds this statement. Then the linguist puts this in Albanian: "Our church holds the Statement of Faith of the Evangelical Brotherhood of Albania (VUSH)." Never "approved by VUSH".
+   ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "[verify] stays until the pastor confirms". Rob had every [verify] tag removed, so the tag is gone. The church has still not confirmed it holds this statement (go-live items 2, 5 and 6 stand).
 6. **Topic labels 5 to 7 are new** (Fryma e Shenjtë, Kisha, Ringjallja). Labels 1 to 4 are the old headings (18.5.2), reused.
 7. **No "social justice" wording** (Rob, edit 7: "Remove anything that remotely states "social justice""). This applies to every key in every language. VUSH's statement has none. If quoted material ever has it, drop that line; never reword it.
 
@@ -1545,18 +1558,20 @@ Rob (edit 9): "WHere to find us: / Address: Rruga Musa Demi 1, Saranda, Albania 
 | loc.address (changed) | Rruga Musa Demi 1 | Rruga Musa Demi 1 | Rruga Musa Demi 1 |
 | loc.city (changed) | Sarandë, Shqipëri | Sarandë, Shqipni | Saranda, Albania |
 | loc.label_phone | Telefoni | Telefoni | Phone |
-| loc.phone (changed) | 069 573 1274 | 069 573 1274 | 069 573 1274 |
+| loc.phone (changed) | 069 573 1274 | 069 573 1274 | +355 69 573 1274 (changed 2026-12-10, see 21.13) |
 | loc.label_email | Email | Email | Email |
 | loc.email (changed) | kishasarande@gmail.com | kishasarande@gmail.com | kishasarande@gmail.com |
 | loc.btn_facebook | Na ndiqni në Facebook | Na ndiqni në Facebook | Follow Us on Facebook |
 | img.map (stand-in tag) | [Harta] | [Harta] | [Map] |
-| map.title (new; iframe title) | Harta: Kisha Jeta Triumfale, Rruga Musa Demi 1, Sarandë | Harta: Kisha Jeta Triumfale, Rruga Musa Demi 1, Sarandë | Map: Kisha Jeta Triumfale, Rruga Musa Demi 1, Saranda |
+| map.title (new; iframe title) | Harta: Kisha Jeta Triumfale, Rruga Musa Demi 1, Sarandë | Harta: Kisha Jeta Triumfale, Rruga Musa Demi 1, Sarandë | Map: Triumphant Life Church, Rruga Musa Demi 1, Saranda (changed 2026-12-10, see 21.13) |
 | map.show_btn (new) | Shfaqni hartën | Shfaqni hartën | Show map |
 | map.notice (new) | Harta ofrohet nga Google. Ngarkimi i hartës i lejon Google të marrë adresën tuaj IP dhe të vendosë cookies. | Harta ofrohet prej Google. Ngarkimi i hartës i lejon Google me marrë adresën tuej IP dhe me vendosë cookies. | The map is provided by Google. Loading it lets Google receive your IP address and set cookies. |
 | map.open_link (new; the red button) | Hapeni në Google Maps | Hapeni në Google Maps | Open in Google Maps |
 
 1. **The street stays in Albanian on every page** (`lang="sq"` on English). The town line: "Sarandë" on Albanian pages; English uses Rob's "Saranda, Albania" (this supersedes 15.2.c). No postcode.
+   ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): the English map title (church name) in `map.title`; and "Sarandë" is gone from the English page's visible text.
 2. **Phone:** shown as "069 573 1274" (local form, grouped for reading); the link is `tel:+355695731274` (international form, leading 0 dropped). **Email:** a `mailto:` link. Both link targets live in `tools/contact-links.js`, not in the strings.
+   ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "shown as 069 573 1274" for the English page. English now shows "+355 69 573 1274". Tosk and Gheg still show the local form. The `tel:` link is unchanged.
 3. **Map wording:** `map.notice` sits next to "Show map" and warns before anything loads (compliance ruling 1). When the privacy page exists (go-live item G-1), the note links to it.
 4. **One button:** `map.open_link` replaced `loc.btn_directions` ("Merrni udhëzime" / "Get Directions", retired, 21.8). There is no second "Open in Google Maps" link in the map panel.
 5. Where they show: `#adresa` (street, town, button, map), `#kontakt` and the footer (street, town, phone, email).
@@ -1571,3 +1586,39 @@ Rob: "Make all links to external sites use a new tab."
 
 1. Visually hidden, at the end of every link to another site; the build adds it (`extLink`). Never type it into a string.
 2. It is in the page's language, also when the link text itself is marked as another language (for example the Albanian "Gjerasim Qiriazi" on the English page).
+
+### 21.13 Round 3 changes (2026-12-10; in the files, NOT live)
+
+Rob, 2026-12-10: "1. Remove all [verify] tags 2. When I select English, the name of the Church is "KISH JETA TRIUMFALE" and the city is "Sarande", but for Albanian, both Tosk and Geg, are in English. ... 3. Change, "Absolutely! We invite you to make coming to church the most important thing for you this week." to "Absolutely! Whether you are exploring faith for the first time or just visiting Sarandë, we would love to welcome you." 4. Change, "There is a playground for children." to "Yes, we have a play area available for children during the service, where parents can supervise their children and still hear the message." 5. Streamline the Statement of Faith ... Keep just the bottom note to keep the intro clean. 6. ... Change 069 573 1274 to +355 69 573 1274 so they can tap-to-call without dialing errors. 7. Remove the ribbon. Make those changes for my review"
+
+Live is still the morning release (ribbon, old FAQ, [verify] tags, the Albanian name on the English page).
+⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): the heading's "NOT live" and the line above. Round 3 is LIVE since 2026-12-10 10:48:52 UTC (release `releases/20261210T104852Z`). The English a3 changed again after Rob's item 4: see the a3 row in the table below and in 21.6.
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| brand.name (new) | (no key; the build shows "Kisha Jeta Triumfale") | (same) | Triumphant Life Church |
+| brand.city (new) | (no key; shows "Sarandë") | (same) | Saranda |
+| loc.sign_name (new) | (no key) | (no key) | Kisha Jeta Triumfale |
+| title.home | Kisha Jeta Triumfale (unchanged) | (unchanged) | Triumphant Life Church |
+| meta.home | (unchanged) | (unchanged) | Triumphant Life Church is a community of faith in Saranda, where everyone is welcome. |
+| hero.eyebrow | (unchanged) | (unchanged) | Triumphant Life Church · Saranda |
+| hero.subline | (unchanged) | (unchanged) | A community of faith in Saranda, where everyone is welcome. |
+| footer.copyright | (unchanged) | (unchanged) | © 2026 Triumphant Life Church. All rights reserved. |
+| club.text, club.place | (unchanged) | (unchanged) | "...Sponsored by Triumphant Life Church." / "Triumphant Life Church" |
+| map.title | (unchanged) | (unchanged) | Map: Triumphant Life Church, Rruga Musa Demi 1, Saranda |
+| pastor.bio1, pastor.bio2 | (unchanged) | (unchanged) | bio1 says "Saranda, Albania"; bio2 says "the evangelical Triumphant Life Church" |
+| photo1.caption, photo1.alt | (unchanged) | (unchanged) | "Saranda" instead of "Sarandë" |
+| faith.lead | (unchanged) | (unchanged) | Below is the Statement of Faith of the Evangelical Brotherhood of Albania (VUSH). |
+| loc.phone | 069 573 1274 | 069 573 1274 | +355 69 573 1274 |
+| pv.faq.a3 | ⚠ OLD ("waiting for Rob's OK on the English"). Now: Po! Na gëzon shumë kur familjet janë mes nesh, ndaj gjatë shërbesës kemi një kënd lojërash të posaçëm për fëmijët. Jeni të mirëpritur të qëndroni aty me të vegjlit tuaj sa herë që ju duhet. Këndi është rregulluar që edhe aty ta dëgjoni qartë predikimin, ndërsa fëmijët tuaj luajnë. | ⚠ OLD (same). Now: Po! Na gëzon shumë kur familjet janë mes nesh, ndaj gjatë shërbesës kemi nji kënd lojërash të posaçëm për fëmijët. Jeni të mirëpritun me qëndrue aty me të vegjlit tuej sa herë që ju duhet. Këndi âsht rregullue që edhe aty ta ndigjoni qartë predikimin, ndërsa fëmijët tuej luajnë. | ⚠ OLD: "Yes, we have a play area available for children during the service, where parents can supervise their children and still hear the message." Now (Rob's text): Yes! We love having families with us, so we offer a dedicated play area during the service. You are welcome to stay with your little ones there whenever you need to—it’s set up so you can still clearly hear the message while your children play. |
+| pv.faq.a4 | ⚠ OLD ("waiting for Rob's OK on the English"). Now: Patjetër! Qoftë nëse po njiheni me besimin për herë të parë, qoftë nëse thjesht po e vizitoni Sarandën, do të gëzohemi shumë t'ju mirëpresim. | ⚠ OLD (same). Now: Patjetër! Qoftë nëse po njiheni me besimin për herë të parë, qoftë nëse thjesht po e vizitoni Sarandën, kemi me u gëzue shumë me ju mirëpritë. | Absolutely! Whether you are exploring faith for the first time or just visiting Saranda, we would love to welcome you. |
+
+1. **[verify] tags: all removed (item 1).** The faith intro and the VUSH membership line show no tag on any page. Rob: "Remove all [verify] tags". ⚠ **Only the visible tag is gone. The VUSH membership is still not verified, and the church has not confirmed it holds VUSH's statement.** Go-live items 2, 5 and 6 (`design/site-spec.md` section 9, project `CLAUDE.md`) still stand. The line `about.vush` now shows plain, as a claim, until someone confirms it or removes it. The checks now FAIL if `[verify]` or a `class="mark"` element is on any page. The tagline and privacy rows in older sections that mention [verify] are history (those keys are not on the live pages).
+2. **English page: church name and town (item 2).** This is the team's reading of Rob's words: on the English page the name is "Triumphant Life Church" and the town is "Saranda", everywhere it shows (header, eyebrow, subline, title, description, footer, English Club, map title, photo caption and alt text, pastor bio). The build uses `brand.name` and `brand.city` for the header and footer; a language without those keys keeps the Albanian name and town, as before (Tosk and Gheg files untouched).
+3. **The Albanian name shows once on the English page,** as the first line of the address block in `#adresa` (key `loc.sign_name`, `lang="sq"`), because that is what is written on the church sign. The checks fail if it shows more than once, or if "Sarandë" shows in the page text. The Google Maps link address still has Sarandë inside it (the link only, never shown).
+4. **Statement of Faith intro (item 5):** English `faith.lead` no longer says "translated from Albanian". The bottom note `faith.translation_note` stays and says it once. `faith.source` is unchanged (it still ends "(translated from Albanian)").
+5. **Phone (item 6):** the English page shows "+355 69 573 1274" in the contact block and footer. The `tel:+355695731274` link is unchanged. Tosk and Gheg keep "069 573 1274". The checks fail if the English page shows the local form or an Albanian page shows the international form.
+6. **FAQ (items 3 and 4):** English only. Albanian a3 and a4 wait for Rob's OK on the English (Rob, 2026-12-10: "Wait until I review the entire site before we do anymore deployments and translations."). Until then the Albanian pages say the old thing.
+   ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "Albanian a3 and a4 wait for Rob's OK" and "the Albanian pages say the old thing". Rob, 2026-12-10: "I upped my limit so we can finish and deploy." Tosk and Gheg a3 and a4 are translated by the Albanian linguist and live since 2026-12-10 10:48 UTC. The English a3 is now Rob's own text (table above). linkcheck pins all six texts.
+7. **Ribbon (item 7):** already off in the files since the earlier commit (`showConceptRibbon` is false); absent from all 3 built pages. Still on the live site until the next deploy.
+8. **The 10 held languages are untouched.** Their update-from-final-text note still stands.

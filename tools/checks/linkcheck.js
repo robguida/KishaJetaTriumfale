@@ -146,6 +146,8 @@ for (const f of files) {
   const ribbons = (s.match(/class="concept-ribbon"/g) || []).length;
   if (SHOW_RIBBON && ribbons !== 1) problems.push(`${rel}: ribbon count ${ribbons}, expected 1`);
   if (!SHOW_RIBBON && ribbons !== 0) problems.push(`${rel}: ribbon present but showConceptRibbon is false`);
+  // No [verify] tag anywhere on any page (Rob, 2026-12-10: all [verify] marks removed), and no mark element.
+  if (/\[verify\]/i.test(s) || /class="mark"/.test(s)) problems.push(`${rel}: a [verify] tag (or class="mark" element) is on the page (all [verify] tags were removed)`);
   // Google (compliance ruling 1): every Google address anywhere in the page is a font address or
   // exactly the open link or the embed; no <iframe> in the built page (the map loads only on "Show map").
   for (const m of s.matchAll(/https?:\/\/[^\s"'<>]*(?:google|gstatic|googleapis|googleusercontent|ggpht|doubleclick|youtube)[^\s"'<>]*/gi)) {
@@ -405,9 +407,9 @@ function onePage(s, rel, T) {
   if ('pastor.photo.label' in T) P('pastor: pastor.photo.label is still in the strings file (retired)');
   for (const k of ['pastor.name', 'pastor.bio1', 'pastor.bio2', 'pastor.bio3']) if (!decode(pas.replace(/<span lang="[^"]+">([^<]*)<\/span>/g, '$1')).includes(T[k])) P(`pastor: ${k} text missing`);
   if (/class="ph-text"/.test(pas)) P('pastor: placeholder text in the pastor section (his bio is real)');
-  // VUSH: membership line stays plain text with [verify]; the section holds exactly one picture, the official VUSH logo (checked below)
+  // VUSH: the membership line is plain text (no [verify] tag, see the whole-page check); the section holds exactly one picture, the official VUSH logo (checked below)
   const vush = sectionHtml('vush');
-  if (!/<p class="member">[\s\S]*?\[verify\]/.test(vush)) P('VUSH: membership line with [verify] missing');
+  if (!vush.includes(`<p class="member">`) || !plain0(vush.match(/<p class="member">[\s\S]*?<\/p>/)[0]).includes(T['about.vush'])) P('VUSH: membership line (about.vush) missing');
   if (/class="ph-text"|<div class="ph">/.test(vush)) P('VUSH: placeholder text in the VUSH section (it has real text)');
   // VUSH logo (IP ruling 2026-11-12): exactly one image, the local official file, with alt, inside a link to https://vush.al/; no other picture; no drawn svg
   const vImgs = [...vush.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
@@ -446,7 +448,7 @@ function onePage(s, rel, T) {
   const hIdx = vush.search(/<h2\b/), lIdx = vush.search(/class="vush-logo"/);
   if (lIdx >= 0 && (hIdx < 0 || lIdx < hIdx)) P('VUSH: the logo comes before the section heading');
   // Statement of Faith (#besimi, IP ruling 2 section 3): VUSH's text in ONE blockquote (cite = the PDF),
-  // the credit line and the PDF link directly under it, [verify] until the pastor confirms, no placeholder.
+  // the credit line and the PDF link directly under it, no [verify] tag, no placeholder.
   const fa = sectionHtml('besimi');
   const bqs = fa.match(/<blockquote\b[^>]*>/g) || [];
   if (bqs.length !== 1) P(`faith: ${bqs.length} blockquotes in #besimi, expected 1`);
@@ -465,7 +467,6 @@ function onePage(s, rel, T) {
   if (!new RegExp('<a href="' + reEsc(FAITH_PDF) + '"[^>]*>[^<]+(<span class="vh"[^>]*>[^<]*</span>)?</a>').test(fa)) P('faith: link to the VUSH PDF missing');
   if (!/<\/blockquote>\s*(<p class="faith-note">[^<]*<\/p>\s*)?<p class="faith-source">[^<]*<\/p>\s*<p class="faith-link"><a\b/.test(fa)) P('faith: credit line and PDF link are not directly under the quote');
   if (!fa.includes(`<p class="faith-source">${escHtml(T['faith.source'])}</p>`)) P('faith: faith.source credit line missing');
-  if (!/\[verify\]/.test(fa)) P('faith: [verify] mark missing (it stays until the pastor confirms)');
   if (/class="ph-text"|<div class="ph">|class="flag ph-flag"/.test(fa)) P('faith: placeholder text or flag in #besimi');
   const faPlain = decode(fa.replace(/<span lang="[^"]+">([^<]*)<\/span>/g, '$1'));
   for (const k of ['faith.lead', 'faith.we_believe', 'faith.link_label', ...[1, 2, 3, 4, 5, 6, 7].flatMap(i => ['about.beliefs.item' + i, 'faith.text' + i])]) if (!faPlain.includes(T[k])) P(`faith: ${k} text missing`);
@@ -490,6 +491,55 @@ function onePage(s, rel, T) {
   }
   if (!s.includes(`href="${LINKS.TEL}"`)) P(`contact: no ${LINKS.TEL} link on the page`);
   if (!s.includes(`href="${LINKS.MAILTO}"`)) P(`contact: no ${LINKS.MAILTO} link on the page`);
+  // ---- Church name, town, Albanian sign name and phone text, per version (Rob, 2026-12-10) ----
+  // A version that has its own brand.name / brand.city (English: "Triumphant Life Church" / "Saranda") shows them
+  // in the header wordmark and the footer; every other version shows the Albanian name and town, tagged with the
+  // default language on a non-Albanian page. A version with loc.sign_name (English) shows the Albanian name exactly
+  // once on the whole page: the first line of the address block in #adresa, in lang="sq". The phone text is the
+  // international form (+355 69 573 1274) on a non-Albanian page and the local form (069 573 1274) on Albanian pages;
+  // the tap link is always LINKS.TEL.
+  {
+    const bver = VERSIONS.find(x => STRINGS[x.code] === T);
+    const bOther = !!bver && baseLang(bver.code) !== baseLang(DEFAULT.code);
+    const ownBrand = typeof T['brand.name'] === 'string' && typeof T['brand.city'] === 'string';
+    const wantName = ownBrand ? T['brand.name'] : 'Kisha Jeta Triumfale', wantCity = ownBrand ? T['brand.city'] : 'Sarandë';
+    const wantLang = bOther && !ownBrand ? DEFAULT.code : null;
+    const wm = s.match(/<span class="wm"([^>]*)><span class="wm-a">([^<]*)<\/span><span class="wm-b">([^<]*)<\/span><\/span>/);
+    if (!wm) P('brand: header wordmark (span.wm > wm-a + wm-b) missing');
+    else if (decode(wm[2]) !== wantName || decode(wm[3]) !== wantCity || attr('<x' + wm[1] + '>', 'lang') !== wantLang) P(`brand: header wordmark is "${wm[2]}" / "${wm[3]}" lang="${attr('<x' + wm[1] + '>', 'lang')}", expected "${wantName}" / "${wantCity}" lang="${wantLang}"`);
+    const w1 = footer.match(/<p class="wm1"([^>]*)>([^<]*)<\/p>\s*<p class="wm2"([^>]*)>([^<]*)<\/p>/);
+    if (!w1) P('brand: footer wordmark (wm1 + wm2) missing');
+    else if (decode(w1[2]) !== wantName || decode(w1[4]) !== wantCity || attr('<x' + w1[1] + '>', 'lang') !== wantLang || attr('<x' + w1[3] + '>', 'lang') !== wantLang) P(`brand: footer wordmark is "${w1[2]}" / "${w1[4]}", expected "${wantName}" / "${wantCity}" lang="${wantLang}"`);
+    const signKey = typeof T['loc.sign_name'] === 'string';
+    const signRe = /<span class="lbl">[^<]*<\/span><br><span class="sign-name" lang="([^"]*)">([^<]*)<\/span><br>/;
+    const sg = adr.match(signRe);
+    if (signKey) {
+      if (!sg || sg[1] !== DEFAULT.code || decode(sg[2]) !== T['loc.sign_name']) P(`brand: #adresa needs the Albanian name "${T['loc.sign_name']}" as the first line of the address block, lang="${DEFAULT.code}"`);
+      if ((s.match(/sign-name/g) || []).length !== 1) P('brand: the Albanian sign name (sign-name) must be on the page exactly once, in #adresa');
+      const albCount = (s.match(/Jeta Triumfale/g) || []).length;
+      if (albCount !== 1) P(`brand: "Kisha Jeta Triumfale" appears ${albCount} time(s) on this page, expected exactly once (the address line in #adresa)`);
+    } else if (/sign-name/.test(s)) P('brand: a sign-name line on a version that has no loc.sign_name');
+    if (ownBrand) {
+      const sar = (s.match(/Sarand(ë|&euml;|ë)/g) || []).length;
+      if (sar) P(`brand: "Sarandë" appears ${sar} time(s) on this page; a version with its own brand.city must use only its own spelling`);
+    }
+    const wantPhone = bOther ? '+355 69 573 1274' : '069 573 1274';
+    if (T['loc.phone'] !== wantPhone) P(`contact: loc.phone is "${T['loc.phone']}", expected "${wantPhone}" (international form on non-Albanian pages, local form on Albanian pages)`);
+    // English literal pins (the wording Rob approved on 2026-12-10)
+    const PINS = bver && bver.code === 'en' ? {
+      'brand.name': 'Triumphant Life Church', 'brand.city': 'Saranda', 'loc.sign_name': 'Kisha Jeta Triumfale', 'loc.city': 'Saranda, Albania',
+      'pv.faq.a3': 'Yes! We love having families with us, so we offer a dedicated play area during the service. You are welcome to stay with your little ones there whenever you need to—it’s set up so you can still clearly hear the message while your children play.',
+      'pv.faq.a4': 'Absolutely! Whether you are exploring faith for the first time or just visiting Saranda, we would love to welcome you.',
+    } : bver && bver.code === 'sq' ? {
+      'pv.faq.a3': 'Po! Na gëzon shumë kur familjet janë mes nesh, ndaj gjatë shërbesës kemi një kënd lojërash të posaçëm për fëmijët. Jeni të mirëpritur të qëndroni aty me të vegjlit tuaj sa herë që ju duhet. Këndi është rregulluar që edhe aty ta dëgjoni qartë predikimin, ndërsa fëmijët tuaj luajnë.',
+      'pv.faq.a4': 'Patjetër! Qoftë nëse po njiheni me besimin për herë të parë, qoftë nëse thjesht po e vizitoni Sarandën, do të gëzohemi shumë t\'ju mirëpresim.',
+    } : bver && bver.code === 'sq-x-geg' ? {
+      'pv.faq.a3': 'Po! Na gëzon shumë kur familjet janë mes nesh, ndaj gjatë shërbesës kemi nji kënd lojërash të posaçëm për fëmijët. Jeni të mirëpritun me qëndrue aty me të vegjlit tuej sa herë që ju duhet. Këndi âsht rregullue që edhe aty ta ndigjoni qartë predikimin, ndërsa fëmijët tuej luajnë.',
+      'pv.faq.a4': 'Patjetër! Qoftë nëse po njiheni me besimin për herë të parë, qoftë nëse thjesht po e vizitoni Sarandën, kemi me u gëzue shumë me ju mirëpritë.',
+    } : {};
+    for (const [k, v] of Object.entries(PINS)) if (T[k] !== v) P(`English wording: ${k} is "${T[k]}", expected "${v}"`);
+    if (bver && bver.code === 'en' && /translated from Albanian/i.test(T['faith.lead'] || '')) P('faith: the English intro (faith.lead) must not repeat "translated from Albanian" (the bottom note says it)');
+  }
   // map panel: exactly one, in #adresa; embed address only in data-map-src (exact); title = map.title;
   // "Show map" button and the note start hidden (no JS = no button); the drawn stand-in inside the frame;
   // the open link = MAP_OPEN, text map.open_link, new tab.
@@ -584,6 +634,7 @@ function onePage(s, rel, T) {
   const allNotes = (s.match(NT_RE) || []).length;
   if (allNotes !== ext) P(`new tab: ${allNotes} hidden new-tab notes on the page for ${ext} external links (one each, nowhere else)`);
 }
+function plain0(x) { return decode(x.replace(/<[^>]+>/g, '')).trim(); }
 function escHtml(x) { return String(x).replace(/&(?![a-z#0-9]+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 console.log(`versions=${VERSIONS.map(v => (v.dir || 'root') + ':' + v.code).join(' ')} pages/version=${rootPages.length} language checks=${langChecks} unchecked-translation notices checked=${noteChecks}`);
 console.log(`files=${files.length} href/src checked=${refs} img checked=${imgs} problems=${problems.length}`);
