@@ -88,6 +88,7 @@ const { loadOrExit, baseLang } = require('./languages');
 const LANGS = loadOrExit('BUILD FAILED');
 const VERSIONS = LANGS.versions;
 const SHOW_RIBBON = LANGS.showConceptRibbon;               // concept ribbon switch (default on)
+const SHOW_HISTORY = LANGS.showHistory;                    // "Our Story" (#historia) switch (default on); off = section, menu entry, hero button and its photo are not built
 const STRINGS = LANGS.strings;
 // Fallback font families are requested only when a published version needs them: EB Garamond for Greek,
 // Fira Sans Extra Condensed for Greek and Cyrillic (Serbian is Latin script here, so only mk).
@@ -103,7 +104,7 @@ const rtlAttr = v => LANGS.isRtl(v) ? ' dir="rtl"' : '';
 
 // ---------- Photos (copies in site/assets/img; originals in design/ untouched). ----------
 // Alt text and captions are strings photoN.alt / photoN.caption (copy deck 18.6 numbering, 19.3.13).
-// The one-page site uses two: the bay (hero banner) and the shared meal (beside the history text).
+// The one-page site uses two: the bay (hero banner) and the shared meal (beside the history text, only when showHistory is on).
 // The other four stay listed (files, crops and reviewed alt text kept) so one can be swapped in.
 const IMG = {
   bay: { n: 1, file: 'sarande-bay.jpg', w: 1280, h: 1280 },
@@ -122,7 +123,7 @@ const SECTIONS = [
   { id: 'oraret', jump: 'jump.times' },
   { id: 'adresa', jump: 'jump.where' },
   { id: 'pastori', jump: 'jump.pastor' },
-  { id: 'historia', jump: 'jump.history' },
+  ...(SHOW_HISTORY ? [{ id: 'historia', jump: 'jump.history' }] : []),
   { id: 'besimi', jump: 'jump.faith' },
   { id: 'vush', jump: 'jump.vush' },
   { id: 'klubi', jump: 'jump.club' },
@@ -241,9 +242,11 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
   // Switch it off with "showConceptRibbon": false in tools/strings/languages.json, then rebuild.
   function ribbon() {
     if (!SHOW_RIBBON) return '';
-    return `<section class="concept-ribbon" aria-label="${a('ribbon.aria')}">
+    return `  <section class="concept-ribbon" aria-label="${a('ribbon.aria')}">
     <p><span class="cr-long"><strong>${h('ribbon.label')}</strong> · ${h('ribbon.rest')}</span><span class="cr-short" aria-hidden="true"><strong>${h('ribbon.label')}</strong> · ${h('ribbon.short_rest')}</span></p>
-  </section>`;
+  </section>
+
+`;
   }
 
   // Unchecked-translation notice (KJT-GL-003): only on versions with "nativeReviewed": false in
@@ -400,8 +403,11 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
         </div>`;
   }
 
-  // A labelled section: <section id> + its h2 (aria-labelledby). alt = the warm background.
-  const sec = (id, alt, inner) => `<section class="sec${alt ? ' alt' : ''}" id="${id}" aria-labelledby="${id}-h">
+  // A labelled section: <section id> + its h2 (aria-labelledby). The warm background (alt) comes from the
+  // position among the sections actually built (1st, 3rd, ... are warm), so the bands keep alternating
+  // when an optional section (history) is switched off.
+  let secN = 0;
+  const sec = (id, inner) => `<section class="sec${secN++ % 2 === 0 ? ' alt' : ''}" id="${id}" aria-labelledby="${id}-h">
 ${inner}
     </section>`;
   const h2 = (id, key) => `<h2 class="t-h2" id="${id}-h">${h(key)}</h2>`;
@@ -443,19 +449,19 @@ ${inner}
           <p class="trans-line">${ic('globe', 'ic ic-sm')}<span>${h('trans.short')}</span></p>
           <div class="btn-row">
             <a href="#oraret" class="btn btn-primary">${h('hero.btn_primary')}</a>
-            <a href="#historia" class="btn btn-secondary">${h('hero.btn_secondary')}</a>
-          </div>
+${SHOW_HISTORY ? `            <a href="#historia" class="btn btn-secondary">${h('hero.btn_secondary')}</a>
+` : ''}          </div>
         </div>
       </div>
     </section>
-    ${sec('oraret', true, `      <div class="wrap grid-2">
+    ${sec('oraret', `      <div class="wrap grid-2">
         <div>
           ${h2('oraret', 'service.heading')}
         </div>
         ${timesCard()}
       </div>`)}
 
-    ${sec('adresa', false, `      <div class="wrap grid-2">
+    ${sec('adresa', `      <div class="wrap grid-2">
         <div>
           ${h2('adresa', 'loc.heading')}
           <ul class="info" style="margin-top:28px">
@@ -468,7 +474,7 @@ ${inner}
         ${mapPanel()}
       </div>`)}
 
-    ${sec('pastori', true, `      <div class="wrap">
+    ${sec('pastori', `      <div class="wrap">
         ${h2('pastori', 'pastor.heading')}
         <div class="pastor">
           <div class="pastor-photo">${pastorImg()}</div>
@@ -480,17 +486,17 @@ ${inner}
             <p class="t-body">${h('pastor.bio3')}</p>
           </div>
         </div>
-      </div>`)}
+      </div>`)}${!SHOW_HISTORY ? '' : `
 
-    ${sec('historia', false, `      <div class="wrap grid-2 center">
+    ${sec('historia', `      <div class="wrap grid-2 center">
         <div class="prose">
           ${h2('historia', 'about.story.heading')}
           ${placeholder()}
         </div>
         ${photo('meal', 'meal')}
-      </div>`)}
+      </div>`)}`}
 
-    ${sec('besimi', true, `      <div class="wrap">
+    ${sec('besimi', `      <div class="wrap">
         <div class="read">
           <div class="sec-head">
             ${h2('besimi', 'faith.heading')}
@@ -507,7 +513,7 @@ ${OTHER ? `          <p class="faith-note">${h('faith.translation_note')}</p>\n`
         </div>
       </div>`)}
 
-    ${sec('vush', false, `      <div class="wrap">
+    ${sec('vush', `      <div class="wrap">
         <div class="read prose">
           ${h2('vush', 'vush.heading')}
           ${extLink('https://vush.al/', `<img src="${assets}img/vush-logo.jpg" width="1411" height="656" decoding="async" alt="${a('vush.logo_alt')}" loading="lazy">`, ' class="vush-logo"')}
@@ -518,7 +524,7 @@ ${vushText}
         </div>
       </div>`)}
 
-    ${sec('klubi', true, `      <div class="wrap grid-2">
+    ${sec('klubi', `      <div class="wrap grid-2">
         <div class="prose">
           ${h2('klubi', 'club.heading')}
           <p>${h('club.text')}</p>
@@ -532,7 +538,7 @@ ${vushText}
         </div>
       </div>`)}
 
-    ${sec('pyetje', false, `      <div class="wrap">
+    ${sec('pyetje', `      <div class="wrap">
         <div class="read">
           <div class="sec-head">
             ${h2('pyetje', 'pv.faq.heading')}
@@ -550,7 +556,7 @@ ${[1, 2, 3, 4].map(i => `            <details>
         </div>
       </div>`)}
 
-    ${sec('kontakt', true, `      <div class="wrap grid-2">
+    ${sec('kontakt', `      <div class="wrap grid-2">
         <div>
           ${h2('kontakt', 'footer.col_contact')}
           <p class="t-lead">${h('contact.subtitle')}</p>
@@ -599,9 +605,7 @@ ${alternates}
   <a class="skip" href="#main">${h('skip.link')}</a>
   ${sprite()}
 
-  ${ribbon()}
-
-  ${header()}
+${ribbon()}  ${header()}
 
   <main id="main" tabindex="-1">
     ${reviewNote()}${body()}

@@ -15,15 +15,16 @@ const VERSIONS = LANGS.versions;
 const DEFAULT = LANGS.defaultVersion;
 const STRINGS = LANGS.strings;
 const SHOW_RIBBON = LANGS.showConceptRibbon;
+const SHOW_HISTORY = LANGS.showHistory;   // "Our Story" (#historia) switch; off = the section, its menu entry, hero button and photo must be absent
 const KNOWN_PAGES = ['index.html'];
 // The page's sections, in page order (same ids in every language; tools/build-site.js SECTIONS).
-const SECTIONS = ['oraret', 'adresa', 'pastori', 'historia', 'besimi', 'vush', 'klubi', 'pyetje', 'kontakt'];
+const SECTIONS = ['oraret', 'adresa', 'pastori', ...(SHOW_HISTORY ? ['historia'] : []), 'besimi', 'vush', 'klubi', 'pyetje', 'kontakt'];
 // Sections that must hold a placeholder block (no real text yet). The rule is property-based: every
 // .ph block carries its own flag + screen-reader note, and every ph-text sits inside one.
-const PLACEHOLDER_SECTIONS = ['historia'];
+const PLACEHOLDER_SECTIONS = SHOW_HISTORY ? ['historia'] : [];
 // 1 = history only. The faith section holds VUSH's real statement (phase 2), the English Club has real
 // text (edit 8), and the 4 FAQ answers q1-q4 have real text (pv.faq.a1-a4, edit 12).
-const PH_BLOCKS = 1;
+const PH_BLOCKS = SHOW_HISTORY ? 1 : 0;   // 0 when history is hidden: no placeholder anywhere
 // The visually hidden "opens in a new tab" note (a11y.new_tab) at the end of every link to another site.
 const NT_RE = /<span class="vh"([^>]*)>([^<]*)<\/span>/g;
 const dropNT = x => x.replace(NT_RE, '');
@@ -292,7 +293,20 @@ function onePage(s, rel, T) {
   const secs = [...main.matchAll(/<section\b([^>]*)>/g)].map(m => m[1]);
   const ids = secs.map(x => attr(x, 'id'));
   if (ids[0] !== 'ballina' || attr(secs[0] || '', 'aria-labelledby') !== 'page-title') P('first section is not the hero (#ballina, labelled by the h1)');
+  if (!SHOW_HISTORY) {
+    // history hidden: nothing of it may be in the generated page (not merely hidden by CSS)
+    if (/id="historia"|href="#historia"|crop-meal\b|shared-meal\.jpg/.test(s)) P('history is switched off but #historia, a link to it, or the shared-meal photo is on the page');
+    for (const k of ['about.story.heading', 'jump.history', 'hero.btn_secondary']) if (T[k] && s.includes(escHtml(T[k]))) P(`history is switched off but its text (${k}) is on the page`);
+    if (/<div class="btn-row">\s*<a href="#oraret"[^>]*>[^<]*<\/a>\s*<a\b/.test(s)) P('history is switched off but the hero has a second button');
+    if (/class="ph"|class="ph-text"|class="flag ph-flag"|\blorem\b|\bipsum\b/i.test(s)) P('history is switched off but placeholder or lorem text is on the page');
+  }
   if (ids.slice(1).join(',') !== SECTIONS.join(',')) P(`sections ${ids.slice(1).join(',')} expected ${SECTIONS.join(',')}`);
+  // colour bands must alternate: two neighbouring .sec sections never share the same alt state
+  secs.slice(1).forEach((x, i, arr) => {
+    if (i === 0) return;
+    const isAlt = y => /\balt\b/.test(attr(y, 'class') || '');
+    if (isAlt(x) === isAlt(arr[i - 1])) P(`sections #${attr(arr[i - 1], 'id')} and #${attr(x, 'id')} have the same background band (bands must alternate)`);
+  });
   secs.slice(1).forEach(x => {
     const id = attr(x, 'id'), lab = attr(x, 'aria-labelledby');
     if (!lab) { P(`section #${id} has no aria-labelledby`); return; }
@@ -348,7 +362,7 @@ function onePage(s, rel, T) {
     if (!h) { P(`section #${id} not found`); continue; }
     if (!/<div class="ph">/.test(h)) P(`#${id}: no placeholder block`);
   }
-  if (phBlocks.length !== PH_BLOCKS) P(`${phBlocks.length} placeholder blocks, expected ${PH_BLOCKS} (history only)`);
+  if (phBlocks.length !== PH_BLOCKS) P(`${phBlocks.length} placeholder blocks, expected ${PH_BLOCKS}${SHOW_HISTORY ? ' (history only)' : ' (history is hidden, so no placeholder at all)'}`);
   // English Club: real text (club.text) and the day / time / place values, no placeholder
   const club = sectionHtml('klubi');
   if (!club) P('section #klubi not found');

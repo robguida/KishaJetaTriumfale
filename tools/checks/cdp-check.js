@@ -92,6 +92,7 @@ const LANGS = require('../languages').loadOrExit('cdp-check');
 const VERSIONS = LANGS.versions;
 const DEFAULT = LANGS.defaultVersion;
 const SHOW_RIBBON = LANGS.showConceptRibbon;
+const SHOW_HISTORY = LANGS.showHistory;   // "Our Story" (#historia) switch
 const shots = process.argv[4] === 'shots';
 fs.mkdirSync(OUTD, { recursive: true });
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -103,7 +104,7 @@ const PROFILE = path.join(OUTD, 'profile');
 const PORT_FILE = path.join(PROFILE, 'DevToolsActivePort');
 try { fs.rmSync(PORT_FILE, { force: true }); } catch { }
 // The page's sections, in page order (tools/build-site.js SECTIONS; linkcheck checks the same list).
-const SECTIONS = ['oraret', 'adresa', 'pastori', 'historia', 'besimi', 'vush', 'klubi', 'pyetje', 'kontakt'];
+const SECTIONS = ['oraret', 'adresa', 'pastori', ...(SHOW_HISTORY ? ['historia'] : []), 'besimi', 'vush', 'klubi', 'pyetje', 'kontakt'];
 const LOAD_TIMEOUT = 10000;   // ms to wait for a page load before it counts as a FAIL
 const CALL_TIMEOUT = 20000;   // ms for any single browser call
 const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + PROFILE, '--no-first-run', '--hide-scrollbars', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });

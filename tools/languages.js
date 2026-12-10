@@ -86,6 +86,7 @@ function load() {
     allVersions: versions,
     defaultVersion: versions[0],
     showConceptRibbon: config.showConceptRibbon !== false,
+    showHistory: config.showHistory !== false,
     strings,
     isRtl: v => v.textDir === 'rtl',
     isReviewed: v => v.nativeReviewed !== false,

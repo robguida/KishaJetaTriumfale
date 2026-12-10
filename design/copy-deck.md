@@ -740,6 +740,7 @@ The meaning is "services usually have English translation". *Zakonisht* = usuall
 3. **Grammar:** *sillini* = "bring them" (polite *sillni* + object *i*). *Po e vizitoni Sarandën* doubles the object with *e*, which is normal with a definite object. *Sarandën* is the object form (15.2).
 
 ### 18.3 Concept ribbon (top of every page)
+⚠ PARTLY SUPERSEDED 2026-12-10 by tools/strings/languages.json (the docs writer): "(top of every page)". The ribbon is off in the built files since 2026-12-10 (`showConceptRibbon` is `false`); the live site still shows it until the next deploy.
 
 | Key | AL | EN |
 |---|---|---|
@@ -915,6 +916,7 @@ Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (
 *PARTLY RETIRED 2026-11-12 (KJT-SI-004): Gheg text for the removed pages and forms (19.3.7 About, 19.3.8 Ministries, 19.3.9 Sermons and Events, 19.3.10 Contact, 19.3.11 Plan Your Visit) is retired. The Gheg for the new one-page keys is in section 21. The 10 held languages (19.2a) still carry the old 7-page keys and must be updated from the final text before any is published.*
 
 **Summary:** Every page exists once per published language; 3 today (Tosk, Gheg, English in full below). 10 more are held, not published (19.2a). Tosk = the current Albanian pages at `site/` root, unchanged, and still the default. Gheg = new pages in `site/geg/`, same filenames. English stays in `site/en/`. Facts are the same in all versions (Sunday 10:00; usually English translation; the same example contact data). The concept ribbon shows in all of them.
+⚠ PARTLY SUPERSEDED 2026-12-10 by tools/strings/languages.json (the docs writer): "The concept ribbon shows in all of them". Off in the built files since 2026-12-10; still shown on the live site until the next deploy.
 ⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): "the same example contact data". The contact data is real now and the same in all versions.
 
 ### 19.1 Decisions
@@ -1444,7 +1446,12 @@ Rob: "I want to really simplify the site so that it just has the information we 
 | pv.faq.q3 | A ka program për fëmijët? | A ka program për fëmijët? | Is there a program for kids? |
 | pv.faq.a3 (new) | Ka një kënd lojërash për fëmijët. | Ka nji kënd lojërash për fëmijët. | There is a play area for the children. |
 | pv.faq.q4 | A mund të vij nëse nuk kam qenë kurrë në kishë? | A mundem me ardhë nëse nuk kam kenë kurrë në kishë? | Can I come if I've never been to church? |
-| pv.faq.a4 (new) | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja më e rëndësishme për ju këtë javë. | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja ma e rëndësishme për ju këtë javë. | Absolutely! Make it the highest priority you have this week. |
+| pv.faq.a4 (new) | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja më e rëndësishme për ju këtë javë. | Patjetër! Ju ftojmë që ardhja në kishë të jetë gjëja ma e rëndësishme për ju këtë javë. | We’d love for you to join us at church this week—make it the highlight of your Sunday! |
+
+   Old English (kept as history): "Absolutely! Make it the highest priority you have this week."
+   ⚠ PARTLY SUPERSEDED 2026-12-10 by tools/strings/en.json (the docs writer): English pv.faq.a4 (the old English line just above; the English column now shows Rob's own wording, with a curly ’ and an em dash —).
+   - **Translation hold:** the Tosk and Gheg texts of `pv.faq.a4` are unchanged and wait on Rob's site review (translation hold, Rob, 2026-12-10). Until then they no longer match the English. The new English is not live yet either (deploys are on hold).
+   - **Fact:** question q4 is "Can I come if I've never been to church?". The new answer does not begin with "yes" but still reads as an answer.
 
    - **a0.** **a1 changed (edit 16, 2026-11-12).** Rob: "Change "Dress comfortably. If you like casual attire, a suit or a dress, then wear that." to "Dress comfortably. Casual attire, a suit, or a dress, it's up to you."" The table shows the new text in all 3 languages. Old a1: "Vishuni rehat. Qoftë veshje e përditshme, kostum apo fustan, vishni atë që ju pëlqen." / "Veshuni rehat. Qoftë veshje e përditshme, kostum apo fustan, veshni atë që ju pëlqen." / "Dress comfortably. If you like casual attire, a suit or a dress, then wear that."
    - **a.** English is Rob's wording with small fixes: "suit" and "a" in a1 (history: the old a1), and a2 written as "The service runs about 1.5 hours." The kids' answer (a3) is only "There is a play area for the children."; nothing more is said about a kids' program.
@@ -1455,6 +1462,7 @@ Rob: "I want to really simplify the site so that it just has the information we 
 ### 21.7 Reused keys (unchanged)
 
 `title.home`, `meta.home`, `skip.link`, `header.menu_btn`, `top.link`, the ribbon keys, `lang.group_label`, `lang.label`, the `hero.*` keys (primary button jumps to `#oraret`, the "About us" button to `#historia`), `trans.short` (hero line and footer), `service.heading`, `service.name`, `service.label_day`, `service.label_time`, `service.label_lang`, `service.day`, `service.time`, `service.lang` (the times card), `loc.*` (labels, address, phone, email, Facebook button; values changed in 21.11), `contact.subtitle`, `footer.col_contact`, `footer.col_follow`, `footer.col_times`, `footer.times_line`, `footer.tagline`, `footer.copyright`, `about.story.heading` (History heading), `about.vush`, `about.beliefs.item1` to `item4` (faith topic labels; `item5` to `item7` are new, 21.10), `pv.faq.heading`, `photo1.alt` (bay hero), `photo4.alt` and `photo4.caption` (shared meal).
+⚠ PARTLY SUPERSEDED 2026-12-10 by tools/strings/languages.json (the docs writer): the ribbon keys are not shown (ribbon off in the built files, still shown live until the next deploy), and the History keys (`about.story.heading`, `photo4.*`, the "About us" hero button to `#historia`) are not shown (History hidden since 2026-12-10, `showHistory` is `false`). The keys stay in the files.
 
 1. The jump menu is labelled by its visible text (`jump.label`, through `aria-labelledby`). It has no separate label key.
 2. **Kept in the files but not used today:** `photo1.caption` (the hero has no caption) and the alt and caption keys of `photo2`, `photo3`, `photo5`, `photo6`. They are kept on purpose, with their reviewed text, so a photo can be swapped back in (see the photo list in `tools/build-site.js`).
