@@ -2,7 +2,7 @@
    Kisha Jeta Triumfale: concept site stylesheet
    Source of truth for the look: design/look-and-feel-v1.html
    (approved style board). Tokens, type, buttons, header,
-   hero, card and emblem are taken from the board unchanged.
+   hero and card are taken from the board unchanged.
    Photo treatments A / B / C follow the board's section E.
    ========================================================= */
 
@@ -32,6 +32,8 @@
   --white-50:rgba(255,255,255,.5);
   --white-15:rgba(255,255,255,.15);
   --focus-on-black:#FFFFFF;
+  /* VUSH logo plate: the official logo always sits on white, in both modes (IP ruling, condition 1) */
+  --logo-plate:#FFFFFF;
 
   /* Semantic tokens: LIGHT mode */
   --bg:#FAF8F5;
@@ -48,12 +50,28 @@
   --border:#E3DCD3;
   --input-border:#8A8178;
   --focus:#C81A1F;
-  --error:#C81A1F;
   --bar-line:transparent;
   --map-land:#E9E2D8;
   --map-road:#FFFFFF;
   color-scheme:light;
+
+  /* Font stacks. Oswald and Cormorant Garamond have Latin and Cyrillic but no Greek.
+     The second font in each stack (same weights, loaded in the page head) draws only the letters
+     the first one lacks, so Greek gets a matching condensed sans and a matching Garamond italic,
+     and Latin/Cyrillic pages never download it. */
+  --font-display:Oswald,"Fira Sans Extra Condensed",sans-serif;
+  --font-serif:"Cormorant Garamond","EB Garamond",Georgia,serif;
+  /* All-caps styling: switched off for Greek (see LANGUAGE TYPOGRAPHY below). */
+  --upper:uppercase;
 }
+/* =========================================================
+   LANGUAGE TYPOGRAPHY
+   Greek: all-caps text must drop the accents (tonos). Not every browser does that with
+   text-transform, so Greek text keeps its normal case. An element with its own non-Greek lang
+   (the church name, the Albanian tagline) stays in capitals.
+   ========================================================= */
+:lang(el){--upper:none}
+[lang]:not(:lang(el)){--upper:uppercase}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#121110;
@@ -70,7 +88,6 @@
     --border:#3A3530;
     --input-border:#7A7168;
     --focus:#F26B6B;
-    --error:#F26B6B;
     --bar-line:#3A3530;
     --map-land:#2E2A25;
     --map-road:#4A443D;
@@ -92,7 +109,6 @@
   --border:#3A3530;
   --input-border:#7A7168;
   --focus:#F26B6B;
-  --error:#F26B6B;
   --bar-line:#3A3530;
   --map-land:#2E2A25;
   --map-road:#4A443D;
@@ -114,22 +130,28 @@ body{
   overflow-wrap:break-word;
 }
 body.menu-open{overflow:hidden}
+/* Long words (German, Czech, Nordic compounds) in big type: hyphenate by the page's lang, only
+   words of 10+ letters. Where the browser has no hyphenation dictionary, overflow-wrap (above)
+   still breaks a word that cannot fit, so nothing runs off a phone screen. */
+h1,h2,h3,.t-h1,.t-h2,.t-h3,.btn,.faq summary{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4}
 img,svg{max-width:100%}
 h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
 a{color:var(--link)}
 a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .on-black{background:var(--sign-black);color:var(--sign-white);--focus:var(--focus-on-black);--link:var(--sign-white)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
 @media (min-width:768px){.wrap{padding:0 32px}}
 .read{max-width:720px;margin-left:auto;margin-right:auto}
-.read.wide{max-width:860px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-[id]{scroll-margin-top:88px}
+/* In-page jumps land below the sticky header (phone header ~60px; wide header has two rows) */
+[id]{scroll-margin-top:76px}
+@media (min-width:1100px){[id]{scroll-margin-top:148px}}
+/* "Back to top" (#top = <body>) goes to the very top, ribbon included */
+#top{scroll-margin-top:0}
 main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus target after the skip link; every interactive element keeps its ring */
 
 /* Skip link: first thing in <body> */
-.skip{position:absolute;left:16px;top:-200px;z-index:100;display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:4px;background:var(--sign-white);color:var(--sign-black);font-family:Oswald,sans-serif;font-weight:600;font-size:16px;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.skip{position:absolute;left:16px;top:-200px;z-index:100;display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:4px;background:var(--sign-white);color:var(--sign-black);font-family:var(--font-display);font-weight:600;font-size:16px;letter-spacing:.06em;text-transform:var(--upper);text-decoration:underline;text-underline-offset:4px}
 .skip:focus{top:12px;outline:3px solid var(--cross-red);outline-offset:2px}
 
 /* =========================================================
@@ -142,7 +164,7 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
    ========================================================= */
 .concept-ribbon{background:var(--book-rust);color:var(--sign-white);text-align:center;padding:6px 16px;font-size:.875rem;line-height:1.45}
 .concept-ribbon p{margin:0}
-.concept-ribbon strong{font-family:Oswald,sans-serif;font-weight:600;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase}
+.concept-ribbon strong{font-family:var(--font-display);font-weight:600;font-size:.8125rem;letter-spacing:.12em;text-transform:var(--upper)}
 .concept-ribbon .cr-short{display:none}
 @media (max-width:640px){
   .concept-ribbon .cr-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -152,41 +174,31 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 /* =========================================================
    TYPE STYLES (from the board)
    ========================================================= */
-.t-h1{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(2.5rem,7vw,4.75rem);line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
-.t-h2{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.15;text-transform:uppercase;letter-spacing:.02em}
+.t-h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.5rem,7vw,4.75rem);line-height:1.1;text-transform:var(--upper);letter-spacing:.01em}
+.t-h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.15;text-transform:var(--upper);letter-spacing:.02em}
 .t-h2::after{content:"";display:block;width:48px;height:4px;background:var(--primary);margin-top:16px}
 .on-black .t-h2::after{background:var(--cross-red)}
-.t-h3{font-family:Oswald,sans-serif;font-weight:500;font-size:1.375rem;line-height:1.25;letter-spacing:.01em}
-.t-eyebrow{font-family:Oswald,sans-serif;font-weight:500;font-size:.8125rem;line-height:1.3;text-transform:uppercase;letter-spacing:.14em;color:var(--accent-ink)}
+.t-h3{font-family:var(--font-display);font-weight:500;font-size:1.375rem;line-height:1.25;letter-spacing:.01em}
+.t-eyebrow{font-family:var(--font-display);font-weight:500;font-size:.8125rem;line-height:1.3;text-transform:var(--upper);letter-spacing:.14em;color:var(--accent-ink)}
 .on-black .t-eyebrow{color:var(--on-black-muted)}
 .t-body{font-size:1.0625rem;line-height:1.65;max-width:68ch}
-.t-small{font-size:.875rem;line-height:1.5;color:var(--muted)}
-.on-black .t-small{color:var(--on-black-muted)}
-.t-verse{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.625rem;line-height:1.4}
-.t-ref{font-family:Oswald,sans-serif;font-weight:500;font-size:.8125rem;line-height:1.3;text-transform:uppercase;letter-spacing:.14em;color:var(--accent-ink);font-style:normal}
 .t-lead{font-size:1.1875rem;line-height:1.6;color:var(--muted);max-width:68ch;margin-top:16px}
-.t-lead.when{font-family:Oswald,sans-serif;font-weight:500;font-size:1.5rem;line-height:1.3;letter-spacing:.02em;color:var(--text);margin-top:20px}
 
 /* Links in running text */
 .t-body a,.inline-link{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .t-body a:hover,.inline-link:hover{text-decoration-thickness:2px}
 
-/* Text link with arrow */
-.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:Oswald,sans-serif;font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--link);text-decoration:none;text-underline-offset:4px}
-.tlink:hover{text-decoration:underline;text-decoration-thickness:2px}
-.on-black .tlink{text-decoration:underline;text-decoration-thickness:1px}
 
 /* [verify] marker: dashed tag, kept until the church confirms */
 .mark{display:inline-block;max-width:100%;border:1px dashed currentColor;border-radius:4px;padding:0 6px;font-family:ui-monospace,Consolas,monospace;font-size:.75em;line-height:1.6;letter-spacing:0;text-transform:none;vertical-align:middle;font-weight:400;font-style:normal}
 /* Confirm flag (18.5.2): small, muted, calm. A dot, then the bracket text. */
 .flag{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:.8125rem;line-height:1.4;color:var(--muted)}
 .flag::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-1px)}
-.card .flag{margin-bottom:0}
 
 /* =========================================================
    BUTTONS (from the board)
    ========================================================= */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 24px;border-radius:4px;border:2px solid transparent;font-family:Oswald,sans-serif;font-weight:600;font-size:16px;line-height:1;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;cursor:pointer;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 24px;border-radius:4px;border:2px solid transparent;font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1;text-transform:var(--upper);letter-spacing:.06em;text-decoration:none;cursor:pointer;text-align:center}
 .btn-primary{background:var(--primary);color:var(--btn-text)}
 .btn-primary:hover{background:var(--primary-hover)}
 .btn-secondary{background:transparent;color:var(--text);border-color:var(--text)}
@@ -194,15 +206,8 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .on-black .btn-secondary{color:var(--sign-white);border-color:var(--sign-white)}
 .on-black .btn-secondary:hover{background:var(--sign-white);color:var(--sign-black)}
 .btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.btn-sm{min-height:44px;padding:12px 18px;font-size:15px}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn[disabled]{cursor:not-allowed}
 .btn .ic{width:20px;height:20px;stroke:currentColor}
-
-/* =========================================================
-   EMBLEM
-   ========================================================= */
-.em{display:block;flex:none;height:auto}
 
 /* =========================================================
    SITE HEADER: the sign as the top bar
@@ -211,27 +216,40 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:72px;max-width:1200px;margin:0 auto;padding:12px 16px}
 @media (min-width:768px){.bar{padding:12px 32px}}
 .brand{display:flex;align-items:center;gap:12px;color:var(--sign-white);text-decoration:none;min-height:44px;min-width:0}
-.brand .em{width:37px}
 .brand .wm{min-width:0}
-.wm-a{display:block;font-family:Oswald,sans-serif;font-weight:700;font-size:18px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase}
-.wm-b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:11px;line-height:1.3;letter-spacing:.24em;text-transform:uppercase;color:var(--on-black-muted);margin-top:3px}
+.wm-a{display:block;font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.1;letter-spacing:.04em;text-transform:var(--upper)}
+.wm-b{display:block;font-family:var(--font-display);font-weight:500;font-size:11px;line-height:1.3;letter-spacing:.24em;text-transform:var(--upper);color:var(--on-black-muted);margin-top:3px}
 .site-menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;flex:1 1 auto}
 .site-menu nav{flex:1 1 auto}
-.nav-list{display:flex;flex-wrap:wrap;gap:0 22px;list-style:none;margin:0;padding:0;justify-content:center}
-.nav-list a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-family:Oswald,sans-serif;font-weight:500;font-size:15px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:var(--sign-white);text-decoration:none}
+/* "On this page" jump menu (KJT-SI-004): in-page anchors to the page's sections */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.jump-label{font-family:var(--font-display);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.14em;text-transform:var(--upper);color:var(--on-black-muted);white-space:nowrap}
+.nav-list{display:flex;flex-wrap:wrap;gap:0 20px;list-style:none;margin:0;padding:0}
+.nav-list a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-family:var(--font-display);font-weight:500;font-size:15px;line-height:1;letter-spacing:.06em;text-transform:var(--upper);color:var(--sign-white);text-decoration:none;white-space:nowrap}
 .nav-list a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:transparent}
-.nav-list a:hover::after{background:var(--white-50)}
-.nav-list a[aria-current="page"]::after{background:var(--cross-red)}
+.nav-list a:hover::after{background:var(--cross-red)}
 .bar-end{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.bar-end .btn[aria-current="page"]{box-shadow:inset 0 -4px 0 var(--sign-white)}
-.lang{display:flex;align-items:center;gap:6px;font-family:Oswald,sans-serif;font-weight:500;font-size:13px;letter-spacing:.06em}
-.lang a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--on-black-muted);text-decoration:none}
-.lang a:hover{color:var(--sign-white);text-decoration:underline;text-underline-offset:5px}
-.lang a[aria-current="true"]{color:var(--sign-white);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.lang .sep{color:var(--on-black-muted)}
-/* Three-way switch TOSK · GEG · EN (copy deck 19.2): short label shown in the header bar,
-   full label ("Shqip · toskërisht" ...) read by screen readers and shown in the phone menu. */
-.lang-full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Language dropdown (KJT-GL-003): a <details> disclosure, built from tools/strings/languages.json.
+   Button = globe + current language's own name (+ the word "Language", visible in the phone menu).
+   The list holds one link per language; it scrolls inside itself when long (10+ entries).
+   Logical properties (inline-start/end) so a right-to-left language lays out correctly. */
+.lang{position:relative;font-family:var(--font-display)}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--white-15);border-radius:4px;color:var(--sign-white);cursor:pointer;list-style:none;font-weight:500;font-size:15px;line-height:1.2;letter-spacing:.03em;white-space:nowrap;user-select:none}
+.lang-btn::-webkit-details-marker{display:none}
+.lang-btn::marker{content:""}
+.lang-btn:hover{border-color:var(--white-50)}
+.lang[open]>.lang-btn{border-color:var(--sign-white)}
+.lang-btn .lang-globe{width:20px;height:20px;stroke:currentColor}
+.lang-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lang-caret{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.lang[open] .lang-caret{transform:rotate(180deg)}
+.lang-list{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:60;min-width:240px;max-width:calc(100vw - 32px);max-height:min(70vh,452px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 0;list-style:none;background:var(--sign-black);border:1px solid var(--white-50);border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.lang-list a{display:flex;align-items:center;gap:10px;min-height:44px;padding-block:8px;padding-inline:12px 16px;border-inline-start:4px solid transparent;color:var(--sign-white);text-decoration:none;font-family:"Source Sans 3",system-ui,sans-serif;font-size:1rem;line-height:1.3;letter-spacing:0;text-transform:none}
+.lang-list a:hover{background:var(--white-15);text-decoration:underline;text-underline-offset:4px}
+.lang-list a:focus-visible{outline-offset:-3px}
+.lang-list a[aria-current="true"]{font-weight:600;border-inline-start-color:var(--cross-red)}
+.lang-check{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.lang-list a[aria-current="true"] .lang-check{visibility:visible}
 .menu-btn{display:none;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border:0;border-radius:4px;background:transparent;color:var(--sign-white);cursor:pointer}
 .menu-btn .i-close{display:none}
 .menu-btn[aria-expanded="true"] .i-open{display:none}
@@ -241,30 +259,37 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 @media (max-width:1099px){
   .bar{min-height:60px;padding:6px 6px 6px 16px;gap:8px}
   .brand{flex:1 1 auto;gap:10px}
-  .brand .em{width:30px}
   .wm-a{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wm-b{display:none}
   /* Without JS the menu simply sits under the bar, fully usable */
-  .site-menu{flex:1 1 100%;flex-direction:column;align-items:stretch;padding:0 10px 16px 0}
+  /* nowrap: a column flex box with wrap would push the language list into a second column (off
+     screen) once the open list makes the sheet taller than the screen; the sheet scrolls instead */
+  .site-menu{flex:1 1 100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:0 10px 16px 0}
+  .site-menu .jump{display:block}
+  .site-menu .jump-label{padding:12px 0 6px}
   .site-menu .nav-list{flex-direction:column}
-  .site-menu .nav-list a{display:flex;min-height:56px;font-weight:600;font-size:28px;letter-spacing:.03em;border-bottom:1px solid var(--white-15)}
+  .site-menu .nav-list a{display:flex;justify-content:flex-start;min-height:52px;font-weight:600;font-size:22px;letter-spacing:.03em;white-space:normal;border-bottom:1px solid var(--white-15)}
   .site-menu .nav-list a::after{display:none}
-  .site-menu .nav-list a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--cross-red);text-decoration-thickness:3px;text-underline-offset:8px}
-  .site-menu .bar-end{flex-direction:column;align-items:stretch;gap:8px;margin-top:16px}
-  .site-menu .bar-end .btn{width:100%;min-height:48px}
-  /* Phone menu: full language names, no dots between them */
-  .site-menu .lang{flex-wrap:wrap;gap:0 20px;font-size:16px;letter-spacing:.02em}
-  .site-menu .lang .sep,.site-menu .lang-short{display:none}
-  .site-menu .lang-full{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
-  .site-menu .lang a{justify-content:flex-start}
+  .site-menu .bar-end{flex-direction:column;align-items:stretch;gap:8px;margin-top:8px}
+  /* Phone menu: full-width language button; the list opens in the sheet, under the button */
+  .site-menu .lang-btn{display:flex;width:100%;min-height:48px;padding:0 14px;font-size:16px;letter-spacing:.03em;white-space:normal}
+  .site-menu .lang-word{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap;color:var(--on-black-muted);font-size:15px;letter-spacing:.03em}
+  .site-menu .lang-cur{flex:1 1 auto;min-width:0}
+  .site-menu .lang-list{position:static;min-width:0;max-width:none;max-height:min(50vh,360px);margin-top:6px;box-shadow:none}
+  .site-menu .lang-list a{min-height:48px}
   /* With JS: the board's phone pattern, a full black sheet.
      --menu-top is set by site.js to the header's bottom edge when the sheet opens. */
   .js .menu-btn{display:inline-flex}
   .js .site-menu{display:none}
   .js .site-menu.is-open{display:flex;position:fixed;top:var(--menu-top,60px);left:0;right:0;bottom:0;justify-content:space-between;padding:8px 16px 20px;background:var(--sign-black);overflow-y:auto}
 }
+/* Wide header: two rows. Row 1 = church name + language dropdown; row 2 = the jump menu.
+   The sheet wrapper steps aside (display:contents) so its two children join the bar's rows. */
 @media (min-width:1100px){
-  .site-menu{display:flex!important}
+  .site-menu{display:contents!important}
+  .bar{row-gap:4px}
+  .brand{flex:1 1 auto}
+  .site-menu .jump{order:3;flex:1 1 100%;padding-top:4px;border-top:1px solid var(--white-15)}
 }
 
 /* =========================================================
@@ -273,42 +298,29 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .sec{padding:64px 0}
 @media (min-width:768px){.sec{padding:96px 0}}
 .sec.alt{background:var(--surface-alt)}
-.sec.tight{padding-top:40px}
 .sec-head{margin-bottom:40px}
 .sec-head .t-eyebrow{margin-bottom:10px}
-.sec-foot{margin-top:32px}
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:40px 48px;align-items:start}
 .grid-2.center{align-items:center}
 .grid-2>*{min-width:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
-.cards>*{min-width:0}
-.cards.three{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .prose>*+*{margin-top:16px}
 .prose h2+*{margin-top:20px}
 .prose .flag{margin-top:10px}
 
 /* =========================================================
-   CARD (from the board)
+   ICONS
    ========================================================= */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:24px;box-shadow:0 1px 2px var(--shadow-card);max-width:380px}
-.cards .card{max-width:none;display:flex;flex-direction:column}
-.card>.ic{display:block;margin-bottom:16px}
-.card .t-h3{margin-bottom:8px}
-.card p{margin-bottom:8px}
-.card .card-end{margin-top:auto;padding-top:8px}
 .ic{width:32px;height:32px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic-sm{width:22px;height:22px}
 .ic-lg{width:40px;height:40px}
-.ic-xl{width:56px;height:56px}
 
 /* Info rows (icon + label + value) */
 .info{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .info>li,.info>div{display:flex;gap:12px;align-items:flex-start;min-width:0}
 .info .ic{width:22px;height:22px;margin-top:3px}
-.info dt,.info .lbl{font-family:Oswald,sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.info dt,.info .lbl{font-family:var(--font-display);font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:var(--upper);color:var(--muted);line-height:1.3}
 .info dd{margin:2px 0 0}
 .info .val{min-width:0}
-.when-row{margin:4px 0 0;color:var(--muted);font-size:.9375rem}
 
 /* =========================================================
    PHOTOS
@@ -337,18 +349,6 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 /* gift-boxes: upper half only, small (16:9); drops the selfie face and the thumb at right */
 .photo-frame.crop-gifts{aspect-ratio:16/9}
 .crop-gifts img{width:161.26%;left:-40.94%;top:0}
-.card .card-media{margin:-8px -8px 20px}
-
-.photo-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px;align-items:start;margin-top:64px}
-
-/* Sign tile: stands in for a photo where none exists (no person shown or named) */
-.sign-tile{display:grid;place-items:center;aspect-ratio:4/3;margin:-8px -8px 20px;border-radius:4px;background:var(--surface-alt);border-bottom:4px solid var(--book-rust)}
-.sign-tile .ic{stroke:var(--accent);stroke-width:1.6}
-.leader .sign-tile{aspect-ratio:16/10}
-
-/* Media tile for the (not yet available) message video */
-.media-tile{display:grid;place-items:center;aspect-ratio:16/9;border-radius:6px;background:var(--sign-black);border-bottom:4px solid var(--book-rust)}
-.media-tile .ic{stroke:var(--on-black-muted);stroke-width:1.4}
 
 /* OPTIONAL, UNDECIDED: Treatment B (Ionian duotone). Not used by any page.
    To try it on the home hero: add class "fx-sea" to <div class="hero-media ...">. */
@@ -357,15 +357,13 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .fx-sea::after{content:"";position:absolute;inset:0;background:var(--sea-light);mix-blend-mode:screen;opacity:.4;z-index:1}
 
 /* =========================================================
-   HERO (home) and PAGE BANNER (inner pages): Treatment A
+   HERO: Treatment A
    ========================================================= */
 .hero{position:relative;display:flex;align-items:center;min-height:580px;overflow:hidden;background:var(--sign-black);color:var(--sign-white)}
-.hero::after,.page-banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--book-rust)}
-.hero-media,.banner-media{position:absolute;inset:0}
-.hero-media img,.banner-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--book-rust)}
+.hero-media{position:absolute;inset:0}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pos-bay{object-position:50% 40%}
-.pos-baptism{object-position:58% 24%}
-.pos-kids{object-position:50% 45%}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,var(--overlay-88) 0%,var(--overlay-72) 55%,var(--overlay-65) 100%)}
 .hero-inner{position:relative;width:100%;max-width:1200px;margin:0 auto;padding:72px 16px 64px}
 @media (min-width:768px){.hero-inner{padding:80px 48px}}
@@ -373,72 +371,52 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .hero .t-h1{color:var(--sign-white);margin-top:12px}
 .rule{width:64px;height:4px;background:var(--cross-red);margin:20px 0}
 .hero .subline{font-size:1.25rem;line-height:1.5;color:var(--white-90)}
-.hero .time{font-family:Oswald,sans-serif;font-weight:500;font-size:1.125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sign-white);margin:20px 0 4px}
+.hero .time{font-family:var(--font-display);font-weight:500;font-size:1.125rem;letter-spacing:.06em;text-transform:var(--upper);color:var(--sign-white);margin:20px 0 4px}
 .trans-line{display:flex;align-items:center;gap:8px;margin:0 0 28px;font-size:.9375rem;color:var(--white-90)}
 .trans-line .ic{stroke:var(--sign-white);width:20px;height:20px}
 @media (max-width:700px){
   .hero{min-height:520px}
-  .hero-overlay,.page-banner .hero-overlay{background:linear-gradient(180deg,var(--overlay-65) 0%,var(--overlay-88) 100%)}
+  .hero-overlay{background:linear-gradient(180deg,var(--overlay-65) 0%,var(--overlay-88) 100%)}
   .hero .btn-row .btn{width:100%}
 }
 
-.page-banner{position:relative;display:flex;align-items:flex-end;min-height:300px;overflow:hidden;background:var(--sign-black);color:var(--sign-white)}
-.page-banner .hero-overlay{background:linear-gradient(90deg,var(--overlay-88) 0%,var(--overlay-80) 55%,var(--overlay-65) 100%)}
-.page-banner .banner-inner{position:relative;width:100%;max-width:1200px;margin:0 auto;padding:64px 16px 40px}
-@media (min-width:768px){.page-banner .banner-inner{padding:88px 32px 52px}}
-.page-banner h1{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(2.25rem,6vw,3.75rem);line-height:1.1;text-transform:uppercase;letter-spacing:.01em;color:var(--sign-white)}
-.page-banner .rule{margin:16px 0}
-.page-banner .subline{font-size:1.125rem;line-height:1.5;color:var(--white-90);max-width:60ch}
-
-/* Breadcrumb (on black) */
-.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;list-style:none;margin:0 0 4px;padding:0;font-family:Oswald,sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase}
-.crumb li{display:inline-flex;align-items:center;gap:8px;color:var(--on-black-muted)}
-.crumb a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--sign-white);text-decoration:underline;text-underline-offset:4px}
-.crumb a:hover{text-decoration-thickness:2px}
-.crumb [aria-current="page"]{color:var(--on-black-muted)}
-
-/* Form notice ("this form is only a sample") */
-.notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:4px;font-size:.9375rem;line-height:1.5;color:var(--text)}
-.notice p{flex:1 1 240px;min-width:0}
-.notice.form-note{margin-bottom:24px}
-.notice .ic{width:22px;height:22px}
+/* Unchecked-translation notice (KJT-GL-003): first thing in <main> on versions marked
+   "nativeReviewed": false in tools/strings/languages.json. Surface, thin rule, accent icon,
+   but smaller and muted: information, not an alarm. */
+.review-note{background:var(--surface);border-bottom:1px solid var(--border)}
+.review-note .wrap{display:flex;align-items:flex-start;gap:10px;padding-top:10px;padding-bottom:10px}
+.review-note .ic{width:20px;height:20px;margin-top:2px}
+.review-note p{flex:1 1 auto;min-width:0;font-size:.875rem;line-height:1.5;color:var(--muted);max-width:110ch}
 
 /* =========================================================
-   ENGLISH-TRANSLATION BAND AND CALLOUT (copy deck 18.2)
+   TIMES (worship times card; also the English Club day/time/place card)
    ========================================================= */
-.en-band{background:var(--surface);border-bottom:1px solid var(--border)}
-.en-band .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:24px;padding-bottom:24px}
-.en-band p{flex:1 1 320px;min-width:0;font-size:1.125rem;line-height:1.5}
-.en-band strong{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin-right:4px}
-.trans-callout{display:flex;gap:16px 20px;align-items:flex-start;padding:24px;border-radius:6px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);box-shadow:0 1px 2px var(--shadow-card)}
-.trans-callout .t-h3{margin-bottom:6px}
-.trans-callout>div{min-width:0}
-.callout-row{margin-top:40px;max-width:860px}
-
-/* =========================================================
-   TAGLINE BAND, VERSE, TIMES
-   ========================================================= */
-.tagline-band{padding:40px 0;background:var(--surface-alt);text-align:center;border-bottom:1px solid var(--border)}
-.tagline-band .line{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(1.125rem,3vw,1.625rem);line-height:1.35;letter-spacing:.06em;text-transform:uppercase}
-.tagline-band .line .mark{font-size:.6em}
-.tagline-band .trans{margin-top:10px;font-size:1rem;color:var(--muted)}
-.tagline-band .rule{margin:0 auto 18px;width:48px}
-
-.verse{margin:0;padding:24px 0 24px 24px;border-left:4px solid var(--accent)}
-.verse .t-ref{display:block;margin-top:12px}
-
 .times{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:24px;box-shadow:0 1px 2px var(--shadow-card);border-top:4px solid var(--primary)}
 .times .t-h3{margin-bottom:16px}
 .times dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:16px}
 .times dl .wide{grid-column:1/-1;padding-top:14px;border-top:1px solid var(--border)}
-.times dt{font-family:Oswald,sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.times dd{font-family:Oswald,sans-serif;font-weight:500;font-size:1.375rem;line-height:1.3;margin-top:2px}
+.times dt{font-family:var(--font-display);font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:var(--upper);color:var(--muted)}
+.times dd{font-family:var(--font-display);font-weight:500;font-size:1.375rem;line-height:1.3;margin-top:2px}
 .times .wide dd{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;font-size:1.0625rem}
+/* English Club address: pin + address are one link to Google Maps (new tab); >= 44px tall tap target */
+.times .wide dd.club-addr{margin-top:4px;font-weight:400;font-size:1rem}
+.club-addr-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.club-addr-link:hover{text-decoration-thickness:2px}
+.club-pin{flex:none;width:20px;height:20px}
 
 /* =========================================================
-   MAP STAND-IN (drawn shapes; no map service)
+   MAP: drawn stand-in, swapped for Google's map only when the visitor presses
+   "Show map" (click-to-load, KJT-SI-004 edit 9; site.js does the swap)
    ========================================================= */
-.map-standin{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.map-panel{min-width:0}
+.map-panel [hidden]{display:none!important}
+.map-frame{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:var(--map-land)}
+.map-frame>iframe{display:block;width:100%;height:100%;border:0}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:16px}
+.map-actions:not(:has(>:not([hidden]))){display:none}
+.map-note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.875rem;color:var(--muted)}
+.map-note .ic{width:18px;height:18px;margin-top:2px}
+.map-standin{position:relative;height:100%;overflow:hidden}
 .map-standin>svg:first-child{display:block;width:100%;height:100%}
 .m-land{fill:var(--map-land)}
 .m-sea{fill:var(--sea)}
@@ -446,89 +424,79 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .m-road-sm{stroke-width:3.5}
 .m-pin{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-90%);fill:var(--cross-red);stroke:var(--sign-white);stroke-width:1.5}
 .m-pin circle{fill:var(--sign-white);stroke:none}
-.map-tag,.map-city{position:absolute;padding:4px 10px;border-radius:4px;background:var(--overlay-80);color:var(--sign-white);font-family:Oswald,sans-serif;font-weight:500;font-size:.75rem;letter-spacing:.12em}
+.map-tag,.map-city{position:absolute;padding:4px 10px;border-radius:4px;background:var(--overlay-80);color:var(--sign-white);font-family:var(--font-display);font-weight:500;font-size:.75rem;letter-spacing:.12em}
 .map-tag{top:12px;left:12px}
-.map-city{bottom:12px;left:12px;text-transform:uppercase}
+.map-city{bottom:12px;left:12px;text-transform:var(--upper)}
 
 /* =========================================================
-   MESSAGES, EVENTS, LEADERS, BELIEFS, FAQ
+   PLACEHOLDER TEXT, PASTOR, BELIEFS, VUSH, FAQ
    ========================================================= */
-.stream-note{margin-top:16px;font-size:.875rem;color:var(--muted)}
+/* Placeholder text (no real text from the church yet): lorem ipsum plus the small
+   "Tekst i përkohshëm" flag. The lorem is hidden from screen readers; a visually hidden note
+   says the section is placeholder text. Dashed edge on the left marks the whole block. */
+.ph{padding-left:16px;border-left:2px dashed var(--input-border)}
+.ph>*+*{margin-top:12px}
+.ph-text{color:var(--muted);max-width:68ch}
+.flag.ph-flag{margin-top:12px}
 
-.event{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:start;max-width:none}
-.event .date-tile{min-width:80px;min-height:80px;display:grid;place-content:center;text-align:center;padding:8px;border-radius:6px;background:var(--sign-black);color:var(--sign-white);border-bottom:4px solid var(--cross-red);font-family:Oswald,sans-serif;font-weight:500;line-height:1.2}
-.event .date-tile .d{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-black-muted)}
-.event .date-tile .t{white-space:nowrap;font-size:1.25rem;font-weight:600;margin-top:2px}
-.event .info{margin-top:12px;gap:8px}
-.event .ev-text{margin-top:12px}
-@media (max-width:420px){.event{grid-template-columns:minmax(0,1fr)}}
-.empty-note{margin-top:24px;padding:20px 24px;border:1px dashed var(--input-border);border-radius:6px;color:var(--muted)}
-.empty-note p+p{margin-top:4px}
-.empty-note .inline-link{display:inline-block;padding:10px 0;margin:-10px 0}
-
-.leader .role{color:var(--muted)}
+/* Pastor: his photo beside the real bio. Photo treatment C (rounded frame, fixed ratio). The file
+   itself is the crop (pastor-elmas-shehu.jpg, 4:5, only him); no CSS crop box, object-fit only. */
+.pastor{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px;margin-top:40px;align-items:start}
+@media (min-width:768px){.pastor{grid-template-columns:minmax(220px,300px) minmax(0,1fr)}}
+.pastor-photo{aspect-ratio:4/5;max-width:300px;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:var(--surface-alt);box-shadow:0 1px 2px var(--shadow-card)}
+.pastor-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pastor-text>*+*{margin-top:14px}
+.pastor-name{font-size:1.75rem;font-weight:600}
+.pastor-title{font-family:var(--font-display);font-weight:500;font-size:.9375rem;letter-spacing:.08em;text-transform:var(--upper);color:var(--accent-ink);margin-top:6px!important}
 
 .beliefs{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:b}
 .beliefs li{counter-increment:b;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:18px 0;border-top:1px solid var(--border)}
-.beliefs li::before{content:counter(b);grid-row:span 2;font-family:Oswald,sans-serif;font-weight:700;font-size:1.75rem;line-height:1;color:var(--accent-ink)}
-.beliefs .t-h3{font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.beliefs p{color:var(--muted)}
+.beliefs li::before{content:counter(b);grid-row:span 2;font-family:var(--font-display);font-weight:700;font-size:1.75rem;line-height:1;color:var(--accent-ink)}
+/* Statement of Faith: VUSH's text is a quote (left rule, full text colour). The numbers and topic
+   labels are OURS, so they are small accent-coloured labels, never styled like the quoted text. */
+.faith-quote{margin:0;padding:2px 0 2px 20px;border-left:3px solid var(--accent-ink)}
+.faith-intro{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:1.375rem;line-height:1.4}
+.faith-quote .beliefs{margin-top:12px}
+.faith-topic{font-family:var(--font-display);font-weight:500;font-size:.8125rem;line-height:1.5;letter-spacing:.1em;text-transform:var(--upper);color:var(--accent-ink)}
+.faith-text{color:var(--text)}
+.faith-note,.faith-source{margin-top:20px;font-size:.875rem;color:var(--muted)}
+.faith-note+.faith-source{margin-top:4px}
+.faith-link a{display:inline-flex;align-items:center;min-height:44px}
 
+/* VUSH logo (IP ruling 2, condition 2): once, only in #vush after the heading. Rendered image at most
+   180x90 px at every width (here 120-170 px wide, ratio 1411:656); white tile at most 210 px wide. */
+.vush-logo{display:block;width:clamp(150px,34vw,200px);max-width:210px;background:var(--logo-plate);padding:10px 14px;border:1px solid var(--border);border-radius:6px}
+.vush-logo img{display:block;width:100%;height:auto;max-width:180px;max-height:90px;object-fit:contain}
+.vush-link a{display:inline-flex;align-items:center;min-height:44px}
+.vush-source{font-size:.875rem;color:var(--muted)}
 .member{display:flex;gap:10px;align-items:flex-start;margin-top:40px!important;padding-top:20px;border-top:1px solid var(--border);font-size:.9375rem;color:var(--muted)}
 .member .ic{margin-top:1px}
-.example-note{display:flex;gap:8px;align-items:flex-start;margin-top:20px;font-size:.875rem;color:var(--muted)}
-.example-note .ic{width:18px;height:18px;margin-top:2px}
+/* Contact links (KJT-SI-004 edit 9): tap-to-call and email, a full 44px tap height on their own line. */
+.contact-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
 
 .faq{border-top:1px solid var(--border)}
 .faq details{border-bottom:1px solid var(--border)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;cursor:pointer;font-family:Oswald,sans-serif;font-weight:500;font-size:1.1875rem;line-height:1.3;list-style:none}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;cursor:pointer;font-family:var(--font-display);font-weight:500;font-size:1.1875rem;line-height:1.3;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";flex:none;font-size:1.5rem;line-height:1;color:var(--accent-ink)}
 .faq details[open] summary::after{content:"\2212"}
 .faq .answer{padding:0 0 20px}
 
 /* =========================================================
-   CTA BAND
-   ========================================================= */
-.cta-band{padding:64px 0;border-top:4px solid var(--book-rust)}
-@media (min-width:768px){.cta-band{padding:80px 0}}
-.cta-band .t-h2{color:var(--sign-white)}
-.cta-band p{color:var(--white-90);font-size:1.125rem;margin:20px 0 28px;max-width:60ch}
-
-/* =========================================================
-   FORMS
-   ========================================================= */
-.form{display:grid;gap:20px}
-.form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px}
-.field{display:grid;gap:6px;min-width:0}
-.field label{font-weight:600;font-size:1rem;line-height:1.4}
-.req{color:var(--error);font-weight:600;margin-left:2px}
-.field input,.field textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--input-border);border-radius:4px;background:var(--surface);color:var(--text);font:inherit;font-size:1.0625rem;line-height:1.4}
-.field textarea{min-height:140px;resize:vertical}
-.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border:2px solid var(--error)}
-.field-error{display:flex;align-items:flex-start;gap:6px;color:var(--error);font-size:.9375rem;font-weight:600;line-height:1.4}
-.field-error[hidden]{display:none}
-.field-error::before{content:"!";flex:none;display:inline-grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--error);color:var(--bg);font-size:.75rem;font-weight:700}
-.req-note,.privacy{font-size:.9375rem;color:var(--muted)}
-.form-status{padding:12px 16px;border:2px solid var(--accent);border-radius:4px;background:var(--surface-alt);font-weight:600}
-.form-status:empty{display:none}
-
-/* =========================================================
    FOOTER: black band with the rust edge on top
    ========================================================= */
 .site-footer{border-top:4px solid var(--book-rust);padding:56px 0 24px;font-size:.9375rem;line-height:1.6}
 .foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--white-15)}
-.foot-brand .em{width:53px}
-.foot-brand .wm1{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(1.3rem,4.6vw,1.6875rem);line-height:1.15;letter-spacing:.04em;text-transform:uppercase}
-.foot-brand .wm2{font-family:Oswald,sans-serif;font-weight:500;font-size:1.03rem;line-height:1.3;letter-spacing:.24em;text-transform:uppercase;color:var(--on-black-muted);margin-top:2px}
-.foot-brand .tagline{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.25rem;color:var(--white-90);margin-top:8px}
+.foot-brand .wm1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,4.6vw,1.6875rem);line-height:1.15;letter-spacing:.04em;text-transform:var(--upper)}
+.foot-brand .wm2{font-family:var(--font-display);font-weight:500;font-size:1.03rem;line-height:1.3;letter-spacing:.24em;text-transform:var(--upper);color:var(--on-black-muted);margin-top:2px}
+.foot-brand .tagline{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:1.25rem;color:var(--white-90);margin-top:8px}
 .foot-brand .txt{min-width:0;flex:1 1 220px}
 .foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:32px 32px}
 .foot-cols>*{min-width:0}
-.foot-cols h2{font-family:Oswald,sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-black-muted);margin-bottom:12px}
+.foot-cols h2{font-family:var(--font-display);font-weight:500;font-size:.8125rem;letter-spacing:.14em;text-transform:var(--upper);color:var(--on-black-muted);margin-bottom:12px}
 .foot-cols p+p{margin-top:6px}
 .foot-cols ul{list-style:none;margin:0;padding:0}
-.foot-time{font-family:Oswald,sans-serif;font-weight:500;font-size:1.0625rem;letter-spacing:.03em}
+.foot-time{font-family:var(--font-display);font-weight:500;font-size:1.0625rem;letter-spacing:.03em}
 .foot-trans{display:flex;gap:8px;align-items:flex-start;font-size:.875rem;color:var(--on-black-muted)}
 .foot-trans .ic{width:18px;height:18px;margin-top:2px;stroke:var(--on-black-muted)}
 .site-footer a{color:var(--sign-white);text-decoration:underline;text-underline-offset:3px}
@@ -536,5 +504,4 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .foot-cols li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .foot-cols address{font-style:normal}
 .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:40px;padding-top:16px;border-top:1px solid var(--white-15);color:var(--on-black-muted);font-size:.875rem}
-.foot-bottom .em-note{flex:1 1 100%}
-.to-top{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:Oswald,sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.to-top{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--font-display);font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:var(--upper)}

@@ -1,9 +1,20 @@
 {
-  "_about": "showConceptRibbon: true shows the \"Propozim dizajni\" strip on every page; false builds without it (the checks read this flag too). The three versions of the site, in switcher order (copy deck 19.1.4 and 19.2). 'dir' is the folder under site/ ('' = site root, the default version). 'short' is the visible header label; 'full' is the phone-menu and screen-reader label, written in its own language. 'strings' is the file holding that version's text.",
-  "showConceptRibbon": true,
+  "_about": "showHistory: false leaves the \"Our Story\" section (#historia) out of every page: the section with its placeholder and shared-meal photo, its entry in the jump menu, and the hero \"About Us\" button are not built at all. To bring History back: set it to true (or remove it), run node tools/build-site.js, then both checks (the checks read this flag too). showConceptRibbon: true shows the \"Propozim dizajni\" strip on every page; false builds without it (the checks read this flag too). 'versions' lists every language version of the site, in language-dropdown order. The FIRST entry is the default and lives at the site root ('dir': ''). Fields: 'code' = lang/hreflang tag; 'dir' = folder under site/; 'full' = the language's name written in that language (shown in the dropdown); 'strings' = the file holding that version's text; optional 'textDir': 'rtl' for right-to-left languages; optional 'nativeReviewed': false = the translation has not been checked by a native speaker yet, so every page of that version shows a small notice (strings 'review.notice' and 'review.link', required in that file) linking to the same page in the default version. Set it to true (or remove it) once a native speaker has checked the file, then rebuild. To add a language: add its strings file (copy en.json and translate every value), add one entry here, run node tools/build-site.js. optional 'published': false = the version is not built or shown at all (no pages, no dropdown link, no hreflang, no notice; its strings file is not read; its site folder is removed by the build only if the folder holds nothing but generated pages, otherwise the folder is left in place and the build exits 1); missing = published; the first version cannot be unpublished. Set it to true (or remove it) and rebuild to show the version again. Full field notes: tools/languages.js.",
+  "showConceptRibbon": false,
+  "showHistory": false,
   "versions": [
-    { "code": "sq", "dir": "", "short": "TOSK", "full": "Shqip · toskërisht", "strings": "sq.json" },
-    { "code": "sq-x-geg", "dir": "geg", "short": "GEG", "full": "Shqip · gegnisht", "strings": "sq-x-geg.json" },
-    { "code": "en", "dir": "en", "short": "EN", "full": "English", "strings": "en.json" }
+    { "code": "sq", "dir": "", "full": "Shqip · toskërisht", "strings": "sq.json" },
+    { "code": "sq-x-geg", "dir": "geg", "full": "Shqip · gegnisht", "strings": "sq-x-geg.json" },
+    { "code": "en", "dir": "en", "full": "English", "strings": "en.json" },
+    { "code": "pl", "dir": "pl", "full": "Polski", "strings": "pl.json", "nativeReviewed": false, "published": false },
+    { "code": "cs", "dir": "cs", "full": "Čeština", "strings": "cs.json", "nativeReviewed": false, "published": false },
+    { "code": "it", "dir": "it", "full": "Italiano", "strings": "it.json", "nativeReviewed": false, "published": false },
+    { "code": "de", "dir": "de", "full": "Deutsch", "strings": "de.json", "nativeReviewed": false, "published": false },
+    { "code": "el", "dir": "el", "full": "Ελληνικά", "strings": "el.json", "nativeReviewed": false, "published": false },
+    { "code": "sr-Latn", "dir": "sr", "full": "Srpski", "strings": "sr-Latn.json", "nativeReviewed": false, "published": false },
+    { "code": "mk", "dir": "mk", "full": "Македонски", "strings": "mk.json", "nativeReviewed": false, "published": false },
+    { "code": "sv", "dir": "sv", "full": "Svenska", "strings": "sv.json", "nativeReviewed": false, "published": false },
+    { "code": "nb", "dir": "no", "full": "Norsk", "strings": "nb.json", "nativeReviewed": false, "published": false },
+    { "code": "da", "dir": "da", "full": "Dansk", "strings": "da.json", "nativeReviewed": false, "published": false }
   ]
 }

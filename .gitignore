@@ -12,3 +12,15 @@ design/reference/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Apache login password files: never committed
+.htpasswd
+*.htpasswd
+
+# Uncropped pastor source photos: never in a public repo (compliance ruling 2026-11-29)
+design/elmas.jpg
+design/WhatsApp Image 2026-11-02 at 19.42.05.jpeg
+design/WhatsApp Image 2026-11-17 at 21.43.14.jpeg
+
+# Test folders and working copies, per project rule (never in the repo)
+sandbox/
