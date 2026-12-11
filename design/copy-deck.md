@@ -1371,6 +1371,7 @@ Rob: "I want to really simplify the site so that it just has the information we 
 1. **Pastor bio** (keys `pastor.*`): Rob's own text. Tosk is his, with one typo fix: "kishes" to "kishës". Gheg and English were written by the Albanian linguist, adding nothing.
 2. **Denomination:** the bio calls the church "ungjillore" (evangelical). That is the church's own text. No other section adds a denomination. This partly supersedes 18.5.2 note 3.
 3. **Other real text:** Sunday 10:00, English translation usually available, the Facebook link, all 5 FAQ answers in 21.6 (`pv.faq.a1` to `a5`), the church's address, phone and email in 21.11, the VUSH section text in 21.9 (facts about VUSH, not about the church), and VUSH's Statement of Faith in 21.10 (VUSH's text, marked [verify] until the pastor confirms the church holds it).
+   ⚠ PARTLY SUPERSEDED 2026-12-11 by design/site-spec.md section 3 "Dress-code answer, structured" (the docs writer): "(`pv.faq.a1` to `a5`)" in item 3 above. Answer 1 now uses the structured keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.principle`, `.verse`, `.verse_ref` (Gheg also `.verse_lang`); the plain key `pv.faq.a1` is gone. Answers 2 to 5 keep their plain keys.
 4. **Example data:** none left. Address, phone and email are real since KJT-SI-004 edit 9 (21.11). The VUSH membership line stays plain text marked [verify]; the membership is not verified (21.9).
    ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "marked [verify]" in items 3 and 4 above. The tag is gone from the pages (Rob: "Remove all [verify] tags"); the membership is still not verified.
    ⚠ PARTLY SUPERSEDED 2026-11-12 by design/copy-deck.md section 21.11 (the docs writer): the earlier "Not real (example data): address, phone, email".
@@ -1437,11 +1438,13 @@ Rob: "I want to really simplify the site so that it just has the information we 
 
 1. **Kept, real, shown first and open:** `pv.faq.q5` + `pv.faq.a5` ("A ka përkthim në anglisht?" / "Po, zakonisht shërbesat kanë përkthim në anglisht.").
 2. **Answers 1 to 4 are real (Rob, KJT-SI-004 edit 12, 2026-11-12).** Each is one plain paragraph; no placeholder. Copied verbatim from the 3 live strings files:
+   ⚠ PARTLY SUPERSEDED 2026-12-11 by design/site-spec.md section 3 "Dress-code answer, structured" (the docs writer): "Each is one plain paragraph" for answer 1. Answer 1 is structured (keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.principle`, `.verse`, `.verse_ref`, Gheg also `.verse_lang`); answers 2 to 4 stay one plain paragraph.
 
 | Key | Tosk | Gheg | English |
 |---|---|---|---|
 | pv.faq.q1 | Si duhet të vishem? | Si duhet me u veshë? | What should I wear? |
 | pv.faq.a1 (changed, edit 16) | Vishuni rehat. Veshje e përditshme, kostum apo fustan, varet nga ju. | Veshuni rehat. Veshje e përditshme, kostum apo fustan, varet prej jush. | Dress comfortably. Casual attire, a suit, or a dress, it's up to you. |
+|   | ⚠ PARTLY SUPERSEDED 2026-12-11 by tools/strings/sq.json, sq-x-geg.json, en.json (the docs writer): the 3 cells of the a1 row above. The plain key `pv.faq.a1` is gone; answer 1 is now the structured set `pv.faq.a1.*` in bullet "a1 structured" below. Live is still the old text until the next deploy. | (same) | (same) |
 | pv.faq.q2 | Sa zgjat shërbesa? | Sa zgjat shërbesa? | How long is the service? |
 | pv.faq.a2 (new) | Shërbesa zgjat rreth një orë e gjysmë. | Shërbesa zgjat rreth nji orë e gjysmë. | The service runs about 1.5 hours. |
 | pv.faq.q3 | A ka program për fëmijët? | A ka program për fëmijët? | Is there a program for kids? |
@@ -1461,6 +1464,26 @@ Rob: "I want to really simplify the site so that it just has the information we 
      ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): this whole bullet. Rob, 2026-12-10: "I upped my limit so we can finish and deploy." The hold ended; Tosk and Gheg a3 and a4 are translated and live (release `releases/20261210T104852Z`), and so is the new English.
    - **Fact:** question q4 is "Can I come if I've never been to church?". The new answer does not begin with "yes" but still reads as an answer.
 
+   - **a1 structured (2026-12-11; in the files, uncommitted, NOT live).** Rob, 2026-12-11: "Change the FAQ for clothing to this:" followed by a Tosk dress-code text (church copy). The plain key `pv.faq.a1` is removed from the 3 live strings files and replaced by these keys. Question `pv.faq.q1` is unchanged ("Si duhet të vishem?" / "Si duhet me u veshë?" / "What should I wear?"). The 10 held files still carry the old plain `pv.faq.a1` and must be updated from the final text before publishing. Tosk is Rob's text as given (the Albanian linguist found no typos; only the period after the reference was dropped, because the build adds the dash). Gheg is the Albanian linguist's translation. English is the linguist's translation; the verse is from the World English Bible (public domain).
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| pv.faq.a1.title | Etika e veshjes | Etika e veshjes | Dress Etiquette |
+| pv.faq.a1.p1 | Në Kishën Jeta Triumfale besojmë se mënyra se si vishemi duhet të pasqyrojë respektin për Perëndinë, për veten dhe për njëri-tjetrin. | Në Kishën Jeta Triumfale besojmë se mënyra si veshemi duhet me pasqyrue respektin për Perëndinë, për veten dhe për njani-tjetrin. | At Triumphant Life Church, we believe the way we dress should reflect respect for God, for ourselves, and for one another. |
+| pv.faq.a1.p2 | Ne inkurajojmë një veshje të pastër, të rregullt, modeste dhe të përshtatshme për një ambient adhurimi. | Na inkurajojmë nji veshje të pastër, të rregullt, modeste dhe të përshtatshme për nji ambient adhurimi. | We encourage clothing that is clean, neat, modest, and appropriate for a place of worship. |
+| pv.faq.a1.li1 | Të vishemi me dinjitet dhe thjeshtësi. | Me u veshë me dinjitet dhe thjeshtësi. | Dress with dignity and simplicity. |
+| pv.faq.a1.li2 | Të shmangim veshjet tepër provokuese ose të papërshtatshme për ambientin e kishës. | Me i shmangë veshjet tepër provokuese ose të papërshtatshme për ambientin e kishës. | Avoid clothing that is overly provocative or inappropriate for church. |
+| pv.faq.a1.li3 | Të tregojmë respekt ndaj të tjerëve përmes paraqitjes sonë. | Me tregue respekt ndaj të tjerëve përmes paraqitjes sonë. | Show respect for others through the way we present ourselves. |
+| pv.faq.a1.li4 | Të kujtojmë se modestia dhe karakteri i krishterë janë më të rëndësishëm se pamja e jashtme. | Me kujtue se modestia dhe karakteri i krishterë janë ma të randësishëm se pamja e jashtme. | Remember that modesty and Christian character matter more than outward appearance. |
+| pv.faq.a1.principle_label | Parimi ynë: | Parimi ynë: | Our principle: |
+| pv.faq.a1.principle | Ne nuk e vlerësojmë njeriun nga veshja e tij, por dëshirojmë që gjithçka të bëhet me dinjitet dhe për lavdinë e Perëndisë. | Na nuk e vlerësojmë njeriun prej veshjes së tij, por duem që gjithçka të bâhet me dinjitet dhe për lavdinë e Perëndisë. | We do not judge a person by what they wear, but we want everything to be done with dignity and for the glory of God. |
+| pv.faq.a1.verse | "Zbukurimi juaj të mos jetë i jashtëm..." | "Zbukurimi juaj të mos jetë i jashtëm..." (standard Albanian, same as Tosk) | "Let your beauty come not from the outward adorning..." |
+| pv.faq.a1.verse_ref | 1 Pjetrit 3:3-4 | 1 Pjetrit 3:3-4 | 1 Peter 3:3-4 (WEB) |
+| pv.faq.a1.verse_lang | (not set) | sq | (not set) |
+
+     - **i.** How it shows: question 1 stays the heading line. `pv.faq.a1.title` is a small bold title at the top of the answer (`<p class="answer-title">`, not a heading, so the outline and jump menu do not change). Then 2 paragraphs, a 4-item list, a bold principle line (label + text), and the verse as a blockquote with a dash and the reference.
+     - **ii.** Gheg keeps the verse in standard Albanian and marks it `lang="sq"` through `pv.faq.a1.verse_lang`, as the Statement of Faith does. Optional note from the Albanian linguist, not applied: the full Bible line reads "të mos jetë ai i jashtëm".
+     - **iii.** The other 4 answers stay one plain paragraph each.
    - **a0.** **a1 changed (edit 16, 2026-11-12).** Rob: "Change "Dress comfortably. If you like casual attire, a suit or a dress, then wear that." to "Dress comfortably. Casual attire, a suit, or a dress, it's up to you."" The table shows the new text in all 3 languages. Old a1: "Vishuni rehat. Qoftë veshje e përditshme, kostum apo fustan, vishni atë që ju pëlqen." / "Veshuni rehat. Qoftë veshje e përditshme, kostum apo fustan, veshni atë që ju pëlqen." / "Dress comfortably. If you like casual attire, a suit or a dress, then wear that."
    - **a.** English is Rob's wording with small fixes: "suit" and "a" in a1 (history: the old a1), and a2 written as "The service runs about 1.5 hours." The kids' answer (a3) is only "There is a play area for the children."; nothing more is said about a kids' program.
      ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): the a3 sentence above. The English a3 is now Rob's longer play-area answer; the Albanian a3 is unchanged and waits.

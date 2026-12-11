@@ -420,6 +420,29 @@ ${keys.map(k => `          <p class="ph-text" lang="la" aria-hidden="true">${h(k
   const sec = (id, inner) => `<section class="sec${secN++ % 2 === 0 ? ' alt' : ''}" id="${id}" aria-labelledby="${id}-h">
 ${inner}
     </section>`;
+  // FAQ question 1 (dress code): a structured answer from plain-text keys pv.faq.a1.*. Every value goes through h()
+  // (escaped); a missing key is collected in MISSING by lookup() and fails the build loudly, never "undefined".
+  // The title is a bold paragraph, not a heading, so the jump menu and heading outline stay as they are.
+  const faqDressAnswer = () => {
+    const verseLang = own('pv.faq.a1.verse_lang') ? raw('pv.faq.a1.verse_lang') : '';
+    const vAttr = verseLang && verseLang !== lang ? ` lang="${esc(verseLang)}"` : '';
+    return `<div class="answer">
+                <p class="answer-title"><strong>${h('pv.faq.a1.title')}</strong></p>
+                <p>${h('pv.faq.a1.p1')}</p>
+                <p>${h('pv.faq.a1.p2')}</p>
+                <ul>
+                  <li>${h('pv.faq.a1.li1')}</li>
+                  <li>${h('pv.faq.a1.li2')}</li>
+                  <li>${h('pv.faq.a1.li3')}</li>
+                  <li>${h('pv.faq.a1.li4')}</li>
+                </ul>
+                <p><strong>${h('pv.faq.a1.principle_label')}</strong> ${h('pv.faq.a1.principle')}</p>
+                <blockquote class="answer-verse"${vAttr}>
+                  <p>${h('pv.faq.a1.verse')}</p>
+                  <footer>&ndash; <cite>${h('pv.faq.a1.verse_ref')}</cite></footer>
+                </blockquote>
+              </div>`;
+  };
   const h2 = (id, key) => `<h2 class="t-h2" id="${id}-h">${h(key)}</h2>`;
 
   // VUSH text: the strings stay plain; the build links the FIRST mention of Gjerasim Qiriazi (any word
@@ -560,7 +583,7 @@ ${vushText}
             </details>
 ${[1, 2, 3, 4].map(i => `            <details>
               <summary>${h(`pv.faq.q${i}`)}</summary>
-              <div class="answer"><p>${h(`pv.faq.a${i}`)}</p></div>
+              ${i === 1 ? faqDressAnswer() : `<div class="answer"><p>${h(`pv.faq.a${i}`)}</p></div>`}
             </details>`).join('\n')}
           </div>
         </div>

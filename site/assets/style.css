@@ -481,6 +481,14 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .faq summary::after{content:"+";flex:none;font-size:1.5rem;line-height:1;color:var(--accent-ink)}
 .faq details[open] summary::after{content:"\2212"}
 .faq .answer{padding:0 0 20px}
+.faq .answer>*+*{margin-top:.75em}
+.faq .answer-title{margin:0;font-family:var(--font-display);font-size:1.0625rem;color:var(--accent-ink)}
+.faq .answer ul{margin-bottom:0;padding-left:1.25em}
+.faq .answer li{margin:0 0 .4em}
+.faq .answer-verse{margin:1em 0 0;padding:.25em 0 .25em 16px;border-left:3px solid var(--accent);font-style:italic;color:var(--muted);overflow-wrap:anywhere}
+.faq .answer-verse p{margin:0 0 .35em}
+.faq .answer-verse footer{font-style:normal;font-size:.9375rem}
+.faq .answer-verse cite{font-style:normal}
 
 /* =========================================================
    FOOTER: black band with the rust edge on top

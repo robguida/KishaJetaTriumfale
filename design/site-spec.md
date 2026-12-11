@@ -124,6 +124,15 @@ Today the history block is the only placeholder, and it is hidden, so **0 placeh
 **Pastor photo (KJT-SI-004 edit 15, 2026-11-12).** Rob: "Use this image for the pastor. You can crop this down, but zoom in on the guy in the cap and gown". The photo replaces the stand-in tile. Details and the exception to "crops are CSS only": section 5.
 
 **Dress-code answer (KJT-SI-004 edit 16, 2026-11-12).** Rob: "Change "Dress comfortably. If you like casual attire, a suit or a dress, then wear that." to "Dress comfortably. Casual attire, a suit, or a dress, it's up to you."" Key `pv.faq.a1`, all 3 languages (copy deck 21.6).
+  ⚠ PARTLY SUPERSEDED 2026-12-11 by design/site-spec.md section 3 "Dress-code answer, structured" (the docs writer): the edit-16 one-sentence a1 text and "Key `pv.faq.a1`".
+
+**Dress-code answer, structured (2026-12-11; in the files, uncommitted, NOT live yet).** Live status: Rob approved a production deploy on 2026-12-11 ("commit, push and deploy"), but it is waiting because the server key drive was not open on the laptop. The deploy kit is ready and rolls back by itself if a live check fails. Live is still release `releases/20261210T104852Z` with the old one-sentence answer 1. The parts of the answer have spacing between them (`site/assets/style.css`). Rob, 2026-12-11: "Change the FAQ for clothing to this:" followed by a Tosk dress-code text (church copy). Question 1 ("What should I wear?") is unchanged. Answer 1 is no longer one plain paragraph. It holds, in order:
+- a small bold title ("Etika e veshjes" / "Dress Etiquette"), shown as `<p class="answer-title">`, not a heading, so the outline and jump menu do not change;
+- 2 paragraphs;
+- a 4-item list;
+- a bold principle line ("Parimi ynë:" / "Our principle:" plus the text);
+- the Bible verse as a blockquote with a dash and the reference.
+Keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.principle`, `.verse`, `.verse_ref`, and (Gheg only) `.verse_lang`. The plain key `pv.faq.a1` is gone from the 3 live strings files. Text: copy deck 21.6. The English verse is from the World English Bible (public domain), cited "1 Peter 3:3-4 (WEB)". On Gheg the verse stays in standard Albanian, marked `lang="sq"` (as the Statement of Faith). The build writes it through one helper, `faqDressAnswer()` in `tools/build-site.js`, which escapes every value and fails the build if a key is missing. Answers 2 to 5 stay one plain paragraph. The 10 held languages are not updated: they keep the old plain a1 until updated from the final text.
 
 **Back to top (KJT-SI-004 edit 17, 2026-11-12).** Rob: "The link "BACK TO TOP" is not scrolling to the top." Cause: `id="top"` sat on the sticky header, so the browser treated the target as already in view and scrolled only by the scroll margin. Fix: `<body id="top">` and `#top{scroll-margin-top:0}`. Rule: never put `id="top"` on the sticky header. Works without JavaScript.
 
@@ -132,6 +141,7 @@ Today the history block is the only placeholder, and it is hidden, so **0 placeh
 **FAQ answers (KJT-SI-004 edit 12, 2026-11-12).** Rob's wording, with small fixes in English ("suit", "a", and "The service runs about 1.5 hours.").
   ⚠ PARTLY SUPERSEDED 2026-11-12 by design/site-spec.md section 3 "Dress-code answer" (the docs writer): answer 1's earlier wording.
   The kids' answer is only "There is a play area for the children." Tosk and Gheg follow Rob's English; the Albanian linguist checks all Albanian before it ships. Keys `pv.faq.a1` to `a4`; text in copy deck 21.6. The FAQ has no placeholder any more.
+  ⚠ PARTLY SUPERSEDED 2026-12-11 by design/site-spec.md section 3 "Dress-code answer, structured" (the docs writer): "Keys `pv.faq.a1` to `a4`". Answer 1 uses the structured keys listed there; `a2` to `a4` are still plain keys.
   ⚠ PARTLY SUPERSEDED 2026-12-10 by design/site-spec.md section 3 "Round 3 changes" (the docs writer): the kids' answer (a3) and the a4 wording. English only; Tosk and Gheg a3 and a4 are unchanged and wait for Rob's OK on the English.
   ⚠ PARTLY SUPERSEDED 2026-12-10 by design/site-spec.md section 3 "Round 3 changes" (the docs writer): "English only; Tosk and Gheg a3 and a4 are unchanged and wait". Tosk and Gheg a3 and a4 are translated and live since 2026-12-10 10:48 UTC.
 
