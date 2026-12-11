@@ -23,7 +23,8 @@ const SECTIONS = ['oraret', 'adresa', 'pastori', ...(SHOW_HISTORY ? ['historia']
 // .ph block carries its own flag + screen-reader note, and every ph-text sits inside one.
 const PLACEHOLDER_SECTIONS = SHOW_HISTORY ? ['historia'] : [];
 // 1 = history only. The faith section holds VUSH's real statement (phase 2), the English Club has real
-// text (edit 8), and the 4 FAQ answers q1-q4 have real text (pv.faq.a1-a4, edit 12).
+// text (edit 8), and the 4 FAQ answers q1-q4 have real text (pv.faq.a2-a4 plain, edit 12; q1 is the
+// structured dress-code answer from pv.faq.a1.*, 2026-12-11).
 const PH_BLOCKS = SHOW_HISTORY ? 1 : 0;   // 0 when history is hidden: no placeholder anywhere
 // The visually hidden "opens in a new tab" note (a11y.new_tab) at the end of every link to another site.
 const NT_RE = /<span class="vh"([^>]*)>([^<]*)<\/span>/g;
@@ -378,8 +379,95 @@ function onePage(s, rel, T) {
   // lorem anywhere on the page outside a .ph-text element (it would carry no flag and no note)
   const noPh = s.replace(/<(\w+)\b[^>]*class="ph-text"[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
   if (/\blorem\b|\bipsum\b|dolor sit amet|consectetur adipiscing/i.test(noPh)) P('lorem text outside a .ph-text element');
-  // FAQ: q5 first and open with its real answer; q1-q4 each with its real answer (pv.faq.a1-a4,
-  // edit 12) as one plain paragraph, with no placeholder text, flag or note
+  // FAQ: q5 first and open with its real answer; q2-q4 each with its real answer (pv.faq.a2-a4,
+  // edit 12) as one plain paragraph. q1 (dress code, 2026-12-11) is a STRUCTURED answer: bold title,
+  // 2 paragraphs, a list of exactly 4 items, the principle line (label in <strong>), and the verse in
+  // <blockquote class="answer-verse"> with a <footer>&ndash; <cite>ref</cite></footer>. Its text is
+  // pinned LITERALLY below (not read from the strings files), so a change to the wording fails here.
+  // Gheg quotes the standard Albanian verse, so only the Gheg blockquote carries lang="sq".
+  // No placeholder text, flag or note in any answer.
+  const FAQ_A1 = {
+    sq: {
+      title: 'Etika e veshjes',
+      p1: 'Në Kishën Jeta Triumfale besojmë se mënyra se si vishemi duhet të pasqyrojë respektin për Perëndinë, për veten dhe për njëri-tjetrin.',
+      p2: 'Ne inkurajojmë një veshje të pastër, të rregullt, modeste dhe të përshtatshme për një ambient adhurimi.',
+      li: ['Të vishemi me dinjitet dhe thjeshtësi.',
+        'Të shmangim veshjet tepër provokuese ose të papërshtatshme për ambientin e kishës.',
+        'Të tregojmë respekt ndaj të tjerëve përmes paraqitjes sonë.',
+        'Të kujtojmë se modestia dhe karakteri i krishterë janë më të rëndësishëm se pamja e jashtme.'],
+      label: 'Parimi ynë:',
+      principle: 'Ne nuk e vlerësojmë njeriun nga veshja e tij, por dëshirojmë që gjithçka të bëhet me dinjitet dhe për lavdinë e Perëndisë.',
+      verse: '"Zbukurimi juaj të mos jetë i jashtëm..."', ref: '1 Pjetrit 3:3-4', lang: null,
+    },
+    'sq-x-geg': {
+      title: 'Etika e veshjes',
+      p1: 'Në Kishën Jeta Triumfale besojmë se mënyra si veshemi duhet me pasqyrue respektin për Perëndinë, për veten dhe për njani-tjetrin.',
+      p2: 'Na inkurajojmë nji veshje të pastër, të rregullt, modeste dhe të përshtatshme për nji ambient adhurimi.',
+      li: ['Me u veshë me dinjitet dhe thjeshtësi.',
+        'Me i shmangë veshjet tepër provokuese ose të papërshtatshme për ambientin e kishës.',
+        'Me tregue respekt ndaj të tjerëve përmes paraqitjes sonë.',
+        'Me kujtue se modestia dhe karakteri i krishterë janë ma të randësishëm se pamja e jashtme.'],
+      label: 'Parimi ynë:',
+      principle: 'Na nuk e vlerësojmë njeriun prej veshjes së tij, por duem që gjithçka të bâhet me dinjitet dhe për lavdinë e Perëndisë.',
+      verse: '"Zbukurimi juaj të mos jetë i jashtëm..."', ref: '1 Pjetrit 3:3-4', lang: 'sq',
+    },
+    en: {
+      title: 'Dress Etiquette',
+      p1: 'At Triumphant Life Church, we believe the way we dress should reflect respect for God, for ourselves, and for one another.',
+      p2: 'We encourage clothing that is clean, neat, modest, and appropriate for a place of worship.',
+      li: ['Dress with dignity and simplicity.',
+        'Avoid clothing that is overly provocative or inappropriate for church.',
+        'Show respect for others through the way we present ourselves.',
+        'Remember that modesty and Christian character matter more than outward appearance.'],
+      label: 'Our principle:',
+      principle: 'We do not judge a person by what they wear, but we want everything to be done with dignity and for the glory of God.',
+      verse: '"Let your beauty come not from the outward adorning..."', ref: '1 Peter 3:3-4 (WEB)', lang: null,
+    },
+  };
+  const faqVer = VERSIONS.find(x => STRINGS[x.code] === T);
+  const checkDressAnswer = html => {
+    const pin = faqVer && FAQ_A1[faqVer.code];
+    if (!pin) { P(`FAQ a1: no literal pin for version ${faqVer ? faqVer.code : '?'} (add one to FAQ_A1 in linkcheck.js)`); return; }
+    const a = html.trim();
+    if (!/^<div class="answer">[\s\S]*<\/div>$/.test(a)) { P('FAQ a1: answer is not wrapped in <div class="answer">'); return; }
+    const t = a.match(/<p class="answer-title"><strong>([^<]*)<\/strong><\/p>/);
+    if (!t || decode(t[1]) !== pin.title) P(`FAQ a1: title is "${t ? decode(t[1]) : '(missing)'}", expected "${pin.title}" in <p class="answer-title"><strong>`);
+    const paras = [...a.matchAll(/<p>([^<]*)<\/p>/g)].map(m => decode(m[1]));   // plain <p> only (not the verse, which is inside the blockquote, checked below)
+    const bqStart = a.indexOf('<blockquote');
+    const parasBefore = [...(bqStart >= 0 ? a.slice(0, bqStart) : a).matchAll(/<p>([^<]*)<\/p>/g)].map(m => decode(m[1]));
+    if (parasBefore.length !== 2 || parasBefore[0] !== pin.p1 || parasBefore[1] !== pin.p2) P(`FAQ a1: the two paragraphs are not exactly p1 and p2 (found ${parasBefore.length}: ${JSON.stringify(parasBefore).slice(0, 200)})`);
+    const uls = a.match(/<ul>[\s\S]*?<\/ul>/g) || [];
+    if (uls.length !== 1) P(`FAQ a1: ${uls.length} lists, expected exactly 1`);
+    else {
+      const lis = [...uls[0].matchAll(/<li>([^<]*)<\/li>/g)].map(m => decode(m[1]));
+      const liTags = (uls[0].match(/<li\b/g) || []).length;
+      if (liTags !== 4 || lis.length !== 4) P(`FAQ a1: the list has ${liTags} items, expected exactly 4 plain items`);
+      else pin.li.forEach((v, i) => { if (lis[i] !== v) P(`FAQ a1: list item ${i + 1} is "${lis[i]}", expected "${v}"`); });
+    }
+    const pr = a.match(/<p><strong>([^<]*)<\/strong> ([^<]*)<\/p>/);
+    if (!pr || decode(pr[1]) !== pin.label || decode(pr[2]) !== pin.principle) P(`FAQ a1: principle line is not <p><strong>${pin.label}</strong> ${pin.principle.slice(0, 40)}...</p>`);
+    const bqs = a.match(/<blockquote\b[^>]*>/g) || [];
+    if (bqs.length !== 1) P(`FAQ a1: ${bqs.length} blockquotes in the answer, expected 1 (the verse)`);
+    else {
+      if (attr(bqs[0], 'class') !== 'answer-verse') P('FAQ a1: the verse blockquote needs class="answer-verse"');
+      const bl = attr(bqs[0], 'lang');
+      if (pin.lang && bl !== pin.lang) P(`FAQ a1: the verse blockquote needs lang="${pin.lang}" (this page quotes the standard Albanian verse)`);
+      if (!pin.lang && bl !== null && bl !== undefined) P(`FAQ a1: the verse blockquote must have no lang attribute on this page (it has lang="${bl}")`);
+      const vb = a.match(/<blockquote\b[^>]*>\s*<p>([^<]*)<\/p>\s*<footer>&ndash; <cite>([^<]*)<\/cite><\/footer>\s*<\/blockquote>\s*<\/div>$/);
+      if (!vb) P('FAQ a1: the verse blockquote is not <p>verse</p><footer>&ndash; <cite>ref</cite></footer> at the end of the answer');
+      else {
+        if (decode(vb[1]) !== pin.verse) P(`FAQ a1: verse is "${decode(vb[1])}", expected "${pin.verse}"`);
+        if (decode(vb[2]) !== pin.ref) P(`FAQ a1: verse reference is "${decode(vb[2])}", expected "${pin.ref}"`);
+      }
+    }
+    // the whole answer, element for element and in this order (catches anything extra or reordered)
+    const want = `<div class="answer"><p class="answer-title"><strong>${escHtml(pin.title)}</strong></p><p>${escHtml(pin.p1)}</p><p>${escHtml(pin.p2)}</p><ul>${pin.li.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul><p><strong>${escHtml(pin.label)}</strong> ${escHtml(pin.principle)}</p><blockquote class="answer-verse"${pin.lang ? ` lang="${pin.lang}"` : ''}><p>${escHtml(pin.verse)}</p><footer>&ndash; <cite>${escHtml(pin.ref)}</cite></footer></blockquote></div>`;
+    if (a.replace(/>\s+</g, '><') !== want) P('FAQ a1: the answer does not match the pinned structure exactly (title, p1, p2, 4 list items, principle, verse blockquote, in that order)');
+    if (paras.length !== 3) P(`FAQ a1: ${paras.length} plain <p> elements, expected 3 (p1, p2, the verse)`);
+  };
+  if (T['pv.faq.a1'] !== undefined) P('FAQ a1: the old plain key pv.faq.a1 is still in the strings file (replaced by pv.faq.a1.*)');
+  if (/\bundefined\b/.test(main.replace(/<[^>]+>/g, ' '))) P('page text contains "undefined" (a missing string)');
+  for (const old of ['Vishuni rehat', 'Veshuni rehat', 'Dress comfortably']) if (s.includes(old)) P(`FAQ a1: old answer text "${old}" is still on the page`);
   const faq = sectionHtml('pyetje');
   const det = [...faq.matchAll(/<details( open)?>\s*<summary>([^<]*)<\/summary>([\s\S]*?)<\/details>/g)];
   if (det.length !== 5) P(`FAQ has ${det.length} questions, expected 5`);
@@ -388,9 +476,13 @@ function onePage(s, rel, T) {
     det.slice(1).forEach((d, i) => {
       const n = i + 1;
       if (decode(d[2]) !== T[`pv.faq.q${n}`]) P(`FAQ q${n}: question wrong`);
-      if (!T[`pv.faq.a${n}`] || d[3].trim() !== `<div class="answer"><p>${escHtml(T[`pv.faq.a${n}`])}</p></div>`) P(`FAQ a${n}: answer is not pv.faq.a${n} as one plain paragraph`);
+      if (n === 1) checkDressAnswer(d[3]);
+      else if (!T[`pv.faq.a${n}`] || d[3].trim() !== `<div class="answer"><p>${escHtml(T[`pv.faq.a${n}`])}</p></div>`) P(`FAQ a${n}: answer is not pv.faq.a${n} as one plain paragraph`);
       if (/class="ph-text"|<div class="ph">|class="flag ph-flag"/.test(d[3])) P(`FAQ a${n}: placeholder text or flag in the answer (it has real text)`);
     });
+    // exactly one blockquote in the FAQ (the q1 verse); the faith quote is counted in #besimi, and the page-wide blockquote count (2) is checked after the faith checks
+    const fbq = (faq.match(/<blockquote\b/g) || []).length;
+    if (fbq !== 1) P(`FAQ: ${fbq} blockquotes in #pyetje, expected 1 (the dress-code verse)`);
   }
   // pastor (edit 15): real bio, no placeholder text; exactly ONE <img> in #pastori: the local cropped file
   // assets/img/pastor-elmas-shehu.jpg (only him in the file), alt = pastor.photo.alt, inside .pastor-photo.
@@ -464,6 +556,11 @@ function onePage(s, rel, T) {
     if (other && (notes.length !== 1 || !fa.includes(`<p class="faith-note">${escHtml(T['faith.translation_note'] || '')}</p>`))) P('faith: translation note (faith.translation_note) missing on a translated page');
     if (!other && notes.length) P('faith: translation note on an Albanian page');
   }
+  if (bqs.some(b => /class="answer-verse"/.test(b))) P('faith: an FAQ verse blockquote (.answer-verse) inside #besimi');
+  // page-wide: exactly 2 blockquotes, the faith quote (in #besimi) and the dress-code verse (.answer-verse, in #pyetje)
+  const allBq = s.match(/<blockquote\b[^>]*>/g) || [];
+  if (allBq.length !== 2) P(`page: ${allBq.length} blockquotes, expected 2 (the faith quote in #besimi and the FAQ verse in #pyetje)`);
+  if (allBq.filter(b => /class="answer-verse"/.test(b)).length !== 1 || !/<blockquote class="answer-verse"/.test(sectionHtml('pyetje'))) P('page: the .answer-verse blockquote must be on the page once, inside #pyetje');
   if (!new RegExp('<a href="' + reEsc(FAITH_PDF) + '"[^>]*>[^<]+(<span class="vh"[^>]*>[^<]*</span>)?</a>').test(fa)) P('faith: link to the VUSH PDF missing');
   if (!/<\/blockquote>\s*(<p class="faith-note">[^<]*<\/p>\s*)?<p class="faith-source">[^<]*<\/p>\s*<p class="faith-link"><a\b/.test(fa)) P('faith: credit line and PDF link are not directly under the quote');
   if (!fa.includes(`<p class="faith-source">${escHtml(T['faith.source'])}</p>`)) P('faith: faith.source credit line missing');
