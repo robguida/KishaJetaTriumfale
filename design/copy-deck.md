@@ -1445,6 +1445,7 @@ Rob: "I want to really simplify the site so that it just has the information we 
 | pv.faq.q1 | Si duhet të vishem? | Si duhet me u veshë? | What should I wear? |
 | pv.faq.a1 (changed, edit 16) | Vishuni rehat. Veshje e përditshme, kostum apo fustan, varet nga ju. | Veshuni rehat. Veshje e përditshme, kostum apo fustan, varet prej jush. | Dress comfortably. Casual attire, a suit, or a dress, it's up to you. |
 |   | ⚠ PARTLY SUPERSEDED 2026-12-11 by tools/strings/sq.json, sq-x-geg.json, en.json (the docs writer): the 3 cells of the a1 row above. The plain key `pv.faq.a1` is gone; answer 1 is now the structured set `pv.faq.a1.*` in bullet "a1 structured" below. Live is still the old text until the next deploy. | (same) | (same) |
+|   | ⚠ PARTLY SUPERSEDED 2026-12-12 by design/site-spec.md (the docs writer): "Live is still the old text until the next deploy" in the row above. The structured answer 1 is LIVE since 2026-12-12 07:47:19 UTC, release `releases/20261212T074719Z`. | (same) | (same) |
 | pv.faq.q2 | Sa zgjat shërbesa? | Sa zgjat shërbesa? | How long is the service? |
 | pv.faq.a2 (new) | Shërbesa zgjat rreth një orë e gjysmë. | Shërbesa zgjat rreth nji orë e gjysmë. | The service runs about 1.5 hours. |
 | pv.faq.q3 | A ka program për fëmijët? | A ka program për fëmijët? | Is there a program for kids? |
@@ -1465,6 +1466,7 @@ Rob: "I want to really simplify the site so that it just has the information we 
    - **Fact:** question q4 is "Can I come if I've never been to church?". The new answer does not begin with "yes" but still reads as an answer.
 
    - **a1 structured (2026-12-11; in the files, uncommitted, NOT live).** Rob, 2026-12-11: "Change the FAQ for clothing to this:" followed by a Tosk dress-code text (church copy). The plain key `pv.faq.a1` is removed from the 3 live strings files and replaced by these keys. Question `pv.faq.q1` is unchanged ("Si duhet të vishem?" / "Si duhet me u veshë?" / "What should I wear?"). The 10 held files still carry the old plain `pv.faq.a1` and must be updated from the final text before publishing. Tosk is Rob's text as given (the Albanian linguist found no typos; only the period after the reference was dropped, because the build adds the dash). Gheg is the Albanian linguist's translation. English is the linguist's translation; the verse is from the World English Bible (public domain).
+     ⚠ PARTLY SUPERSEDED 2026-12-12 by design/site-spec.md (the docs writer): "(2026-12-11; in the files, uncommitted, NOT live)" in the bullet title above. The structured answer 1 is LIVE since 2026-12-12 07:47:19 UTC, release `releases/20261212T074719Z`, and is merged into `main` (PR #3, ticket KJT-2).
 
 | Key | Tosk | Gheg | English |
 |---|---|---|---|
