@@ -118,7 +118,7 @@ This table is the one list of the contact values and map links. To change shown 
 | Map | Click-to-load: drawn stand-in by default; "Show map" (`map.show_btn`) and the note (`map.notice`) load Google's keyless "Share > Embed a map" iframe (`MAP_EMBED`, iframe title `map.title`). It shows the same pin, with no Google info card | img.map, map.*; `MAP_EMBED` | Address section, right column (9.8 item 13) |
 | Leader cards | retired with the About page (KJT-SI-004); the pastor now has his own section with real text | none | none |
 
-Still example or unconfirmed: only the drawn map stand-in (a drawing, not the real streets) and the map pin. Rob set the pin on 2027-01-01 (in the files for KJT-10, approved for release on 2027-01-01; the release is recorded separately after the deploy). The church has not yet confirmed it (`design/site-spec.md` section 9, item 14).
+Still example or unconfirmed: only the drawn map stand-in (a drawing, not the real streets) and the map pin. Rob set the pin on 2027-01-01 (KJT-10; live since 2027-01-01 14:41 UTC, release `releases/20270101T144106Z`). The church has not yet confirmed it (`design/site-spec.md` section 9, item 14).
 
 ### 9.2 Photos now used
 
