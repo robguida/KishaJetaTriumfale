@@ -125,7 +125,7 @@ Today the history block is the only placeholder, and it is hidden, so **0 placeh
   ⚠ PARTLY SUPERSEDED 2027-01-01 by tools/build-site.js (the docs writer): "In `#klubi`, under the Place row". It is in the English Club tile of `#ngjarjet`, under the "Location" / "Vendndodhja" row.
 - Pin and address are ONE link to `MAP_OPEN`, in a new tab (made by `extLink`). Its accessible name is the visible address plus the hidden new-tab note; no `aria-label` (WCAG 2.5.3). The pin is hidden from screen readers. At least 44px tall.
 
-**Events section (2027-01-01; in the files, approved for release on 2027-01-01).** The release is recorded separately after the deploy.
+**Events section (2027-01-01; LIVE).** Live since 2027-01-01 12:35:23 UTC, release `releases/20270101T123518Z`.
 - Rob, 2026-12-15: "We want to add another recurring event, like we have for English Club, and that is "Payer Group", which will be Tuesdays at 17:00. I think we should change the current section, "English Club" into "Events", and then in that section have the English Club and Prayer Group. Additionally, I whink we can change the label, "COUNTRY" to "LOCATION"". ("Country" was his browser's translation of the old Albanian label "Vendi".)
 - Rob, 2026-12-16, about the preview: "There needs to be a space between the red lined under the section title, "Events", and the Event tiles themselves..." The gap under the red line comes from the standard `sec-head` wrapper the heading now sits in (40px). Separately, one small rule in `site/assets/style.css` adds a 16px gap between the English Club description and its Day row.
 - Rob, 2027-01-01: "Yes, finish, merge and deploy Events."

@@ -1655,11 +1655,11 @@ Live is still the morning release (ribbon, old FAQ, [verify] tags, the Albanian 
 7. **Ribbon (item 7):** already off in the files since the earlier commit (`showConceptRibbon` is false); absent from all 3 built pages. Still on the live site until the next deploy.
 8. **The 10 held languages are untouched.** Their update-from-final-text note still stands.
 
-### 21.14 Events section (2027-01-01; in the files, approved for release)
+### 21.14 Events section (2027-01-01; LIVE)
 
 Rob, 2026-12-15: "We want to add another recurring event, like we have for English Club, and that is "Payer Group", which will be Tuesdays at 17:00. I think we should change the current section, "English Club" into "Events", and then in that section have the English Club and Prayer Group. Additionally, I whink we can change the label, "COUNTRY" to "LOCATION"". ("Country" was his browser's translation of the old Albanian label "Vendi".)
 
-Rob, 2027-01-01: "Yes, finish, merge and deploy Events." The release is recorded separately after the deploy. The Albanian words were chosen by the Albanian linguist. Copied from the 3 live strings files.
+Rob, 2027-01-01: "Yes, finish, merge and deploy Events." Live since 2027-01-01 12:35:23 UTC, release `releases/20270101T123518Z`. The Albanian words were chosen by the Albanian linguist. Copied from the 3 live strings files.
 
 | Key | Tosk | Gheg | English |
 |---|---|---|---|
