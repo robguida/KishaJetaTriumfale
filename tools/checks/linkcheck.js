@@ -18,11 +18,11 @@ const SHOW_RIBBON = LANGS.showConceptRibbon;
 const SHOW_HISTORY = LANGS.showHistory;   // "Our Story" (#historia) switch; off = the section, its menu entry, hero button and photo must be absent
 const KNOWN_PAGES = ['index.html'];
 // The page's sections, in page order (same ids in every language; tools/build-site.js SECTIONS).
-const SECTIONS = ['oraret', 'adresa', 'pastori', ...(SHOW_HISTORY ? ['historia'] : []), 'besimi', 'vush', 'klubi', 'pyetje', 'kontakt'];
+const SECTIONS = ['oraret', 'adresa', 'pastori', ...(SHOW_HISTORY ? ['historia'] : []), 'besimi', 'vush', 'ngjarjet', 'pyetje', 'kontakt'];
 // Sections that must hold a placeholder block (no real text yet). The rule is property-based: every
 // .ph block carries its own flag + screen-reader note, and every ph-text sits inside one.
 const PLACEHOLDER_SECTIONS = SHOW_HISTORY ? ['historia'] : [];
-// 1 = history only. The faith section holds VUSH's real statement (phase 2), the English Club has real
+// 1 = history only. The faith section holds VUSH's real statement (phase 2), the Events section's English Club has real
 // text (edit 8), and the 4 FAQ answers q1-q4 have real text (pv.faq.a2-a4 plain, edit 12; q1 is the
 // structured dress-code answer from pv.faq.a1.*, 2026-12-11).
 const PH_BLOCKS = SHOW_HISTORY ? 1 : 0;   // 0 when history is hidden: no placeholder anywhere
@@ -366,15 +366,62 @@ function onePage(s, rel, T) {
     if (!/<div class="ph">/.test(h)) P(`#${id}: no placeholder block`);
   }
   if (phBlocks.length !== PH_BLOCKS) P(`${phBlocks.length} placeholder blocks, expected ${PH_BLOCKS}${SHOW_HISTORY ? ' (history only)' : ' (history is hidden, so no placeholder at all)'}`);
-  // English Club: real text (club.text) and the day / time / place values, no placeholder
-  const club = sectionHtml('klubi');
-  if (!club) P('section #klubi not found');
+  // Events (#ngjarjet, KJT-6): the h2 is events.heading, the jump-menu entry is jump.club, and two tiles:
+  // first the Prayer Group (name, day, time ONLY: no place, no link, no placeholder), then the English Club
+  // (heading, text, day / time / place, address link). The wording is pinned LITERALLY below (not read from
+  // the strings files), so a change to it fails here.
+  const EVENTS = {
+    sq: { heading: 'Ngjarjet', jump: 'Ngjarjet', prayer: 'Grupi i lutjes', prayerDay: 'E martë', prayerTime: '17:00', place: 'Vendndodhja', club: 'Klubi i anglishtes', clubDay: 'E mërkurë', clubTime: '17:30' },
+    'sq-x-geg': { heading: 'Ngjarjet', jump: 'Ngjarjet', prayer: 'Grupi i lutjes', prayerDay: 'E martë', prayerTime: '17:00', place: 'Vendndodhja', club: 'Klubi i anglishtes', clubDay: 'E mërkurë', clubTime: '17:30' },
+    en: { heading: 'Events', jump: 'Events', prayer: 'Prayer Group', prayerDay: 'Tuesday', prayerTime: '5:00 PM', place: 'Location', club: 'English Club', clubDay: 'Wednesday', clubTime: '5:30 PM' },
+  };
+  const evVer = VERSIONS.find(x => STRINGS[x.code] === T);
+  const pin = evVer && EVENTS[evVer.code];
+  if (/id="klubi"|href="#klubi"/.test(s)) P('events: the old id="klubi" or a link to #klubi is still on the page (the section is #ngjarjet)');
+  const events = sectionHtml('ngjarjet');
+  let club = '';   // the English Club tile only (also used by the address link check below)
+  if (!events) P('section #ngjarjet not found');
+  else if (!pin) P(`events: no literal pin for version ${evVer ? evVer.code : '?'} (add one to EVENTS in linkcheck.js)`);
   else {
-    if (/class="ph-text"|<div class="ph">|class="flag ph-flag"/.test(club)) P('club: placeholder text or flag in #klubi (it has real text)');
-    // the build wraps the church name in <span lang="sq"> on non-Albanian pages; compare the text without it
-    const clubTxt = club.replace(/<[/]?span[^>]*>/g, '');
-    if (!clubTxt.includes(`<p>${escHtml(T['club.text'])}</p>`)) P('club: club.text paragraph missing from #klubi');
-    for (const k of ['club.day', 'club.time', 'club.place']) if (!clubTxt.includes(`<dd>${escHtml(T[k])}</dd>`)) P(`club: ${k} value missing from #klubi`);
+    const h2 = events.match(/<div class="sec-head">\s*<h2 class="t-h2" id="ngjarjet-h">([^<]*)<\/h2>/);
+    if (!h2 || decode(h2[1]) !== pin.heading) P(`events: the section h2 is "${h2 ? decode(h2[1]) : '(missing)'}", expected "${pin.heading}" (events.heading, inside <div class="sec-head">)`);
+    const jl = s.match(/<a href="#ngjarjet">([^<]*)<\/a>/);
+    if (!jl || decode(jl[1]) !== pin.jump || T['jump.club'] !== pin.jump) P(`events: the jump-menu entry for #ngjarjet is "${jl ? decode(jl[1]) : '(missing)'}", expected "${pin.jump}" (jump.club)`);
+    if (/class="ph-text"|<div class="ph">|class="flag ph-flag"/.test(events)) P('events: placeholder text or flag in #ngjarjet (it has real text)');
+    // the build wraps Albanian names in <span lang="sq"> on non-Albanian pages; compare the text without it
+    const tiles = events.split('<div class="times">').slice(1).map(x => x.replace(/<[/]?span[^>]*>/g, ''));
+    const raw = events.split('<div class="times">').slice(1);
+    const nameOf = x => decode((x.match(/<h3[^>]*>([^<]*)<\/h3>/) || [])[1] || '');
+    const names = tiles.map(nameOf);
+    const pi = names.indexOf(pin.prayer), ci = names.indexOf(pin.club);
+    if (tiles.length !== 2) P(`events: ${tiles.length} event tiles, expected 2 (Prayer Group, English Club)`);
+    if (pi < 0) P(`events: no tile named "${pin.prayer}" (found: ${names.join(', ') || 'none'})`);
+    if (ci < 0) P(`events: no tile named "${pin.club}" (found: ${names.join(', ') || 'none'})`);
+    if (pi >= 0 && ci >= 0 && pi > ci) P(`events: "${pin.prayer}" must come before "${pin.club}"`);
+    const rows = x => [...x.matchAll(/<dt>([^<]*)<\/dt>\s*<dd>([^<]*)<\/dd>/g)].map(m => [decode(m[1]), decode(m[2])]);
+    if (pi >= 0) {
+      const blk = tiles[pi], r = rows(blk);
+      const val = k => (r.find(x => x[0] === T[k]) || [])[1];
+      if (val('service.label_day') !== pin.prayerDay) P(`events: Prayer Group day is "${val('service.label_day')}", expected "${pin.prayerDay}"`);
+      if (val('service.label_time') !== pin.prayerTime) P(`events: Prayer Group time is "${val('service.label_time')}", expected "${pin.prayerTime}"`);
+      if (/<a\b|href=|<address\b|data-club-map|class="club-addr/.test(blk)) P('events: the Prayer Group tile must have no link and no address');
+      // the whole tile, element for element, up to the next tile (anything extra, inside or after it, fails)
+      const want = `<h3 class="t-h3">${escHtml(pin.prayer)}</h3><dl><div><dt>${escHtml(T['service.label_day'])}</dt><dd>${escHtml(pin.prayerDay)}</dd></div><div><dt>${escHtml(T['service.label_time'])}</dt><dd>${escHtml(pin.prayerTime)}</dd></div></dl></div>`;
+      if (blk.replace(/>\s+</g, '><').trim() !== want) P('events: the Prayer Group tile is not exactly name, day and time, or something sits between the two tiles');
+    }
+    if (ci >= 0) {
+      club = raw[ci];
+      const blk = tiles[ci];
+      if (!blk.includes(`<p>${escHtml(T['club.text'])}</p>`)) P('club: club.text paragraph missing from the English Club tile');
+      const r = rows(blk);
+      const val = k => (r.find(x => x[0] === k) || [])[1];
+      if (val(T['service.label_day']) !== pin.clubDay) P(`club: day is "${val(T['service.label_day'])}", expected "${pin.clubDay}"`);
+      if (val(T['service.label_time']) !== pin.clubTime) P(`club: time is "${val(T['service.label_time'])}", expected "${pin.clubTime}"`);
+      if (val(pin.place) !== T['club.place']) P(`club: no place row labelled "${pin.place}" with club.place "${T['club.place']}"`);
+    }
+    if (T['club.label_place'] !== pin.place) P(`club: club.label_place is "${T['club.label_place']}", expected "${pin.place}"`);
+    const old = events.match(/<dt>(Place|Vendi)<\/dt>/);
+    if (old) P(`club: the old place label "${old[1]}" is still in #ngjarjet (expected "${pin.place}")`);
   }
   // lorem anywhere on the page outside a .ph-text element (it would carry no flag and no note)
   const noPh = s.replace(/<(\w+)\b[^>]*class="ph-text"[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
@@ -662,16 +709,16 @@ function onePage(s, rel, T) {
     if (!/\sdata-map-note\b/.test(note[1]) || !/\shidden\b/.test(note[1])) P('map: the note must carry data-map-note and start hidden (shown with the button)');
   }
   // exactly TWO Google Maps links on the page (edit 14): the button (data-directions) in #adresa, text
-  // map.open_link, and the club address link (data-club-map) in #klubi. Both MAP_OPEN, new tab, rel
+  // map.open_link, and the club address link (data-club-map) in the English Club tile of #ngjarjet. Both MAP_OPEN, new tab, rel
   // noopener noreferrer; no separate link inside the map panel.
   const mapLinks = (s.match(/<a\b[^>]*>/g) || []).filter(x => attr(x, 'href') === MAP_OPEN || /google\.[a-z.]+\/maps/.test(attr(x, 'href') || ''));
-  if (mapLinks.length !== 2) P(`map: expected exactly two Google Maps links on the page (#adresa button + #klubi address), found ${mapLinks.length}`);
+  if (mapLinks.length !== 2) P(`map: expected exactly two Google Maps links on the page (#adresa button + #ngjarjet English Club address), found ${mapLinks.length}`);
   if (mapLinks.filter(x => /\sdata-directions\b/.test(x)).length !== 1 || mapLinks.filter(x => /\sdata-club-map\b/.test(x)).length !== 1) P('map: the two Google Maps links must be the data-directions button and the data-club-map address');
-  // club address link: in #klubi, one line loc.address + ", " + loc.city (the same keys as #adresa),
+  // club address link: in the English Club tile of #ngjarjet, one line loc.address + ", " + loc.city (the same keys as #adresa),
   // street in lang="<default>" on non-Albanian pages, a map pin svg (aria-hidden), no aria-label (its
   // name is the visible address, WCAG 2.5.3)
   const ca = (club || '').match(/<dd class="club-addr"><a\b([^>]*)>([\s\S]*?)<\/a><\/dd>/);
-  if (!ca) P('club: no address link (dd.club-addr > a) in #klubi');
+  if (!ca) P('club: no address link (dd.club-addr > a) in the English Club tile of #ngjarjet');
   else {
     const tag = '<a' + ca[1] + '>';
     if (attr(tag, 'href') !== MAP_OPEN) P('club: address link does not go to MAP_OPEN');

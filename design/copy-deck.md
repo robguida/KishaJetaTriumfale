@@ -1086,6 +1086,7 @@ Grammar: *prej* takes the ablative, so "prej **Kishës** Jeta Triumfale" (the st
 #### 19.3.5 Home page
 
 *PARTLY RETIRED 2026-11-12 (KJT-SI-004): `sign.tagline`, `welcome.*`, `verse.*`, `service.when_text`, `trans.full`, `visit.*`, `min.*`, `home.*`, `msg.*` and `events.*` are retired. Still used: `hero.*` (not `hero.time`), `trans.short`, `service.heading`, `service.name`, `service.label_*`, `service.day`, `service.time`, `service.lang`, `loc.heading`, `img.map`. See 21.7.*
+⚠ PARTLY SUPERSEDED 2027-01-01 by design/copy-deck.md section 21.14 (the docs writer): "`events.*` are retired" for `events.heading` (back, with new text) and the new `events.prayer.*` keys.
 
 | Key | GEG |
 |---|---|
@@ -1365,6 +1366,7 @@ Rob: "I want to really simplify the site so that it just has the information we 
 ### 21.1 Page sections (order and ids)
 
 1. `#ballina` hero · 2. `#oraret` worship times · 3. `#adresa` address · 4. `#pastori` pastor · 5. `#historia` history · 6. `#besimi` statement of faith · 7. `#vush` VUSH · 8. `#klubi` English Club · 9. `#pyetje` FAQ · 10. `#kontakt` contact. Ids are Albanian in every language.
+⚠ PARTLY SUPERSEDED 2027-01-01 by design/copy-deck.md section 21.14 (the docs writer): "8. `#klubi` English Club". Section 8 is now `#ngjarjet` Events.
 
 ### 21.2 Real text and its source
 
@@ -1394,6 +1396,8 @@ Rob: "I want to really simplify the site so that it just has the information we 
 | faith.heading | Deklarata e besimit | Deklarata e besimit | Statement of Faith |
 | vush.heading | Kush është Vëllazëria Ungjillore e Shqipërisë (VUSH)? | Kush âsht Vëllazëria Ungjillore e Shqipërisë (VUSH)? | Who is the Evangelical Brotherhood of Albania (VUSH)? |
 | club.heading | Klubi i anglishtes | Klubi i anglishtes | English Club |
+
+⚠ PARTLY SUPERSEDED 2027-01-01 by design/copy-deck.md section 21.14 (the docs writer): the 3 texts of the `jump.club` row above, and `club.heading` as a section heading (same words, now a tile heading inside Events).
 
 ### 21.4 Pastor section (new keys)
 
@@ -1428,6 +1432,8 @@ Rob: "I want to really simplify the site so that it just has the information we 
 | ~~club.ph_day~~ RETIRED (edit 8) | [Dita] | [Dita] | [Day] |
 | ~~club.ph_time~~ RETIRED (edit 8) | [Ora] | [Ora] | [Time] |
 | ~~club.ph_place~~ RETIRED (edit 8) | [Vendi] | [Vendi] | [Place] |
+
+⚠ PARTLY SUPERSEDED 2027-01-01 by design/copy-deck.md section 21.14 (the docs writer): the 3 texts of the `club.label_place` row above ("Vendi" / "Vendi" / "Place").
 
 1. The lorem keys are the same in all three files on purpose (not translated). The lorem paragraphs carry `lang="la"` and `aria-hidden`; screen readers hear ph.sr_note instead.
 2. RETIRED (KJT-SI-004 edit 8): the English Club is no longer a placeholder. Its rows still use the labels `service.label_day`, `service.label_time` and `club.label_place`; the values are now `club.day`, `club.time`, `club.place`.
@@ -1503,6 +1509,7 @@ Rob: "I want to really simplify the site so that it just has the information we 
 ### 21.8 Retired keys and sections
 
 Retired with the 6 inner pages and the removed parts: `title.about` to `title.visit`, `meta.about` to `meta.visit`, `nav.about` to `nav.contact`, `crumb.*`, `notice.form`, `contact.form.*`, `pv.form.*`, `pv.title`, `pv.subtitle`, `pv.parking.*`, `pv.kids.*`, `pv.faq.answer`, `visit.*`, `min.*`, `msg.*`, `sermons.*`, `events.*`, `about.title`, `about.subtitle`, `about.mission.*`, `about.leaders.*`, `about.leader1` to `about.leader3.*`, `about.cta.*`, `welcome.*`, `verse.*`, `sign.tagline`, `footer.col_about`, `footer.about_text`, `nav.aria_footer`. Whether each is still present in the strings files is the engineer's cleanup; the build does not read them. (The photo2, photo3, photo5 and photo6 keys are NOT retired: they are kept on purpose, 21.7 note 2.) Sections 3, 5 to 8, 11, 17.3 to 17.8, 19.3.7 to 19.3.11 and 20 above are marked retired.
+⚠ PARTLY SUPERSEDED 2027-01-01 by design/copy-deck.md section 21.14 (the docs writer): "`events.*`" in the retired list above, for `events.heading` (back, with new text) and the new `events.prayer.*` keys. The other old `events.*` keys stay retired.
 
 **Removed in the review fix loop (2026-11-12).** The English band under the hero, the English-translation callout, the lead line in `#oraret` and the long translation paragraph are gone. These keys were deleted from the 3 live strings files (`sq.json`, `sq-x-geg.json`, `en.json`): `service.when_text`, `trans.full`, `trans.callout.heading`, `trans.callout.text`, `nav.aria_main`, and (in `en.json` and `sq-x-geg.json` only) `en.trans.banner.lead` and `en.trans.banner.rest`. The 10 held strings files still contain them; they are dropped when those files are updated from the final text. The other `en.trans.*` and `pv.trans.*` keys are retired too (18.2). Sunday 10:00 now shows in the hero, the times card and the footer. "English translation usually available" shows in the hero, the times card (Language row), the footer and FAQ q5.
 
@@ -1645,3 +1652,25 @@ Live is still the morning release (ribbon, old FAQ, [verify] tags, the Albanian 
    ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "Albanian a3 and a4 wait for Rob's OK" and "the Albanian pages say the old thing". Rob, 2026-12-10: "I upped my limit so we can finish and deploy." Tosk and Gheg a3 and a4 are translated by the Albanian linguist and live since 2026-12-10 10:48 UTC. The English a3 is now Rob's own text (table above). linkcheck pins all six texts.
 7. **Ribbon (item 7):** already off in the files since the earlier commit (`showConceptRibbon` is false); absent from all 3 built pages. Still on the live site until the next deploy.
 8. **The 10 held languages are untouched.** Their update-from-final-text note still stands.
+
+### 21.14 Events section (2027-01-01; in the files, approved for release)
+
+Rob, 2026-12-15: "We want to add another recurring event, like we have for English Club, and that is "Payer Group", which will be Tuesdays at 17:00. I think we should change the current section, "English Club" into "Events", and then in that section have the English Club and Prayer Group. Additionally, I whink we can change the label, "COUNTRY" to "LOCATION"". ("Country" was his browser's translation of the old Albanian label "Vendi".)
+
+Rob, 2027-01-01: "Yes, finish, merge and deploy Events." The release is recorded separately after the deploy. The Albanian words were chosen by the Albanian linguist. Copied from the 3 live strings files.
+
+| Key | Tosk | Gheg | English |
+|---|---|---|---|
+| events.heading (new text) | Ngjarjet | Ngjarjet | Events |
+| jump.club (changed) | Ngjarjet | Ngjarjet | Events |
+| events.prayer.name (new) | Grupi i lutjes | Grupi i lutjes | Prayer Group |
+| events.prayer.day (new) | E martë | E martë | Tuesday |
+| events.prayer.time (new) | 17:00 | 17:00 | 5:00 PM |
+| club.heading (unchanged text) | Klubi i anglishtes | Klubi i anglishtes | English Club |
+| club.label_place (changed) | Vendndodhja | Vendndodhja | Location |
+
+1. **Section:** `#ngjarjet` replaces `#klubi`. The old anchor is dropped, with no redirect. The jump entry keeps the key `jump.club`.
+2. **Order:** heading `events.heading` (in the standard `sec-head` wrapper), then two tiles in day order: the Prayer Group, then the English Club. Both use the labels `service.label_day` and `service.label_time`.
+3. **Prayer Group:** name, day and time only. No place, no description, no map link: Rob has not said where it meets. Never invent church facts.
+4. **English Club:** text, day, time, place and address are unchanged. `club.heading` is now an `h3`.
+5. **Held languages:** the 10 held files do not have `events.prayer.*`, `jump.club` or `club.label_place`. Their `events.heading` is the old one from the retired events page ("Upcoming events"). All of these need new text before publishing. Each also needs a matching `EVENTS` entry in `tools/checks/linkcheck.js`, which fails any published language without one. The build checks keys for published languages only.

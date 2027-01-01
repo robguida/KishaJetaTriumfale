@@ -8,7 +8,7 @@
 //   the place, Share > Embed a map > Copy HTML, and paste only the src="..." value here. Then rebuild
 //   and run both checks. The page loads it only after the visitor presses "Show map" (click-to-load).
 // MAP_OPEN: plain link that opens the same address in Google Maps. Used twice per page: the red
-//   "Open in Google Maps" button in #adresa (text map.open_link) and the club address line in #klubi.
+//   "Open in Google Maps" button in #adresa (text map.open_link) and the English Club address in #ngjarjet.
 // TEL / MAILTO: tap-to-call and email links. The phone is shown as "069 573 1274"; the link uses the
 //   international form (+355, the leading 0 dropped) so it works from any phone.
 // Plain URLs here; the build escapes "&" for HTML.

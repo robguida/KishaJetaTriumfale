@@ -8,12 +8,12 @@
 // page (function reviewNote).
 //
 // The page, top to bottom: hero, worship times, address, pastor, history, statement of faith,
-// VUSH, English Club, FAQ, contact. Each is a <section> with an id; the header's "on this page"
+// VUSH, Events (Prayer Group, English Club), FAQ, contact. Each is a <section> with an id; the header's "on this page"
 // menu jumps to them (SECTIONS below). Where the church has not given text yet, the body is
 // lorem ipsum with a small visible flag (function placeholder): never a made-up fact.
 //
 // Address section map: click-to-load (function mapPanel; links in tools/contact-links.js). Two links open
-// Google Maps (MAP_OPEN): the "Open in Google Maps" button in #adresa and the club address in #klubi.
+// Google Maps (MAP_OPEN): the "Open in Google Maps" button in #adresa and the English Club address in #ngjarjet.
 // Remembered language: <html data-lang-codes / data-lang-redirect>, used by site/assets/site.js, which is
 // the first thing in <head> (before the stylesheets) so a redirect does not wait for any CSS.
 //
@@ -126,7 +126,7 @@ const SECTIONS = [
   ...(SHOW_HISTORY ? [{ id: 'historia', jump: 'jump.history' }] : []),
   { id: 'besimi', jump: 'jump.faith' },
   { id: 'vush', jump: 'jump.vush' },
-  { id: 'klubi', jump: 'jump.club' },
+  { id: 'ngjarjet', jump: 'jump.club' },
   { id: 'pyetje', jump: 'jump.faq' },
   { id: 'kontakt', jump: 'jump.contact' },
 ];
@@ -557,17 +557,27 @@ ${vushText}
         </div>
       </div>`)}
 
-    ${sec('klubi', `      <div class="wrap grid-2">
-        <div class="prose">
-          ${h2('klubi', 'club.heading')}
-          <p>${h('club.text')}</p>
+    ${sec('ngjarjet', `      <div class="wrap">
+        <div class="sec-head">
+          ${h2('ngjarjet', 'events.heading')}
         </div>
-        <div class="times">
-          <dl>
-            <div><dt>${h('service.label_day')}</dt><dd>${h('club.day')}</dd></div>
-            <div><dt>${h('service.label_time')}</dt><dd>${h('club.time')}</dd></div>
-            <div class="wide"><dt>${h('club.label_place')}</dt><dd>${h('club.place')}</dd><dd class="club-addr">${clubAddr()}</dd></div>
-          </dl>
+        <div class="grid-2">
+          <div class="times">
+            <h3 class="t-h3">${h('events.prayer.name')}</h3>
+            <dl>
+              <div><dt>${h('service.label_day')}</dt><dd>${h('events.prayer.day')}</dd></div>
+              <div><dt>${h('service.label_time')}</dt><dd>${h('events.prayer.time')}</dd></div>
+            </dl>
+          </div>
+          <div class="times">
+            <h3 class="t-h3">${h('club.heading')}</h3>
+            <p>${h('club.text')}</p>
+            <dl>
+              <div><dt>${h('service.label_day')}</dt><dd>${h('club.day')}</dd></div>
+              <div><dt>${h('service.label_time')}</dt><dd>${h('club.time')}</dd></div>
+              <div class="wide"><dt>${h('club.label_place')}</dt><dd>${h('club.place')}</dd><dd class="club-addr">${clubAddr()}</dd></div>
+            </dl>
+          </div>
         </div>
       </div>`)}
 
