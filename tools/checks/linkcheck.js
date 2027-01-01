@@ -57,6 +57,24 @@ const ALLOWED = [
 const GOOGLE_OK = new Set([MAP_OPEN, MAP_EMBED]);
 const isFontUrl = u => /^https:\/\/fonts\.(googleapis|gstatic)\.com(\/|$)/.test(u);
 let refs = 0, imgs = 0, problems = [];
+// Both map values must carry the exact spot the site owner gave, pinned here once. Checked:
+//   MAP_EMBED: the whole address is a dropped pin as Google's "Share > Embed a map" writes it, centred on
+//     exactly these digits, and its label (base64 of text like 39°52'38.6"N 20°00'12.9"E) is within
+//     0.1 second (about 3 m) of them, because Google rounds the label.
+//   MAP_OPEN: the whole address, character for character.
+const MAP_LAT = '39.877381', MAP_LNG = '20.003572';
+const EMBED_RE = new RegExp(String.raw`^https://www\.google\.com/maps/embed\?pb=!1m17!1m12!1m3!1d\d+(?:\.\d+)?!2d${reEsc(MAP_LNG)}!3d${reEsc(MAP_LAT)}`
+  + String.raw`!2m3!1f0!2f0!3f0!3m2!1i\d+!2i\d+!4f\d+(?:\.\d+)?!3m2!1m1!2z([A-Za-z0-9]+)!5e\d!3m2!1s[\w-]+!2s[\w-]*!4v\d+!5m2!1s[\w-]+!2s[\w-]*$`);
+const LABEL_RE = /^(\d+)°([0-5]\d)'([0-5]\d\.\d)"N (\d+)°([0-5]\d)'([0-5]\d\.\d)"E$/;
+const near = (v, d, m, s) => Math.abs(v * 3600 - (d * 3600 + m * 60 + Number(s))) <= 0.1;
+const pin = LINKS.MAP_EMBED.match(EMBED_RE);
+if (!pin) problems.push(`map: tools/contact-links.js MAP_EMBED is not Google's "Embed a map" address for a dropped pin centred on ${MAP_LAT}, ${MAP_LNG}`);
+else {
+  const raw = Buffer.from(pin[1], 'base64');
+  const at = raw.toString('base64').replace(/=+$/, '') === pin[1] && raw.toString('utf8').match(LABEL_RE);   // re-encoded, so a stray character fails
+  if (!at || !near(MAP_LAT, ...at.slice(1, 4)) || !near(MAP_LNG, ...at.slice(4))) problems.push(`map: tools/contact-links.js MAP_EMBED pin label is damaged or more than 0.1 second off ${MAP_LAT}, ${MAP_LNG}`);
+}
+if (LINKS.MAP_OPEN !== `https://www.google.com/maps/search/?api=1&query=${MAP_LAT}%2C${MAP_LNG}`) problems.push(`map: tools/contact-links.js MAP_OPEN is not the Google Maps search link for ${MAP_LAT}, ${MAP_LNG}`);
 // VUSH logo file: read and hashed ONCE. A missing or unreadable file is one clear problem, not a crash.
 const sha = b => require('crypto').createHash('sha256').update(b).digest('hex');
 let logoSha = null;
