@@ -70,7 +70,7 @@ const FAITH_PDF = 'https://vush.al/wp-content/uploads/2020/08/Deklarata-e-Besimi
 const QIRIAZI = 'https://sq.wikipedia.org/wiki/Gjerasim_Qiriazi';
 const FAITH_ITEMS = [1, 2, 3, 4, 5, 6, 7];   // the 7 articles of the statement, quoted whole (option A)
 // Map and contact links (KJT-SI-004 edit 9): kept in ONE place, tools/contact-links.js (the checks read it too).
-// MAPS = the open-in-Google-Maps link for the real address; MAP_EMBED = Google's keyless embed, loaded only
+// MAPS = the open-in-Google-Maps link for the pin the site owner set; MAP_EMBED = Google's keyless embed, loaded only
 // after the visitor presses "Show map" (compliance ruling 1: nothing from Google before that click).
 const LINKS = require('./contact-links');
 const attrUrl = u => u.replace(/&/g, '&amp;').replace(/"/g, '&quot;');

@@ -57,7 +57,7 @@ The page has the concept ribbon, a header (church name only as the brand, langua
 |---|---|---|---|
 | 1 | Hero (`#ballina`) | Headline, Sunday 10:00, English-translation line, two buttons (Plan Your Visit jumps to `#oraret`; About Us jumps to `#historia`), bay photo | Real |
 | 2 | Worship times (`#oraret`) | Heading and the times card (Sunday, 10:00, Albanian usually with English translation). Nothing else | Real (Rob's facts) |
-| 3 | Address (`#adresa`) | Street, town, the red "Open in Google Maps" button, the map panel (drawn stand-in; "Show map" button and note load Google's map) | Real (Rob, edit 9). Map pin not yet confirmed by the church |
+| 3 | Address (`#adresa`) | Street, town, the red "Open in Google Maps" button, the map panel (drawn stand-in; "Show map" button and note load Google's map) | Real (Rob, edit 9). Map pin set by Rob (2027-01-01), not yet confirmed by the church |
 | 4 | Pastor (`#pastori`) | Name, title ("Pastor" in all 3 languages), three bio paragraphs, his photo | Real (Rob's text; photo from Rob, edit 19). The church still confirms it is happy with the photo (section 10, item 21) |
 | 5 | History (`#historia`) | Gibberish block + flag, shared-meal photo | Placeholder. **HIDDEN since 2026-12-10** (`showHistory` is `false`; not built) |
 | 6 | Statement of faith (`#besimi`) | Lead line naming VUSH as the source (no [verify] tag since 2026-12-10); one quote: "Ne besojmë në…" and VUSH's 7 articles, each under our own small topic label (Bible, God, Jesus Christ, Salvation, Holy Spirit, Church, Resurrection); English only: an "unofficial translation" note; a source line; a link to VUSH's PDF | Real (VUSH's own text). Not yet confirmed as the church's own |
@@ -113,12 +113,17 @@ Today the history block is the only placeholder, and it is hidden, so **0 placeh
 
 **Map (KJT-SI-004 edits 9 and 11; compliance ruling 1).** Rob: "Update the map to be a real Google Map so the end-user can zoom in and out". Then: "Leave the "SHOW MAP" button, since we want to warn people about tracking cookies and IP address. Still, remove the link "Open in GOogle Maps", because it is too busy. … Or just change "GET DIRECTIONS" to "OPEN IN GOOGLE MAPS"".
 - **Click-to-load.** On load the map panel shows the drawn stand-in, and nothing is requested from Google (fonts aside, see section 9, item 10). With JavaScript, a "Show map" button and a one-line note appear under it: "The map is provided by Google. Loading it lets Google receive your IP address and set cookies." (`map.notice`). Pressing the button swaps in Google's map, which visitors can zoom and move. It is not remembered: every page view starts with the stand-in. Without JavaScript the button and note stay hidden.
-- **The map** is Google's official "Share > Embed a map" iframe (`https://www.google.com/maps/embed?pb=…`): no API key, no account. Its address is kept in ONE place, `tools/contact-links.js` (`MAP_EMBED`), with the open link, the `tel:` and the `mailto:` link. To change it: in Google Maps, open the place, Share > Embed a map > Copy HTML, paste only the `src` value there, rebuild and run both checks.
+- **The map** is Google's official "Share > Embed a map" iframe (`https://www.google.com/maps/embed?pb=…`): no API key, no account. Its address is kept in ONE place, `tools/contact-links.js` (`MAP_EMBED`), with the open link, the `tel:` and the `mailto:` link. To move the pin: in Google Maps put a pin on the new spot, Share > Embed a map > Copy HTML, paste only the `src` value into `MAP_EMBED`, and put the same coordinates in `MAP_OPEN` and in linkcheck's pinned coordinates. Copy the digits exactly as they appear in the embed (latitude after `!3d`, longitude after `!2d`) into `MAP_OPEN` and into `MAP_LAT` / `MAP_LNG` in `tools/checks/linkcheck.js`. Then rebuild and run both checks.
 - **One button: "Open in Google Maps"** (red, key `map.open_link`), under the address in `#adresa`. It replaced "Get Directions" (`loc.btn_directions`, retired). It opens Google Maps in a new tab, works without JavaScript and before the map loads. There is no separate open link inside the map panel.
 - **Exactly two Google Maps links per page** since edit 14: this red button and the English Club address in `#klubi` (below). Both go to the same address (`MAP_OPEN`).
   ⚠ PARTLY SUPERSEDED 2027-01-01 by tools/build-site.js (the docs writer): "in `#klubi`". The English Club address is now in `#ngjarjet`. The count of two Google Maps links is unchanged.
 - **The loaded map iframe** has `loading="lazy"` and `referrerpolicy="strict-origin-when-cross-origin"` (compliance ruling, updated 2026-11-12; set in `site/assets/site.js`).
-- **Pin:** Google's own panel said the pin location is "not precise". The church confirms the pin before go-live (section 9, item 14).
+- **Pin (KJT-10; in the files, approved for release on 2027-01-01; the release is recorded separately after the deploy).** Rob, 2027-01-01: "I need update the map locations for Google maps. It is currently pointing to the wrong location." He gave the exact spot as a Google Maps link: a dropped pin (not a named listing) at 39.877381, 20.003572.
+  - `MAP_EMBED` is Google's own "Share > Embed a map" address for that pin (taken 2027-01-01), still keyless and click-to-load. The old one was Google's guess for the street address, about 41 m to the south-west.
+  - `MAP_OPEN` is `https://www.google.com/maps/search/?api=1&query=39.877381%2C20.003572`. The old one was a text search for the street address.
+  - The visible address text is unchanged. Inside the map only the pin shows; Google's small info card (street name, "Open in Maps") no longer appears. The red button still opens Google Maps.
+  - linkcheck fails unless the embed is a dropped pin written the way Google's Share panel writes it, its map centre and the open link carry exactly the pinned coordinates `MAP_LAT` / `MAP_LNG`, and its pin label is within 0.1 second (about 3 m) of them.
+  - The church has not yet confirmed the pin (section 9, item 14).
 
 **English Club address (KJT-SI-004 edit 14, 2026-11-12).** Rob: "For the English Club, add this below "Kisha Jeta Triumfale" "Rruga Musa Demi 1 Saranda, Albania". The address can be on one line, and a map pin so clicking it opens Maps in a new tab".
 - In `#klubi`, under the Place row: one line, `loc.address`, `loc.city` (the same keys as `#adresa`; Tosk "Rruga Musa Demi 1, Sarandë, Shqipëri", Gheg "…, Sarandë, Shqipni", English "Rruga Musa Demi 1, Saranda, Albania"), after a small map pin.
@@ -185,7 +190,7 @@ Keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.pr
 ## 4. Facts and example data
 
 - **Facts from Rob:** Sunday service at 10:00. English translation is usually available. The church's only web presence is its Facebook page. The pastor's bio (name, title, three paragraphs, supplied by Rob, 2026-11-12). The address, phone and email (edit 9). The FAQ answers (edit 12). The Prayer Group, Tuesday 17:00 (Rob, 2026-12-15).
-- **Example data:** none left in the text. The address, phone and email are real since edit 9 (section 3); the list of values and keys is `design/style-notes.md` section 9.1. Not yet confirmed: the exact position of Google's map pin. The drawn map stand-in is a drawing, not the real streets.
+- **Example data:** none left in the text. The address, phone and email are real since edit 9 (section 3); the list of values and keys is `design/style-notes.md` section 9.1. Not yet confirmed by the church: the map pin (Rob set it on 2027-01-01). The drawn map stand-in is a drawing, not the real streets.
 - **Rule:** no church fact beyond Rob's is invented. Unknown sections are gibberish slots with a visible flag (section 3). Wording still to be checked carried "[verify]" (VUSH membership line, Statement of Faith); the visible tag was removed 2026-12-10 (Rob: "Remove all [verify] tags") but both are still unconfirmed. The VUSH text is about VUSH (from its own site and two outside reports), not a fact about the church. The Statement of Faith is VUSH's text, not yet confirmed as the church's.
 - **No "social justice" wording (Rob, edit 7, 2026-11-12):** "Remove anything that remotely states "social justice"". Standing rule, every language: nothing may state or suggest it. Quoted material that has it is trimmed by dropping that line, never reworded. A sweep on 2026-11-12 found none on the live site or in the 10 held files, so nothing was removed.
 - **Denomination:** the pastor bio Rob supplied calls the church "ungjillore" (evangelical). That is the church's own text. No other section adds a denomination. (The earlier "the site names no denomination" line is partly out of date for that reason.)
@@ -268,7 +273,7 @@ Keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.pr
   11. **G-3 HTTPS on**, then add `Secure` to the language cookie (one line in `site/assets/site.js`). (The login password also travels readable over HTTP until then.)
   12. **G-4 Server log retention:** confirm the web box rotates and deletes its access logs on a set schedule (for example 14 to 30 days), and state that period on the privacy page.
   13. **G-5 The church approves the privacy page wording**; it is a promise in the church's name.
-  14. **The church confirms the map pin.** Google's embed panel called the pin location "not precise".
+  14. **The church confirms the map pin.** Open. Rob set the pin on 2027-01-01 (section 3); the church's own confirmation is still needed.
   15. **G-6 The pastor's written OK** (a text message is enough) to show his photo, name and bio, and he approves the bio wording. The OK covers the photo actually in use (since edit 19: the sea photo cropped from the church's baptism photo).
   16. **The pastor photo's photographer:** find out who took the photo in use and get their OK, or swap in a photo the church supplies. Since edit 19 the photo comes from the church's own Facebook baptism photo, so ask the church who took it.
   16a. **The woman being baptized:** the pastor crop never shows any part of her (no hand, arm or clothing). Next to the church's public baptism photo, even her hand shows who she is and that she was baptized. That is religious belief, which is special-category data under GDPR and Albania's Law 124/2024. A wider crop needs her written OK, through the church, first.
@@ -289,7 +294,7 @@ Keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.pr
 3. **Privacy line:** retired with the forms. Needed only if a form returns.
 4. **Streaming:** does the church stream services live? (No sermons section now; matters only if one returns.)
 5. **Denomination:** the pastor bio Rob supplied says "ungjillore" (evangelical). Does the church want anything more said? No other section adds a denomination.
-6. **Real contact data:** DONE 2026-11-12 (Rob, edit 9: address, phone, email; section 3). Still open: the church confirms Google's map pin (item 23).
+6. **Real contact data:** DONE 2026-11-12 (Rob, edit 9: address, phone, email; section 3). Still open: the church confirms the map pin (item 23).
 7. **Ministries:** retired section. Only needed if the church wants one back.
 8. **Leaders:** retired section; the pastor now has his own section. Other names only if the church wants them shown.
 9. **History:** the church's own text (replaces the gibberish in `#historia`).
@@ -310,6 +315,6 @@ Keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.pr
     Retired (edit 15): the question "including the other man's hand on the pastor's shoulder" (graduation photo).
     ⚠ PARTLY SUPERSEDED 2026-11-29 by CLAUDE.md "Pastor photo (edit 19)" (the docs writer): the edit-15 graduation photo and its "hand on the shoulder" question, in the line above.
 22. **Lausanne Covenant:** VUSH's 2019 statute (preamble and Article 8) requires members to accept the 1974 Lausanne Covenant (VERIFIED 2026-11-12). Nothing from it is on the site. If anyone proposes quoting it, its section 5 (social responsibility) falls under the "no social justice" rule (section 4).
-23. **Map pin:** Google's embed calls the pin for Rruga Musa Demi 1 "not precise". Does it sit on the church? (Go-live item 14.)
+23. **Map pin:** Rob set it on 2027-01-01 at 39.877381, 20.003572. Does the church agree it sits on the church? (Go-live item 14.)
 24. **Privacy page:** the church approves its wording (section 9, items 9 and 13). How long the web server keeps its logs is confirmed by whoever runs the web box (item 12). This is separate from item 3 (the old form privacy line).
 25. **Prayer Group:** Where does the Prayer Group meet? Until Rob or the church says, the tile shows name, day and time only.
