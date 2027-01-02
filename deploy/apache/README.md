@@ -100,6 +100,8 @@ Rob: "when we deploy the site, make sure to clear the cache for apache/ngix, so 
 
 State as of 2026-12-10 (checked on the box): Apache's cache modules are loaded but not enabled (no `CacheEnable`, no `CacheRoot`, `/var/cache/httpd` empty); no nginx; no Varnish; no CDN. Nothing caches this site on the server today.
 
+Deploy record, 2027-01-02 11:29 UTC (release `releases/20270102T112937Z`, KJT-13 and KJT-14, merge commit 41b2775; rollback target `releases/20270101T144106Z`): cache check run after the deploy. Nothing caches the site (no Apache cache, no nginx, no Varnish, no CDN), so there was nothing to clear. HTML, CSS and JS answer with `no-cache` and an `ETag`. The new `/sitemap.xml` answers 200 as `text/xml`, with an `ETag` and no `Cache-Control`.
+
 Deploy record, 2027-01-01 14:41 UTC (release `releases/20270101T144106Z`): cache check run after the deploy. Nothing caches the site (no Apache cache, no nginx, no Varnish, no CDN), so there was nothing to clear. HTML, CSS and JS answer with `no-cache` and an `ETag`.
 
 Deploy record, 2027-01-01 12:35 UTC (release `releases/20270101T123518Z`): cache check run after the deploy. Nothing caches the site (no Apache cache, no nginx, no Varnish, no CDN), so there was nothing to clear. HTML, CSS and JS answer with `no-cache` and an `ETag`.

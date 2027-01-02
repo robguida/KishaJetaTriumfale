@@ -886,6 +886,7 @@ Files are in `design/`. Do not edit the image files; all cropping is done with C
 **Placement suggestion (history, 7-page build):** hero = photo 1 (Sarandë); welcome = photo 2 (beach group); About / Our Story = photo 4 (shared table) or photo 3 (baptism); Children card = photo 5; Ministries or Events tile = photo 6.
 
 Launch note only, not for this concept: before the real site goes public, the church should confirm it may show the children's faces (photos 2, 5, 6).
+⚠ PARTLY SUPERSEDED 2027-01-02 by CLAUDE.md "Pastor's approval" (the docs writer): the launch note above. Closed per Rob. These photos are still not used or uploaded.
 
 ### 18.7 VUSH membership line
 
@@ -1579,6 +1580,7 @@ Rob (edit 3): "For "Statement of Faith" look through the VUSH site and see if yo
 4. **English is unofficial.** It is the linguist's literal translation, not WEA's wording. The note (`faith.translation_note`, English file only) says so; the IP ruling set its wording.
 5. **The lead names VUSH, never "our faith".** [verify] stays until the pastor confirms the church holds this statement. Then the linguist puts this in Albanian: "Our church holds the Statement of Faith of the Evangelical Brotherhood of Albania (VUSH)." Never "approved by VUSH".
    ⚠ PARTLY SUPERSEDED 2026-12-10 by design/copy-deck.md section 21.13 (the docs writer): "[verify] stays until the pastor confirms". Rob had every [verify] tag removed, so the tag is gone. The church has still not confirmed it holds this statement (go-live items 2, 5 and 6 stand).
+   ⚠ PARTLY SUPERSEDED 2027-01-02 by CLAUDE.md "Pastor's approval" (the docs writer): "The church has still not confirmed it holds this statement". Closed per Rob. VUSH's part of items 2 and 5 is still open. The lead is unchanged.
 6. **Topic labels 5 to 7 are new** (Fryma e Shenjtë, Kisha, Ringjallja). Labels 1 to 4 are the old headings (18.5.2), reused.
 7. **No "social justice" wording** (Rob, edit 7: "Remove anything that remotely states "social justice""). This applies to every key in every language. VUSH's statement has none. If quoted material ever has it, drop that line; never reword it.
 
@@ -1649,6 +1651,7 @@ Live is still the morning release (ribbon, old FAQ, [verify] tags, the Albanian 
 | pv.faq.a4 | ⚠ OLD ("waiting for Rob's OK on the English"). Now: Patjetër! Qoftë nëse po njiheni me besimin për herë të parë, qoftë nëse thjesht po e vizitoni Sarandën, do të gëzohemi shumë t'ju mirëpresim. | ⚠ OLD (same). Now: Patjetër! Qoftë nëse po njiheni me besimin për herë të parë, qoftë nëse thjesht po e vizitoni Sarandën, kemi me u gëzue shumë me ju mirëpritë. | Absolutely! Whether you are exploring faith for the first time or just visiting Saranda, we would love to welcome you. |
 
 1. **[verify] tags: all removed (item 1).** The faith intro and the VUSH membership line show no tag on any page. Rob: "Remove all [verify] tags". ⚠ **Only the visible tag is gone. The VUSH membership is still not verified, and the church has not confirmed it holds VUSH's statement.** Go-live items 2, 5 and 6 (`design/site-spec.md` section 9, project `CLAUDE.md`) still stand. The line `about.vush` now shows plain, as a claim, until someone confirms it or removes it. The checks now FAIL if `[verify]` or a `class="mark"` element is on any page. The tagline and privacy rows in older sections that mention [verify] are history (those keys are not on the live pages).
+   ⚠ PARTLY SUPERSEDED 2027-01-02 by CLAUDE.md "Pastor's approval" (the docs writer): "the church has not confirmed it holds VUSH's statement", item 6, and the pastor's half of items 2 and 5. Closed per Rob. VUSH has still not confirmed the membership.
 2. **English page: church name and town (item 2).** This is the team's reading of Rob's words: on the English page the name is "Triumphant Life Church" and the town is "Saranda", everywhere it shows (header, eyebrow, subline, title, description, footer, English Club, map title, photo caption and alt text, pastor bio). The build uses `brand.name` and `brand.city` for the header and footer; a language without those keys keeps the Albanian name and town, as before (Tosk and Gheg files untouched).
 3. **The Albanian name shows once on the English page,** as the first line of the address block in `#adresa` (key `loc.sign_name`, `lang="sq"`), because that is what is written on the church sign. The checks fail if it shows more than once, or if "Sarandë" shows in the page text. The Google Maps link address still has Sarandë inside it (the link only, never shown).
    ⚠ PARTLY SUPERSEDED 2027-01-01 by tools/contact-links.js (the docs writer): "The Google Maps link address still has Sarandë inside it". The link now carries the pin's coordinates.
@@ -1665,6 +1668,7 @@ Rob, 2026-12-15: "We want to add another recurring event, like we have for Engli
 
 Rob, 2027-01-01: "Yes, finish, merge and deploy Events." Live since 2027-01-01 12:35:23 UTC, release `releases/20270101T123518Z`. The Albanian words were chosen by the Albanian linguist. Copied from the 3 live strings files.
 ⚠ PARTLY SUPERSEDED 2027-01-01 by deploy/apache/README.md (the docs writer): "release `releases/20270101T123518Z`" is the release Events first went live in. The current release is `releases/20270101T144106Z`.
+⚠ PARTLY SUPERSEDED 2027-01-02 by deploy/apache/README.md (the docs writer): the current release in the mark above. It is now `releases/20270102T112937Z`.
 
 | Key | Tosk | Gheg | English |
 |---|---|---|---|
@@ -1680,5 +1684,6 @@ Rob, 2027-01-01: "Yes, finish, merge and deploy Events." Live since 2027-01-01 1
 1. **Section:** `#ngjarjet` replaces `#klubi`. The old anchor is dropped, with no redirect. The jump entry keeps the key `jump.club`.
 2. **Order:** heading `events.heading` (in the standard `sec-head` wrapper), then two tiles in day order: the Prayer Group, then the English Club. Both use the labels `service.label_day` and `service.label_time`.
 3. **Prayer Group:** name, day, time and place. Rob, 2027-01-01, asked "Where does the Prayer Group meet?": "at the church". The place row reuses `club.label_place` and `club.place` (no new strings). No description, no street address, no link. KJT-13: in the files on branch `KJT-13-prayer-group-place`, NOT live yet; the live page still shows name, day and time only.
+   ⚠ PARTLY SUPERSEDED 2027-01-02 by deploy/apache/README.md (the docs writer): "NOT live yet" and the rest of that sentence. Live since 2027-01-02 11:29:43 UTC.
 4. **English Club:** text, day, time, place and address are unchanged. `club.heading` is now an `h3`.
 5. **Held languages:** the 10 held files do not have `events.prayer.*`, `jump.club` or `club.label_place`. Their `events.heading` is the old one from the retired events page ("Upcoming events"). All of these need new text before publishing. Each also needs a matching `EVENTS` entry in `tools/checks/linkcheck.js`, which fails any published language without one. The build checks keys for published languages only. Since KJT-13 the Prayer Group tile also shows `club.place`, and the `EVENTS` entry needs `prayerPlace`.
