@@ -17,6 +17,10 @@
 // Remembered language: <html data-lang-codes / data-lang-redirect>, used by site/assets/site.js, which is
 // the first thing in <head> (before the stylesheets) so a redirect does not wait for any CSS.
 //
+// Search engines: each page's <head> has its canonical address and (where Google supports the language
+// code) the hreflang alternates; site/sitemap.xml lists the published versions' pages (KJT-14).
+// The public address is SITE_URL below.
+//
 // Adding a language: one new strings file + one entry in languages.json, then rebuild.
 //
 // How to run (from the repo root, Node 18 or newer, no packages needed):
@@ -63,6 +67,14 @@ if (OUT !== SITE_DIR && !looksLikeBuildRoot(OUT)) {
   process.exit(1);
 }
 
+// The public address of the site, in this one place: canonical and hreflang tags and sitemap.xml.
+// A page's address is its folder form (never index.html).
+const SITE_URL = 'https://jeta.church/';
+const pageUrl = v => SITE_URL + (v.dir ? v.dir + '/' : '');
+// Google reads only ISO 639-1 codes (plus script and region) in hreflang. A private-use tag ("-x-",
+// e.g. sq-x-geg) is not one, and a page must list itself in its own set, so such a page gets no
+// alternates and is listed in none. It keeps its canonical and its sitemap.xml entry.
+const googleCode = code => !/-x-/i.test(code);
 const FB = 'https://www.facebook.com/profile.php?id=100082502967281';
 // VUSH's own Statement of Faith (one-page PDF on vush.al). Linked, never re-hosted (IP ruling 2, 3.A.6).
 const FAITH_PDF = 'https://vush.al/wp-content/uploads/2020/08/Deklarata-e-Besimit-te-VUSH.pdf';
@@ -136,7 +148,7 @@ const RETIRED = ['rreth-nesh.html', 'sherbesat.html', 'predikimet.html', 'ngjarj
 
 // Missing keys (any version) are collected here, never thrown mid-build; see the end of the file.
 const MISSING = [];
-const RENDERED = [];            // { dir, file, html }: nothing is written until every page rendered cleanly
+const RENDERED = [];            // { dir, file, html }: the pages and sitemap.xml; nothing is written until every page rendered cleanly
 function lookup(code, k) {
   const T = STRINGS[code];
   if (typeof T[k] === 'string') return T[k];
@@ -618,9 +630,12 @@ ${[1, 2, 3, 4].map(i => `            <details>
       </div>`)}`;
 
   // ---------- page shell ----------
-  // One alternate per version, plus x-default -> the root (default) page (copy deck 19.1.3.d).
-  const alternates = VERSIONS.map(v => `<link rel="alternate" hreflang="${v.code}" href="${hrefFor(v)}">`)
-    .concat(`<link rel="alternate" hreflang="x-default" href="${hrefFor(DEFAULT)}">`).join('\n');
+  // The page's canonical address, then one alternate per version with a Google-supported code plus
+  // x-default -> the root (default) page (copy deck 19.1.3.d). All absolute. See googleCode above.
+  const alternate = (code, v) => `<link rel="alternate" hreflang="${code}" href="${pageUrl(v)}">`;
+  const headLinks = [`<link rel="canonical" href="${pageUrl(version)}">`]
+    .concat(googleCode(lang) ? VERSIONS.filter(v => googleCode(v.code)).map(v => alternate(v.code, v))
+      .concat(alternate('x-default', DEFAULT)) : []).join('\n');
   // Remembered language (KJT-SI-004 edit 10, compliance ruling 2). Fixed tables written by the build
   // from the PUBLISHED versions only (held languages can never appear), read by site.js:
   //   data-lang-codes     every page: the codes a dropdown pick may store (the stored value comes
@@ -638,7 +653,7 @@ ${[1, 2, 3, 4].map(i => `            <details>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${a(PAGE.title)}</title>
 <meta name="description" content="${a(PAGE.meta)}">
-${alternates}
+${headLinks}
 <script src="${assets}site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -676,8 +691,15 @@ if (MISSING.length) {
   for (const [file, x] of byFile) console.error(`  tools/strings/${file} (${x.lang}): ${[...x.keys].join(', ')}`);
   process.exit(1);
 }
+// sitemap.xml: one <url> per published version, in languages.json order. No lastmod/changefreq/priority.
+RENDERED.push({ dir: OUT, file: 'sitemap.xml', html: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${VERSIONS.map(v => `  <url><loc>${pageUrl(v)}</loc></url>`).join('\n')}
+</urlset>
+` });
+
 // Write phase. Loop rule: every file gets its own try/catch and the loop carries on.
-// Atomic swap: each page is written to <name>.tmp first; the renames happen only if EVERY temp write
+// Atomic swap: each file is written to <name>.tmp first; the renames happen only if EVERY temp write
 // succeeded, so a failed run leaves the old site whole (temp files are removed).
 const FAILED = [];
 const TEMPS = [];
@@ -702,7 +724,7 @@ if (!FAILED.length) {
 for (const t of TEMPS) { if (!t.done) { try { fs.rmSync(t.tmp, { force: true }); } catch (_) { /* ignore */ } } }
 if (FAILED.length) {
   const swapped = TEMPS.filter(t => t.done).length;
-  console.error(`BUILD FAILED: ${FAILED.length} of ${RENDERED.length} page(s) could not be written. ${swapped === 0 ? 'Nothing was swapped in.' : `${swapped} of ${TEMPS.length} page(s) WERE already swapped in (site is now mixed old/new); fix the listed pages and rebuild.`}`);
+  console.error(`BUILD FAILED: ${FAILED.length} of ${RENDERED.length} file(s) could not be written. ${swapped === 0 ? 'Nothing was swapped in.' : `${swapped} of ${TEMPS.length} file(s) WERE already swapped in (site is now mixed old/new); fix the listed files and rebuild.`}`);
   for (const f of FAILED) console.error(`  ${f.target}: ${f.error}`);
   process.exit(1);
 }
@@ -738,7 +760,7 @@ for (const v of VERSIONS) {
 }
 if (STALE.length) console.log(`removed ${STALE.length} retired page(s): ${STALE.join(', ')}`);
 
-const WRITTEN = TEMPS.filter(t => t.done).length;
-console.log(`built ${WRITTEN} pages (1 page x ${VERSIONS.length} versions: ${VERSIONS.map(v => (v.dir || 'root') + '=' + v.code).join(', ')}) into`, OUT);
+const WRITTEN = TEMPS.filter(t => t.done && t.target.endsWith('.html')).length;
+console.log(`built ${WRITTEN} pages (1 page x ${VERSIONS.length} versions: ${VERSIONS.map(v => (v.dir || 'root') + '=' + v.code).join(', ')}) and sitemap.xml into`, OUT);
 console.log('strings: every key the page uses is present in every published strings file.');
 if (staleFails || dirFails) { console.error(`BUILD INCOMPLETE: ${staleFails} retired page(s) and ${dirFails} unpublished folder(s) could not be removed (see above).`); process.exit(1); }

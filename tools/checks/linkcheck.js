@@ -4,6 +4,7 @@
 // cover its sections, the "on this page" jump menu, the placeholder-text blocks, the pastor photo
 // (one local file, no metadata), the two Google Maps links, and fail if any retired inner page (or any
 // other stray .html) is left behind.
+// KJT-14: also sitemap.xml and each page's canonical / hreflang tags; https://jeta.church is pinned here.
 // The language versions come only from tools/strings/languages.json (via tools/languages.js).
 // Run from the repo root:  node tools/checks/linkcheck.js [siteDir]   (default: site/)
 // Exit code: 0 = no problems, 1 = at least one problem (so scripts and CI can rely on it).
@@ -35,8 +36,8 @@ const QIRIAZI = 'https://sq.wikipedia.org/wiki/Gjerasim_Qiriazi';
 const LOGO_SHA = '8f3c175b5de0dac7eba3589725f9169e571cfcb388934157e7412d878031e52b';   // the untouched official file
 const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const IMGDIR = path.join(SITE, 'assets', 'img');
-const files = [];
-(function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.html')) files.push(p); } })(SITE);
+const files = [], allFiles = [];
+(function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else { allFiles.push(p); if (p.endsWith('.html')) files.push(p); } } })(SITE);
 // Map and contact links (KJT-SI-004 edit 9): the one source is tools/contact-links.js. In the HTML,
 // "&" is written "&amp;". Only these exact Google addresses are allowed (never google.com as a whole).
 const LINKS = require('../contact-links');
@@ -109,12 +110,34 @@ for (const a of ['style.css', 'site.js']) {
   try { t = fs.readFileSync(path.join(SITE, 'assets', a), 'utf8'); } catch (_) { continue; }
   if (/vush-logo\.[a-z]+/i.test(t) || /url\([^)]*vush/i.test(t)) problems.push(`assets/${a}: references the VUSH logo file (allowed only as the one <img> in #vush)`);
 }
+// ---------- Search engines (KJT-14): the public address is pinned HERE, not read from the build ----------
+const SITE_URL = 'https://jeta.church/';
+const pageUrl = v => SITE_URL + (v.dir ? v.dir + '/' : '');
+// Google does not support private-use ("-x-") codes in hreflang: such a page has no alternates and is listed in none.
+const googleCode = code => !/-x-/i.test(code);
+// The exact head tags a version's page must carry: its canonical first, then the alternates.
+const headLinks = v => [`<link rel="canonical" href="${pageUrl(v)}">`].concat(!googleCode(v.code) ? [] :
+  VERSIONS.filter(w => googleCode(w.code)).map(w => `<link rel="alternate" hreflang="${w.code}" href="${pageUrl(w)}">`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${pageUrl(DEFAULT)}">`));
+// sitemap.xml: exactly the published versions' addresses (line endings aside: git may check out CRLF).
+const SITEMAP = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + VERSIONS.map(v => `  <url><loc>${pageUrl(v)}</loc></url>\n`).join('') + '</urlset>\n';
+try {
+  if (fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8').replace(/\r\n/g, '\n') !== SITEMAP) problems.push(`sitemap.xml: not exactly the expected file (${VERSIONS.map(pageUrl).join(' ')} and nothing else)`);
+} catch (e) { problems.push(`sitemap.xml: missing (${e.code || e.message})`); }
+for (const f of allFiles) if (/\.xml$/i.test(f) && f !== path.join(SITE, 'sitemap.xml')) problems.push(`${path.relative(SITE, f)}: stray .xml (only sitemap.xml at the site root)`);
 const ids = {};
 for (const f of files) { const s = fs.readFileSync(f, 'utf8'); ids[f] = new Set([...s.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])); }
 for (const f of files) {
   const s = fs.readFileSync(f, 'utf8');
   const rel = path.relative(SITE, f);
-  for (const m of s.matchAll(/\s(href|src)="([^"]*)"/g)) {
+  // The page's own canonical / alternate tags are the ONLY place a https://jeta.church address is allowed:
+  // each expected tag is set aside once, from the head; any other such address fails below.
+  const own = VERSIONS.find(v => path.join(SITE, v.dir, 'index.html') === f);
+  const headEnd = s.indexOf('</head>');
+  let head = s.slice(0, headEnd);
+  for (const tag of own ? headLinks(own) : []) head = head.replace(tag, '');
+  for (const m of (head + s.slice(headEnd)).matchAll(/\s(href|src)="([^"]*)"/g)) {
     refs++;
     const v = m[2];
     if (v.startsWith('/')) { problems.push(`${rel}: leading slash ${v}`); continue; }
@@ -226,17 +249,15 @@ for (const v of VERSIONS) {
         if (!target || !/^[a-z0-9-]+\/index\.html$/.test(target) || !fs.existsSync(path.join(SITE, target))) problems.push(`${rel}: redirect target "${target}" is not an existing folder/index.html`);
       }
     } else if (redir !== null) problems.push(`${rel}: data-lang-redirect on a page that is not the default (only the root page may redirect)`);
-    // head: one alternate per version + x-default (the root page), relative, pointing at the same page
+    // head: exactly one canonical (the page's own address) and exactly the expected hreflang alternates
+    // (none on a "-x-" version). Every <link> anywhere on the page that is either one is counted.
     const head = s.slice(0, s.indexOf('</head>'));
-    const alts = [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]);
-    const wantAlts = VERSIONS.map(w => [w.code, expect(w)]).concat([['x-default', expect(DEFAULT)]]);
-    if (alts.length !== wantAlts.length) problems.push(`${rel}: ${alts.length} hreflang alternates, expected ${wantAlts.length}`);
-    for (const [code, target] of wantAlts) {
-      const got = alts.find(x => x[0] === code);
-      if (!got) { problems.push(`${rel}: no hreflang="${code}" alternate`); continue; }
-      if (/^(\/|https?:)/.test(got[1])) problems.push(`${rel}: alternate ${code} not relative: ${got[1]}`);
-      if (resolve(got[1]) !== target) problems.push(`${rel}: alternate ${code} -> ${got[1]} (expected ${path.relative(SITE, target)})`);
-    }
+    const linkTags = [...s.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]);
+    const canon = linkTags.filter(t => /\brel\s*=\s*["']?canonical\b/i.test(t));
+    const alts = linkTags.filter(t => /\bhreflang\s*=|\brel\s*=\s*["']?alternate\b/i.test(t));
+    const [wantCanon, ...wantAlts] = headLinks(v);
+    if (canon.length !== 1 || canon[0] !== wantCanon || !head.includes(wantCanon)) problems.push(`${rel}: canonical must be exactly one ${wantCanon} in <head>, found ${canon.join(' ') || 'none'}`);
+    if ([...alts].sort().join('\n') !== [...wantAlts].sort().join('\n') || wantAlts.some(t => !head.includes(t))) problems.push(`${rel}: hreflang alternates in <head> must be exactly ${wantAlts.join(' ') || 'none (Google does not support this code)'}; found ${alts.join(' ') || 'none'}`);
     // language dropdown: exactly one <details data-lang-menu>, no leftovers of the old switcher
     const boxes = s.match(/<details class="lang" data-lang-menu>[\s\S]*?<\/details>/g) || [];
     if (boxes.length !== 1) problems.push(`${rel}: ${boxes.length} language dropdowns, expected 1`);
