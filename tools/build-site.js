@@ -12,8 +12,9 @@
 // menu jumps to them (SECTIONS below). Where the church has not given text yet, the body is
 // lorem ipsum with a small visible flag (function placeholder): never a made-up fact.
 //
-// Address section map: click-to-load (function mapPanel; links in tools/contact-links.js). Two links open
-// Google Maps (MAP_OPEN): the "Open in Google Maps" button in #adresa and the English Club address in #ngjarjet.
+// Address section map: click-to-load (function mapPanel; links in tools/contact-links.js). Three links open
+// Google Maps (MAP_OPEN): the "Open in Google Maps" button in #adresa and the address in each of the two
+// #ngjarjet tiles (Prayer Group, English Club).
 // Remembered language: <html data-lang-codes / data-lang-redirect>, used by site/assets/site.js, which is
 // the first thing in <head> (before the stylesheets) so a redirect does not wait for any CSS.
 //
@@ -228,7 +229,7 @@ function build(version) {
   const PASTOR = { file: 'pastor-elmas-shehu.jpg', w: 432, h: 540 };
   const pastorImg = () => `<img src="${assets}img/${PASTOR.file}" alt="${a('pastor.photo.alt')}" width="${PASTOR.w}" height="${PASTOR.h}" loading="lazy" decoding="async">`;
 
-  // English Club address (Rob, KJT-SI-004 edit 14): one line under the place, loc.address + ", " +
+  // Event tile address (Rob, KJT-SI-004 edit 14: English Club; KJT-17: Prayer Group too): one line under the place, loc.address + ", " +
   // loc.city (the same keys as #adresa), with a small map pin. Pin + address are ONE link to MAP_OPEN in a
   // new tab (extLink). Its accessible name is the visible address (+ the hidden new-tab note); the pin is
   // aria-hidden and there is no aria-label (WCAG 2.5.3). Inline SVG in currentColor: works in light and dark.
@@ -579,7 +580,7 @@ ${vushText}
             <dl>
               <div><dt>${h('service.label_day')}</dt><dd>${h('events.prayer.day')}</dd></div>
               <div><dt>${h('service.label_time')}</dt><dd>${h('events.prayer.time')}</dd></div>
-              <div class="wide"><dt>${h('club.label_place')}</dt><dd>${h('club.place')}</dd></div>
+              <div class="wide"><dt>${h('club.label_place')}</dt><dd>${h('club.place')}</dd><dd class="club-addr">${clubAddr()}</dd></div>
             </dl>
           </div>
           <div class="times">

@@ -41,8 +41,8 @@
 // width, no request may go to any Google address except fonts.googleapis.com / fonts.gstatic.com
 // (row field google=). Then a map pass (pref-light, 360 and 1280, every page): before the click there
 // is no iframe, the "Show map" button, the note and the open link are visible, and the page has exactly
-// TWO Google Maps links (the "Open in Google Maps" button in #adresa and the English Club address in
-// #ngjarjet: new tab, accessible name = the visible address + the new-tab note, >= 44px tall); after the
+// THREE Google Maps links (the "Open in Google Maps" button in #adresa and the address in each #ngjarjet
+// tile, Prayer Group and English Club: new tab, accessible name = the visible address + the new-tab note, >= 44px tall); after the
 // click the iframe is there with exactly the embed link from tools/contact-links.js, its title
 // (map.title), loading="lazy", referrerpolicy="strict-origin-when-cross-origin", no sideways scroll,
 // focus on the map.
@@ -501,9 +501,9 @@ const LOGO_JS = `() => {
           const btn = p.querySelector('[data-map-show]'), note = p.querySelector('[data-map-note]'), dir = document.querySelector('#adresa a[data-directions]');
           const vis = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
           return { iframes: document.querySelectorAll('iframe').length, btn: vis(btn), btnText: btn ? btn.textContent.trim() : '', note: vis(note), noteText: note ? note.textContent.trim() : '',
-            dir: vis(dir), dirHref: dir ? dir.href : '', dirTarget: dir ? dir.getAttribute('target') : null, dirRel: dir ? (dir.getAttribute('rel') || '') : '', dirText: dir ? [...dir.childNodes].filter(n => !(n.nodeType === 1 && n.classList.contains('vh'))).map(n => n.textContent).join('').trim() : '', dirNote: dir ? ((dir.querySelector('.vh') || {}).textContent || '') : '', extBad: [...document.querySelectorAll('a[href]')].filter(a => { const ext = /^https?:/i.test(a.getAttribute('href')), rel = (a.getAttribute('rel') || '').split(' '); return ext ? (a.getAttribute('target') !== '_blank' || !rel.includes('noopener') || !rel.includes('noreferrer') || !a.querySelector(':scope > .vh:last-child')) : a.hasAttribute('target'); }).map(a => a.getAttribute('href').slice(0, 40)), mapLinks: document.querySelectorAll('a[href*="google.com/maps"], a.map-open').length, club: (() => { const c = document.querySelector('#ngjarjet a[data-club-map]'); if (!c) return null; const b = c.getBoundingClientRect(), pin = c.querySelector('svg');
+            dir: vis(dir), dirHref: dir ? dir.href : '', dirTarget: dir ? dir.getAttribute('target') : null, dirRel: dir ? (dir.getAttribute('rel') || '') : '', dirText: dir ? [...dir.childNodes].filter(n => !(n.nodeType === 1 && n.classList.contains('vh'))).map(n => n.textContent).join('').trim() : '', dirNote: dir ? ((dir.querySelector('.vh') || {}).textContent || '') : '', extBad: [...document.querySelectorAll('a[href]')].filter(a => { const ext = /^https?:/i.test(a.getAttribute('href')), rel = (a.getAttribute('rel') || '').split(' '); return ext ? (a.getAttribute('target') !== '_blank' || !rel.includes('noopener') || !rel.includes('noreferrer') || !a.querySelector(':scope > .vh:last-child')) : a.hasAttribute('target'); }).map(a => a.getAttribute('href').slice(0, 40)), mapLinks: document.querySelectorAll('a[href*="google.com/maps"], a.map-open').length, addr: [...document.querySelectorAll('#ngjarjet .times')].map(t => { const c = t.querySelector('a[data-club-map]'); if (!c) return null; const b = c.getBoundingClientRect(), pin = c.querySelector('svg');
             return { vis: vis(c), href: c.href, target: c.getAttribute('target'), rel: c.getAttribute('rel') || '', ariaLabel: c.getAttribute('aria-label'), w: Math.round(b.width), h: Math.round(b.height), pinHidden: !!pin && pin.getAttribute('aria-hidden') === 'true',
-              text: [...c.childNodes].filter(n => !(n.nodeType === 1 && n.classList.contains('vh'))).map(n => n.textContent).join('').replace(/\\s+/g, ' ').trim(), note: (c.querySelector('.vh') || {}).textContent || '' }; })(), noteBesideBtn: (() => { const a = btn && btn.getBoundingClientRect(), b = note && note.getBoundingClientRect(); return !!(a && b && a.height && b.height && Math.abs(b.top - a.bottom) < 40 && b.left < a.right + 400); })(), standin: !!p.querySelector('.map-frame > .map-standin') };
+              text: [...c.childNodes].filter(n => !(n.nodeType === 1 && n.classList.contains('vh'))).map(n => n.textContent).join('').replace(/\\s+/g, ' ').trim(), note: (c.querySelector('.vh') || {}).textContent || '' }; }), noteBesideBtn: (() => { const a = btn && btn.getBoundingClientRect(), b = note && note.getBoundingClientRect(); return !!(a && b && a.height && b.height && Math.abs(b.top - a.bottom) < 40 && b.left < a.right + 400); })(), standin: !!p.querySelector('.map-frame > .map-standin') };
         })()`);
         if (before.err) { row(`map ${w} ${f}`, before.err); continue; }
         const gBefore = googleHits(netLog);
@@ -513,19 +513,20 @@ const LOGO_JS = `() => {
         if (!before.btn || before.btnText !== T['map.show_btn']) bad.push('show-button(' + before.btn + ' "' + before.btnText + '")');
         if (!before.note || before.noteText !== T['map.notice']) bad.push('note(' + before.note + ')');
         if (!before.dir || before.dirHref !== LINKS.MAP_OPEN || before.dirTarget !== '_blank' || !/noopener/.test(before.dirRel) || !/noreferrer/.test(before.dirRel) || before.dirText !== T['map.open_link'] || before.dirNote.trim() !== T['a11y.new_tab']) bad.push('directions-link(' + before.dirText + '|' + before.dirHref + ' target=' + before.dirTarget + ' rel=' + before.dirRel + ')');
-        // exactly two Google Maps links: the button above and the club address (edit 14)
-        if (before.mapLinks !== 2) bad.push('map-links=' + before.mapLinks + ' (expected 2)');
-        const cl = before.club, wantAddr = T['loc.address'] + ', ' + T['loc.city'];
-        if (!cl) bad.push('no-club-address-link');
-        else {
-          if (!cl.vis || cl.href !== LINKS.MAP_OPEN || cl.target !== '_blank' || !/noopener/.test(cl.rel) || !/noreferrer/.test(cl.rel) || cl.text !== wantAddr || cl.note.trim() !== T['a11y.new_tab'] || cl.ariaLabel) bad.push('club-address-link(' + cl.text + '|' + cl.href + ' target=' + cl.target + ' rel=' + cl.rel + ' aria-label=' + cl.ariaLabel + ')');
-          if (cl.h < 43.5 || cl.w < 43.5) bad.push('club-address-link-size=' + cl.w + 'x' + cl.h);
-          if (!cl.pinHidden) bad.push('club-pin-not-aria-hidden');
+        // exactly three Google Maps links: the button above and one address per event tile (edit 14, KJT-17)
+        if (before.mapLinks !== 3) bad.push('map-links=' + before.mapLinks + ' (expected 3)');
+        const wantAddr = T['loc.address'] + ', ' + T['loc.city'];
+        for (const [i, who] of ['prayer', 'club'].entries()) {   // tile order: Prayer Group, English Club
+          const cl = before.addr[i];
+          if (!cl) { bad.push('no-' + who + '-address-link'); continue; }
+          if (!cl.vis || cl.href !== LINKS.MAP_OPEN || cl.target !== '_blank' || !/noopener/.test(cl.rel) || !/noreferrer/.test(cl.rel) || cl.text !== wantAddr || cl.note.trim() !== T['a11y.new_tab'] || cl.ariaLabel) bad.push(who + '-address-link(' + cl.text + '|' + cl.href + ' target=' + cl.target + ' rel=' + cl.rel + ' aria-label=' + cl.ariaLabel + ')');
+          if (cl.h < 43.5 || cl.w < 43.5) bad.push(who + '-address-link-size=' + cl.w + 'x' + cl.h);
+          if (!cl.pinHidden) bad.push(who + '-pin-not-aria-hidden');
           // accessible name (browser's accessibility tree) = the visible address + the new-tab note (WCAG 2.5.3)
-          const nm = ((await axName('#ngjarjet a[data-club-map]')) || '').replace(/\s+/g, ' ').trim();
-          if (nm !== (wantAddr + ' ' + T['a11y.new_tab']).replace(/\s+/g, ' ').trim()) bad.push('club-link-name="' + nm + '"');
+          const nm = ((await axName('#ngjarjet .times:nth-child(' + (i + 1) + ') a[data-club-map]')) || '').replace(/\s+/g, ' ').trim();
+          if (nm !== (wantAddr + ' ' + T['a11y.new_tab']).replace(/\s+/g, ' ').trim()) bad.push(who + '-link-name="' + nm + '"');
         }
-        // Events (KJT-6), as rendered: h2, jump-menu entry, Prayer Group (name, day, time, place, no link) before
+        // Events (KJT-6), as rendered: h2, jump-menu entry, Prayer Group (name, day, time, place, address link) before
         // the English Club (with its place label and address link); no #klubi left.
         const ev = await evalv(`(() => {
           const t = el => el ? el.textContent.replace(/\\s+/g, ' ').trim() : '';
@@ -545,8 +546,10 @@ const LOGO_JS = `() => {
             const norm = x => x.replace(/\s+/g, ' ').trim();
             const prWant = [T['events.prayer.name'], T['service.label_day'], T['events.prayer.day'], T['service.label_time'], T['events.prayer.time'], T['club.label_place'], T['club.place']];
             const prGot = [pr.name, pr.dt[0], pr.dd[0], pr.dt[1], pr.dd[1], pr.dt[2], pr.dd[2]];
-            if (prGot.join('|') !== prWant.map(norm).join('|') || pr.dt.length !== 3 || pr.dd.length !== 3) bad.push('prayer-tile(' + prGot.join('|') + ')');
-            if (pr.links || pr.text.replace(/\s+/g, '') !== prWant.join('').replace(/\s+/g, '')) bad.push('prayer-tile-extra-content(links=' + pr.links + ')');
+            if (prGot.join('|') !== prWant.map(norm).join('|') || pr.dt.length !== 3 || pr.dd.length !== 4) bad.push('prayer-tile(' + prGot.join('|') + ')');
+            // exactly one link (the address), and no text beyond the rows above, the address and its new-tab note
+            const prText = prWant.join('') + T['loc.address'] + ', ' + T['loc.city'] + T['a11y.new_tab'];
+            if (pr.links !== 1 || pr.text.replace(/\s+/g, '') !== prText.replace(/\s+/g, '')) bad.push('prayer-tile-extra-content(links=' + pr.links + ')');
             if (ec.name !== T['club.heading']) bad.push('second-tile="' + ec.name + '"');
             if (ec.dt.join('|') !== [T['service.label_day'], T['service.label_time'], T['club.label_place']].join('|')) bad.push('club-labels=' + ec.dt.join('|'));
             if (ec.dd[0] !== T['club.day'] || ec.dd[1] !== T['club.time'] || ec.dd[2] !== T['club.place']) bad.push('club-values=' + ec.dd.slice(0, 3).join('|'));
@@ -601,7 +604,7 @@ const LOGO_JS = `() => {
         await sleep(400);
         // With scripts off, Runtime.evaluate still runs (it is the check's own code, not the page's).
         const nj = await evalv(`(() => { const p = document.querySelector('#adresa [data-map]'); const vis = el => !!el && el.getClientRects().length > 0;
-          return { btn: vis(p.querySelector('[data-map-show]')), note: vis(p.querySelector('[data-map-note]')), open: vis(document.querySelector('#adresa a[data-directions]')), tgt: (document.querySelector('#adresa a[data-directions]') || {getAttribute(){return null}}).getAttribute('target'), club: (document.querySelector('#ngjarjet a[data-club-map]') || {getAttribute(){return null}}).getAttribute('target'), iframes: document.querySelectorAll('iframe').length, js: document.documentElement.classList.contains('js') }; })()`);
+          return { btn: vis(p.querySelector('[data-map-show]')), note: vis(p.querySelector('[data-map-note]')), open: vis(document.querySelector('#adresa a[data-directions]')), tgt: (document.querySelector('#adresa a[data-directions]') || {getAttribute(){return null}}).getAttribute('target'), addrTargets: [...document.querySelectorAll('#ngjarjet a[data-club-map]')].map(a => a.getAttribute('target')).join(' '), iframes: document.querySelectorAll('iframe').length, js: document.documentElement.classList.contains('js') }; })()`);
         const g = googleHits(netLog);
         const bad = [];
         if (nj.js) bad.push('scripts-were-not-off');
@@ -609,7 +612,7 @@ const LOGO_JS = `() => {
         if (nj.note) bad.push('note-visible-without-js');
         if (!nj.open) bad.push('directions-link-missing');
         if (nj.tgt !== '_blank') bad.push('directions-link-not-new-tab');
-        if (nj.club !== '_blank') bad.push('club-address-link-not-new-tab');
+        if (nj.addrTargets !== '_blank _blank') bad.push('event-address-links-not-two-new-tab(' + nj.addrTargets + ')');
         if (nj.iframes || g.length) bad.push('google-loaded');
         row(`no-js map 360 ${f}`, bad.join(' '));
       } catch (e) { row(`no-js map 360 ${f}`, 'ERROR ' + String(e && e.message || e)); }

@@ -2,7 +2,7 @@
 // Static checks for the built site (links, images, a11y basics, every language version).
 // Since KJT-SI-004 the site is ONE scrolling page (index.html) per language: the checks below also
 // cover its sections, the "on this page" jump menu, the placeholder-text blocks, the pastor photo
-// (one local file, no metadata), the two Google Maps links, and fail if any retired inner page (or any
+// (one local file, no metadata), the three Google Maps links, and fail if any retired inner page (or any
 // other stray .html) is left behind.
 // KJT-14: also sitemap.xml and each page's canonical / hreflang tags; https://jeta.church is pinned here.
 // The language versions come only from tools/strings/languages.json (via tools/languages.js).
@@ -406,7 +406,7 @@ function onePage(s, rel, T) {
   }
   if (phBlocks.length !== PH_BLOCKS) P(`${phBlocks.length} placeholder blocks, expected ${PH_BLOCKS}${SHOW_HISTORY ? ' (history only)' : ' (history is hidden, so no placeholder at all)'}`);
   // Events (#ngjarjet, KJT-6): the h2 is events.heading, the jump-menu entry is jump.club, and two tiles:
-  // first the Prayer Group (name, day, time, place: the church name only, no address, no link, no placeholder), then the English Club
+  // first the Prayer Group (name, day, time, place, address link; no placeholder), then the English Club
   // (heading, text, day / time / place, address link). The wording is pinned LITERALLY below (not read from
   // the strings files), so a change to it fails here.
   const EVENTS = {
@@ -418,7 +418,7 @@ function onePage(s, rel, T) {
   const pin = evVer && EVENTS[evVer.code];
   if (/id="klubi"|href="#klubi"/.test(s)) P('events: the old id="klubi" or a link to #klubi is still on the page (the section is #ngjarjet)');
   const events = sectionHtml('ngjarjet');
-  let club = '';   // the English Club tile only (also used by the address link check below)
+  let club = '', prayer = '';   // each tile's own HTML (used by the address link check below)
   if (!events) P('section #ngjarjet not found');
   else if (!pin) P(`events: no literal pin for version ${evVer ? evVer.code : '?'} (add one to EVENTS in linkcheck.js)`);
   else {
@@ -439,6 +439,7 @@ function onePage(s, rel, T) {
     if (pi >= 0 && ci >= 0 && pi > ci) P(`events: "${pin.prayer}" must come before "${pin.club}"`);
     const rows = x => [...x.matchAll(/<dt>([^<]*)<\/dt>\s*<dd>([^<]*)<\/dd>/g)].map(m => [decode(m[1]), decode(m[2])]);
     if (pi >= 0) {
+      prayer = raw[pi];
       const blk = tiles[pi], r = rows(blk);
       const val = k => (r.find(x => x[0] === T[k]) || [])[1];
       if (val('service.label_day') !== pin.prayerDay) P(`events: Prayer Group day is "${val('service.label_day')}", expected "${pin.prayerDay}"`);
@@ -446,10 +447,11 @@ function onePage(s, rel, T) {
       const prPlace = (r.find(x => x[0] === pin.place) || [])[1];
       if (prPlace === undefined) P(`events: Prayer Group has no place row labelled "${pin.place}" (expected "${pin.prayerPlace}")`);
       else if (prPlace !== pin.prayerPlace) P(`events: Prayer Group place is "${prPlace}", expected "${pin.prayerPlace}"`);
-      if (/<a\b|href=|<address\b|data-club-map|class="club-addr/.test(blk)) P('events: the Prayer Group tile must have no link and no address');
-      // the whole tile, element for element, up to the next tile (anything extra, inside or after it, fails)
-      const want = `<h3 class="t-h3">${escHtml(pin.prayer)}</h3><dl><div><dt>${escHtml(T['service.label_day'])}</dt><dd>${escHtml(pin.prayerDay)}</dd></div><div><dt>${escHtml(T['service.label_time'])}</dt><dd>${escHtml(pin.prayerTime)}</dd></div><div class="wide"><dt>${escHtml(pin.place)}</dt><dd>${escHtml(pin.prayerPlace)}</dd></div></dl></div>`;
-      if (blk.replace(/>\s+</g, '><').trim() !== want) P('events: the Prayer Group tile is not exactly name, day, time and place, or something sits between the two tiles');
+      // the whole tile, element for element, up to the next tile (anything extra, inside or after it, fails).
+      // The one address link is swapped for a marker here; its own content is checked below.
+      const addrDd = /<dd class="club-addr"><a\b[^>]*>(?:(?!<\/a>)[\s\S])*<\/a><\/dd>/;
+      const want = `<h3 class="t-h3">${escHtml(pin.prayer)}</h3><dl><div><dt>${escHtml(T['service.label_day'])}</dt><dd>${escHtml(pin.prayerDay)}</dd></div><div><dt>${escHtml(T['service.label_time'])}</dt><dd>${escHtml(pin.prayerTime)}</dd></div><div class="wide"><dt>${escHtml(pin.place)}</dt><dd>${escHtml(pin.prayerPlace)}</dd>[address link]</div></dl></div>`;
+      if (blk.replace(addrDd, '[address link]').replace(/>\s+</g, '><').trim() !== want) P('events: the Prayer Group tile is not exactly name, day, time, place and address link, or something sits between the two tiles');
     }
     if (ci >= 0) {
       club = raw[ci];
@@ -750,31 +752,32 @@ function onePage(s, rel, T) {
     if (plain(note[2]).trim() !== T['map.notice']) P('map: note text is not map.notice');
     if (!/\sdata-map-note\b/.test(note[1]) || !/\shidden\b/.test(note[1])) P('map: the note must carry data-map-note and start hidden (shown with the button)');
   }
-  // exactly TWO Google Maps links on the page (edit 14): the button (data-directions) in #adresa, text
-  // map.open_link, and the club address link (data-club-map) in the English Club tile of #ngjarjet. Both MAP_OPEN, new tab, rel
-  // noopener noreferrer; no separate link inside the map panel.
+  // exactly THREE Google Maps links on the page (edit 14, KJT-17): the button (data-directions) in #adresa, text
+  // map.open_link, and one address link (data-club-map) in each #ngjarjet tile (Prayer Group, English Club).
+  // All MAP_OPEN, new tab, rel noopener noreferrer; no separate link inside the map panel.
   const mapLinks = (s.match(/<a\b[^>]*>/g) || []).filter(x => attr(x, 'href') === MAP_OPEN || /google\.[a-z.]+\/maps/.test(attr(x, 'href') || ''));
-  if (mapLinks.length !== 2) P(`map: expected exactly two Google Maps links on the page (#adresa button + #ngjarjet English Club address), found ${mapLinks.length}`);
-  if (mapLinks.filter(x => /\sdata-directions\b/.test(x)).length !== 1 || mapLinks.filter(x => /\sdata-club-map\b/.test(x)).length !== 1) P('map: the two Google Maps links must be the data-directions button and the data-club-map address');
-  // club address link: in the English Club tile of #ngjarjet, one line loc.address + ", " + loc.city (the same keys as #adresa),
+  if (mapLinks.length !== 3) P(`map: expected exactly three Google Maps links on the page (#adresa button + the address in both #ngjarjet tiles), found ${mapLinks.length}`);
+  if (mapLinks.some(x => attr(x, 'href') !== MAP_OPEN)) P('map: every Google Maps link must go to MAP_OPEN');
+  if (mapLinks.filter(x => /\sdata-directions\b/.test(x)).length !== 1 || mapLinks.filter(x => /\sdata-club-map\b/.test(x)).length !== 2) P('map: the three Google Maps links must be the data-directions button and the two data-club-map addresses');
+  // address link: in EACH tile of #ngjarjet, one line loc.address + ", " + loc.city (the same keys as #adresa),
   // street in lang="<default>" on non-Albanian pages, a map pin svg (aria-hidden), no aria-label (its
   // name is the visible address, WCAG 2.5.3)
-  const ca = (club || '').match(/<dd class="club-addr"><a\b([^>]*)>([\s\S]*?)<\/a><\/dd>/);
-  if (!ca) P('club: no address link (dd.club-addr > a) in the English Club tile of #ngjarjet');
-  else {
+  for (const [who, tile, name] of [['prayer', prayer, 'Prayer Group'], ['club', club, 'English Club']]) {
+    const ca = tile.match(/<dd class="club-addr"><a\b([^>]*)>([\s\S]*?)<\/a><\/dd>/);
+    if (!ca) { P(`${who}: no address link (dd.club-addr > a) in the ${name} tile of #ngjarjet`); continue; }
     const tag = '<a' + ca[1] + '>';
-    if (attr(tag, 'href') !== MAP_OPEN) P('club: address link does not go to MAP_OPEN');
-    if (attr(tag, 'target') !== '_blank') P('club: address link must open in a new tab (target="_blank")');
+    if (attr(tag, 'href') !== MAP_OPEN) P(`${who}: address link does not go to MAP_OPEN`);
+    if (attr(tag, 'target') !== '_blank') P(`${who}: address link must open in a new tab (target="_blank")`);
     const rl = (attr(tag, 'rel') || '').split(/\s+/);
-    if (!rl.includes('noopener') || !rl.includes('noreferrer')) P('club: address link rel must contain noopener and noreferrer');
-    if (!/\sdata-club-map\b/.test(ca[1])) P('club: address link has no data-club-map');
-    if (/\saria-label(ledby)?=/.test(ca[1])) P('club: address link has an aria-label; its name must be the visible address (WCAG 2.5.3)');
+    if (!rl.includes('noopener') || !rl.includes('noreferrer')) P(`${who}: address link rel must contain noopener and noreferrer`);
+    if (!/\sdata-club-map\b/.test(ca[1])) P(`${who}: address link has no data-club-map`);
+    if (/\saria-label(ledby)?=/.test(ca[1])) P(`${who}: address link has an aria-label; its name must be the visible address (WCAG 2.5.3)`);
     const shown = plain(dropNT(ca[2])).trim();
-    if (shown !== `${T['loc.address']}, ${T['loc.city']}`) P(`club: address text is "${shown}", expected loc.address + ", " + loc.city`);
+    if (shown !== `${T['loc.address']}, ${T['loc.city']}`) P(`${who}: address text is "${shown}", expected loc.address + ", " + loc.city`);
     const svgs = ca[2].match(/<svg\b[^>]*>/g) || [];
-    if (svgs.length !== 1 || !/aria-hidden="true"/.test(svgs[0]) || /<use\b/.test(ca[2])) P('club: address link needs exactly one inline pin svg with aria-hidden="true"');
+    if (svgs.length !== 1 || !/aria-hidden="true"/.test(svgs[0]) || /<use\b/.test(ca[2])) P(`${who}: address link needs exactly one inline pin svg with aria-hidden="true"`);
     const ver = VERSIONS.find(x => STRINGS[x.code] === T);
-    if (ver && baseLang(ver.code) !== baseLang(DEFAULT.code) && !ca[2].includes(`<span lang="${DEFAULT.code}">${escHtml(T['loc.address'])}</span>`)) P(`club: street name not wrapped in lang="${DEFAULT.code}" on a non-Albanian page`);
+    if (ver && baseLang(ver.code) !== baseLang(DEFAULT.code) && !ca[2].includes(`<span lang="${DEFAULT.code}">${escHtml(T['loc.address'])}</span>`)) P(`${who}: street name not wrapped in lang="${DEFAULT.code}" on a non-Albanian page`);
   }
   const dir = adr.match(/<a\b([^>]*)\sdata-directions\b([^>]*)>([\s\S]*?)<\/a>/);
   if (!dir) P('map: no directions button (data-directions) in #adresa');
@@ -815,7 +818,7 @@ function onePage(s, rel, T) {
       if (!dropNT(m[2]).replace(/<[^>]+>/g, '').trim() && !/<img\b[^>]*\salt="[^"]+"/.test(m[2])) P(`new tab: ${who} has no visible text or image alt`);
     } else if (attr(tag, 'target') !== null) P(`new tab: internal link ${href} has target="${attr(tag, 'target')}" (internal, tel: and mailto: links open in the same tab)`);
   }
-  if (ext < 8) P(`new tab: ${ext} external links on the page, expected at least 8 (directions, club address, faith PDF, VUSH logo, Qiriazi, vush.al, Facebook x2)`);
+  if (ext < 9) P(`new tab: ${ext} external links on the page, expected at least 9 (directions, prayer address, club address, faith PDF, VUSH logo, Qiriazi, vush.al, Facebook x2)`);
   // the note span is used only inside external links: one per link, nowhere else
   const allNotes = (s.match(NT_RE) || []).length;
   if (allNotes !== ext) P(`new tab: ${allNotes} hidden new-tab notes on the page for ${ext} external links (one each, nowhere else)`);
