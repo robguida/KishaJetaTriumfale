@@ -525,7 +525,7 @@ const LOGO_JS = `() => {
           const nm = ((await axName('#ngjarjet a[data-club-map]')) || '').replace(/\s+/g, ' ').trim();
           if (nm !== (wantAddr + ' ' + T['a11y.new_tab']).replace(/\s+/g, ' ').trim()) bad.push('club-link-name="' + nm + '"');
         }
-        // Events (KJT-6), as rendered: h2, jump-menu entry, Prayer Group (name, day, time, no link) before
+        // Events (KJT-6), as rendered: h2, jump-menu entry, Prayer Group (name, day, time, place, no link) before
         // the English Club (with its place label and address link); no #klubi left.
         const ev = await evalv(`(() => {
           const t = el => el ? el.textContent.replace(/\\s+/g, ' ').trim() : '';
@@ -543,9 +543,9 @@ const LOGO_JS = `() => {
           if (ev.tiles.length !== 2) bad.push('event-tiles=' + ev.tiles.length);
           else {
             const norm = x => x.replace(/\s+/g, ' ').trim();
-            const prWant = [T['events.prayer.name'], T['service.label_day'], T['events.prayer.day'], T['service.label_time'], T['events.prayer.time']];
-            const prGot = [pr.name, pr.dt[0], pr.dd[0], pr.dt[1], pr.dd[1]];
-            if (prGot.join('|') !== prWant.map(norm).join('|') || pr.dt.length !== 2 || pr.dd.length !== 2) bad.push('prayer-tile(' + prGot.join('|') + ')');
+            const prWant = [T['events.prayer.name'], T['service.label_day'], T['events.prayer.day'], T['service.label_time'], T['events.prayer.time'], T['club.label_place'], T['club.place']];
+            const prGot = [pr.name, pr.dt[0], pr.dd[0], pr.dt[1], pr.dd[1], pr.dt[2], pr.dd[2]];
+            if (prGot.join('|') !== prWant.map(norm).join('|') || pr.dt.length !== 3 || pr.dd.length !== 3) bad.push('prayer-tile(' + prGot.join('|') + ')');
             if (pr.links || pr.text.replace(/\s+/g, '') !== prWant.join('').replace(/\s+/g, '')) bad.push('prayer-tile-extra-content(links=' + pr.links + ')');
             if (ec.name !== T['club.heading']) bad.push('second-tile="' + ec.name + '"');
             if (ec.dt.join('|') !== [T['service.label_day'], T['service.label_time'], T['club.label_place']].join('|')) bad.push('club-labels=' + ec.dt.join('|'));

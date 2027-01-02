@@ -118,7 +118,7 @@ This table is the one list of the contact values and map links. To change shown 
 | Map | Click-to-load: drawn stand-in by default; "Show map" (`map.show_btn`) and the note (`map.notice`) load Google's keyless "Share > Embed a map" iframe (`MAP_EMBED`, iframe title `map.title`). It shows the same pin, with no Google info card | img.map, map.*; `MAP_EMBED` | Address section, right column (9.8 item 13) |
 | Leader cards | retired with the About page (KJT-SI-004); the pastor now has his own section with real text | none | none |
 
-Still example or unconfirmed: only the drawn map stand-in (a drawing, not the real streets) and the map pin. Rob set the pin on 2027-01-01 (KJT-10; live since 2027-01-01 14:41 UTC, release `releases/20270101T144106Z`). The church has not yet confirmed it (`design/site-spec.md` section 9, item 14).
+Still example or unconfirmed: only the drawn map stand-in (a drawing, not the real streets) and the map pin. Rob set the pin on 2027-01-01 (KJT-10; live since 2027-01-01 14:41 UTC, release `releases/20270101T144106Z`) and checked it live ("This looks good!"). The church has not yet confirmed it (`design/site-spec.md` section 9, item 14).
 
 ### 9.2 Photos now used
 
@@ -270,8 +270,9 @@ The class `.fx-sea` stays in `style.css` but no page uses it. It was tried on th
     - **e. English wording pins.** linkcheck pins the English `brand.name`, `brand.city`, `loc.sign_name`, `loc.city`, `pv.faq.a3` and `pv.faq.a4`, and fails if the English `faith.lead` says "translated from Albanian" again.
     - **f. Ribbon.** Off in the files (`showConceptRibbon` false, 9.4); both checks expect none.
 20. **Events section (`#ngjarjet`, 2027-01-01; LIVE).** It replaces `#klubi`; the old anchor is dropped, with no redirect. Live since 2027-01-01 12:35:23 UTC, release `releases/20270101T123518Z`.
+    ⚠ PARTLY SUPERSEDED 2027-01-01 by deploy/apache/README.md (the docs writer): "release `releases/20270101T123518Z`" is the release Events first went live in. The current release is `releases/20270101T144106Z`.
     - **a. Layout:** `h2` (`events.heading`) inside `div.sec-head`, which gives the 40px gap above the tiles, under the red line (Rob asked for the space, 2026-12-16). Then `.grid-2` with two `.times` cards: side by side when there is room, one column when narrow. One small rule in `site/assets/style.css` adds a 16px gap between the English Club description and its Day row.
-    - **b. Order and content:** day order. First the Prayer Group: `h3.t-h3` and rows Day / Time only (`events.prayer.name`, `.day`, `.time`). Then the English Club: `h3.t-h3` (`club.heading`), its paragraph, rows Day / Time / Location (`club.label_place`), and the address link, unchanged.
-    - **c. No invented details:** the Prayer Group has no place, description or map link, because Rob has not said where it meets. So the page still has exactly two Google Maps links.
+    - **b. Order and content:** day order. First the Prayer Group: `h3.t-h3` and rows Day / Time / Location (`events.prayer.name`, `.day`, `.time`; the Location row is `club.label_place` and `club.place`, KJT-13). Then the English Club: `h3.t-h3` (`club.heading`), its paragraph, rows Day / Time / Location (`club.label_place`), and the address link, unchanged.
+    - **c. Place, and no invented details:** Rob, 2027-01-01, asked "Where does the Prayer Group meet?": "at the church". The tile has no description, street address or link, so the page still has exactly two Google Maps links. The Location row is in the files on branch `KJT-13-prayer-group-place`, NOT live yet; the live page still shows name, day and time only.
     - **d. Jump menu:** key `jump.club`, text "Events" / "Ngjarjet".
     - **e. Checks:** both scripts test the new id, both events and their order, the label, and no leftover `klubi`.

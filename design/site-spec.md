@@ -123,7 +123,7 @@ Today the history block is the only placeholder, and it is hidden, so **0 placeh
   - `MAP_OPEN` is `https://www.google.com/maps/search/?api=1&query=39.877381%2C20.003572`. The old one was a text search for the street address.
   - The visible address text is unchanged. Inside the map only the pin shows; Google's small info card (street name, "Open in Maps") no longer appears. The red button still opens Google Maps.
   - linkcheck fails unless the embed is a dropped pin written the way Google's Share panel writes it, its map centre and the open link carry exactly the pinned coordinates `MAP_LAT` / `MAP_LNG`, and its pin label is within 0.1 second (about 3 m) of them.
-  - The church has not yet confirmed the pin (section 9, item 14).
+  - Rob checked the live pin on 2027-01-01: "This looks good!". The church has not yet confirmed the pin (section 9, item 14).
 
 **English Club address (KJT-SI-004 edit 14, 2026-11-12).** Rob: "For the English Club, add this below "Kisha Jeta Triumfale" "Rruga Musa Demi 1 Saranda, Albania". The address can be on one line, and a map pin so clicking it opens Maps in a new tab".
 - In `#klubi`, under the Place row: one line, `loc.address`, `loc.city` (the same keys as `#adresa`; Tosk "Rruga Musa Demi 1, Sarandë, Shqipëri", Gheg "…, Sarandë, Shqipni", English "Rruga Musa Demi 1, Saranda, Albania"), after a small map pin.
@@ -131,18 +131,20 @@ Today the history block is the only placeholder, and it is hidden, so **0 placeh
 - Pin and address are ONE link to `MAP_OPEN`, in a new tab (made by `extLink`). Its accessible name is the visible address plus the hidden new-tab note; no `aria-label` (WCAG 2.5.3). The pin is hidden from screen readers. At least 44px tall.
 
 **Events section (2027-01-01; LIVE).** Live since 2027-01-01 12:35:23 UTC, release `releases/20270101T123518Z`.
+⚠ PARTLY SUPERSEDED 2027-01-01 by deploy/apache/README.md (the docs writer): "release `releases/20270101T123518Z`" is the release Events first went live in. The current release is `releases/20270101T144106Z`.
 - Rob, 2026-12-15: "We want to add another recurring event, like we have for English Club, and that is "Payer Group", which will be Tuesdays at 17:00. I think we should change the current section, "English Club" into "Events", and then in that section have the English Club and Prayer Group. Additionally, I whink we can change the label, "COUNTRY" to "LOCATION"". ("Country" was his browser's translation of the old Albanian label "Vendi".)
 - Rob, 2026-12-16, about the preview: "There needs to be a space between the red lined under the section title, "Events", and the Event tiles themselves..." The gap under the red line comes from the standard `sec-head` wrapper the heading now sits in (40px). Separately, one small rule in `site/assets/style.css` adds a 16px gap between the English Club description and its Day row.
 - Rob, 2027-01-01: "Yes, finish, merge and deploy Events."
 - **Section:** `#ngjarjet`, heading "Events" / "Ngjarjet" (`events.heading`). The old `#klubi` anchor is dropped, with no redirect. The jump-menu entry keeps the key `jump.club`; its text is now "Events" / "Ngjarjet".
 - **Two tiles, in day order:**
-  1. **Prayer Group** / "Grupi i lutjes": Tuesday / "E martë", 5:00 PM / 17:00. Name, day and time only (`events.prayer.name`, `.day`, `.time`).
+  1. **Prayer Group** / "Grupi i lutjes": Tuesday / "E martë", 5:00 PM / 17:00 (`events.prayer.name`, `.day`, `.time`), then a place row (see "Prayer Group place" below).
   2. **English Club**: text, day, time, place and address unchanged. `club.heading` is now an `h3`.
 - **Label:** `club.label_place` is "Location" / "Vendndodhja" (was "Place" / "Vendi").
-- **Not shown for the Prayer Group:** no place, no description, no map link. Rob has not said where it meets. Never invent church facts.
+- **Prayer Group place (KJT-13; in the files on branch `KJT-13-prayer-group-place`, NOT live yet).** Rob, 2027-01-01, asked "Where does the Prayer Group meet?": "at the church". A third row: "Vendndodhja" / "Kisha Jeta Triumfale" (Tosk, Gheg), "Location" / "Triumphant Life Church" (English). It reuses `club.label_place` and `club.place`; no new strings. Both checks pin the row. The live page still shows name, day and time only.
+- **Not shown for the Prayer Group:** no description, no street address, no link. Never invent church facts.
 - **Maps:** still exactly two Google Maps links per page (the red button in `#adresa`, the address in the English Club tile).
 - **Albanian:** the words were chosen by the Albanian linguist. Gheg uses the same new words as Tosk.
-- **Held languages:** before one is published it needs `events.prayer.name`, `.day`, `.time`, `jump.club`, `club.label_place` and a new `events.heading` (its current one means "Upcoming events", from the retired events page). It also needs a matching `EVENTS` entry in `tools/checks/linkcheck.js`, which fails any published language without one. The build checks keys for published languages only.
+- **Held languages:** before one is published it needs `events.prayer.name`, `.day`, `.time`, `jump.club`, `club.label_place` and a new `events.heading` (its current one means "Upcoming events", from the retired events page). It also needs a matching `EVENTS` entry in `tools/checks/linkcheck.js`, which fails any published language without one. The build checks keys for published languages only. Since KJT-13 the Prayer Group tile also shows `club.place`, and the `EVENTS` entry needs `prayerPlace`.
 - Text: copy deck 21.14.
 
 **Pastor photo (KJT-SI-004 edit 15, 2026-11-12).** Rob: "Use this image for the pastor. You can crop this down, but zoom in on the guy in the cap and gown". The photo replaces the stand-in tile. Details and the exception to "crops are CSS only": section 5.
@@ -191,8 +193,8 @@ Keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.pr
 
 ## 4. Facts and example data
 
-- **Facts from Rob:** Sunday service at 10:00. English translation is usually available. The church's only web presence is its Facebook page. The pastor's bio (name, title, three paragraphs, supplied by Rob, 2026-11-12). The address, phone and email (edit 9). The FAQ answers (edit 12). The Prayer Group, Tuesday 17:00 (Rob, 2026-12-15).
-- **Example data:** none left in the text. The address, phone and email are real since edit 9 (section 3); the list of values and keys is `design/style-notes.md` section 9.1. Not yet confirmed by the church: the map pin (Rob set it on 2027-01-01). The drawn map stand-in is a drawing, not the real streets.
+- **Facts from Rob:** Sunday service at 10:00. English translation is usually available. The church's only web presence is its Facebook page. The pastor's bio (name, title, three paragraphs, supplied by Rob, 2026-11-12). The address, phone and email (edit 9). The FAQ answers (edit 12). The Prayer Group, Tuesday 17:00 (Rob, 2026-12-15), at the church (Rob, 2027-01-01).
+- **Example data:** none left in the text. The address, phone and email are real since edit 9 (section 3); the list of values and keys is `design/style-notes.md` section 9.1. Not yet confirmed by the church: the map pin (Rob set it and checked it live on 2027-01-01). The drawn map stand-in is a drawing, not the real streets.
 - **Rule:** no church fact beyond Rob's is invented. Unknown sections are gibberish slots with a visible flag (section 3). Wording still to be checked carried "[verify]" (VUSH membership line, Statement of Faith); the visible tag was removed 2026-12-10 (Rob: "Remove all [verify] tags") but both are still unconfirmed. The VUSH text is about VUSH (from its own site and two outside reports), not a fact about the church. The Statement of Faith is VUSH's text, not yet confirmed as the church's.
 - **No "social justice" wording (Rob, edit 7, 2026-11-12):** "Remove anything that remotely states "social justice"". Standing rule, every language: nothing may state or suggest it. Quoted material that has it is trimmed by dropping that line, never reworded. A sweep on 2026-11-12 found none on the live site or in the 10 held files, so nothing was removed.
 - **Denomination:** the pastor bio Rob supplied calls the church "ungjillore" (evangelical). That is the church's own text. No other section adds a denomination. (The earlier "the site names no denomination" line is partly out of date for that reason.)
@@ -276,7 +278,7 @@ Keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.pr
   11. **G-3 HTTPS on**, then add `Secure` to the language cookie (one line in `site/assets/site.js`). (The login password also travels readable over HTTP until then.)
   12. **G-4 Server log retention:** confirm the web box rotates and deletes its access logs on a set schedule (for example 14 to 30 days), and state that period on the privacy page.
   13. **G-5 The church approves the privacy page wording**; it is a promise in the church's name.
-  14. **The church confirms the map pin.** Open. Rob set the pin on 2027-01-01 (section 3); the church's own confirmation is still needed.
+  14. **The church confirms the map pin.** Open. Rob set the pin on 2027-01-01 (section 3) and checked it live; the church's own confirmation is still needed.
   15. **G-6 The pastor's written OK** (a text message is enough) to show his photo, name and bio, and he approves the bio wording. The OK covers the photo actually in use (since edit 19: the sea photo cropped from the church's baptism photo).
   16. **The pastor photo's photographer:** find out who took the photo in use and get their OK, or swap in a photo the church supplies. Since edit 19 the photo comes from the church's own Facebook baptism photo, so ask the church who took it.
   16a. **The woman being baptized:** the pastor crop never shows any part of her (no hand, arm or clothing). Next to the church's public baptism photo, even her hand shows who she is and that she was baptized. That is religious belief, which is special-category data under GDPR and Albania's Law 124/2024. A wider crop needs her written OK, through the church, first.
@@ -320,4 +322,4 @@ Keys `pv.faq.a1.title`, `.p1`, `.p2`, `.li1` to `.li4`, `.principle_label`, `.pr
 22. **Lausanne Covenant:** VUSH's 2019 statute (preamble and Article 8) requires members to accept the 1974 Lausanne Covenant (VERIFIED 2026-11-12). Nothing from it is on the site. If anyone proposes quoting it, its section 5 (social responsibility) falls under the "no social justice" rule (section 4).
 23. **Map pin:** Rob set it on 2027-01-01 at 39.877381, 20.003572. Does the church agree it sits on the church? (Go-live item 14.)
 24. **Privacy page:** the church approves its wording (section 9, items 9 and 13). How long the web server keeps its logs is confirmed by whoever runs the web box (item 12). This is separate from item 3 (the old form privacy line).
-25. **Prayer Group:** Where does the Prayer Group meet? Until Rob or the church says, the tile shows name, day and time only.
+25. **Prayer Group:** DONE 2027-01-01. Where does it meet? Rob: "at the church" (section 3; KJT-13, not live yet).

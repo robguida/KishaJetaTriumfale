@@ -567,6 +567,7 @@ ${vushText}
             <dl>
               <div><dt>${h('service.label_day')}</dt><dd>${h('events.prayer.day')}</dd></div>
               <div><dt>${h('service.label_time')}</dt><dd>${h('events.prayer.time')}</dd></div>
+              <div class="wide"><dt>${h('club.label_place')}</dt><dd>${h('club.place')}</dd></div>
             </dl>
           </div>
           <div class="times">
