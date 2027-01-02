@@ -945,8 +945,10 @@ Wording re-confirmed: **"Anëtare e Vëllazërisë Ungjillore të Shqipërisë (
 3. **`lang` and `hreflang` codes**
     - **a.** **Tosk: `lang="sq"`, `hreflang="sq"`.** Plain "sq" means standard Albanian, which is what this page is. I rejected "als" (the ISO code for Tosk): no screen reader or browser maps it to an Albanian voice, and Wikipedia uses "als" for Alemannic German, so tools mislabel it.
     - **b.** **Gheg: `lang="sq-x-geg"`, `hreflang="sq-x-geg"`.** It is valid BCP 47 (Albanian + a private-use tag "geg"). Because it starts with "sq", screen readers pick their Albanian voice, browser translate and spell-check treat it as Albanian, and CSS `:lang(sq)` still matches. The registered code "aln" is more exact, but no screen reader has a Gheg voice, so "aln" makes it fall back to the default voice (often English), which reads the text badly. Switch to "aln" only if a Gheg voice ever exists.
+    ⚠ PARTLY SUPERSEDED 2027-01-02 by design/site-spec.md section 2 "Site map and search engines" (the docs writer): `hreflang="sq-x-geg"` in the page head. No head `hreflang` line lists Gheg (Google does not accept the code); `lang="sq-x-geg"` stays.
     - **c.** **English: `lang="en"`, `hreflang="en"`.**
     - **d.** **In each page's `<head>`, one alternate per language, plus `x-default`:** one line per published version in `languages.json` (3 today; 10 held, see 19.2a); for example `sq` → root page, `sq-x-geg` → `geg/` page, `en` → `en/` page, and so on for the rest; `x-default` → root page. Search engines may ignore the Gheg line. That is harmless.
+    ⚠ PARTLY SUPERSEDED 2027-01-02 by design/site-spec.md section 2 "Site map and search engines" (the docs writer): the whole point d. Only the Tosk and English pages carry the lines (`sq`, `en`, `x-default`, full https addresses); the Gheg page carries none and no page lists Gheg.
     - **e.** **Inside Gheg pages,** keep `lang="sq"` on the quoted Bible verse and on the sign tagline line, because those are standard-Albanian quotations.
 
 4. **Language dropdown** (full strings in 19.2). Replaces the old `TOSK · GEG · EN` buttons (2026-10-28).
@@ -1341,6 +1343,7 @@ Section 18.6 numbers the photos but gives them no keys. These keys follow its nu
 Only the language switch changes, on every root page and every `en/` page:
 1. Replace the `SQ | EN` switch with the language dropdown in 19.2.
 2. Add the `sq-x-geg` and `x-default` alternates to each page's `<head>` (19.1.3.d).
+   ⚠ PARTLY SUPERSEDED 2027-01-02 by design/site-spec.md section 2 "Site map and search engines" (the docs writer): item 2. There is no `sq-x-geg` alternate, and the Gheg page has no alternates at all.
 3. Retire lang.short, lang.sq and lang.en (17.1.4).
 
 ## 20. Fixes (added 2026-10-23, ticket KJT-SK-002)
