@@ -391,6 +391,7 @@ Never copied: their text, tagline, logo, photos or colors.
 1. **Emblem art:** can the church send the original dove-cross-book artwork (or a clear photo of it)? Until then the site uses the stand-in, labeled as a placeholder.
    ⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (The site): the emblem stand-in was removed from the site; no emblem is shown. Real emblem art is parked.
 2. **VUSH:** does the church want to show its VUSH membership on the site? If yes, only as plain text (wording checked by the Albanian linguist), never the VUSH logo, and only with the church's OK.
+   ⚠ PARTLY SUPERSEDED 2027-01-02 by CLAUDE.md "Pastor's approval" (the docs writer): the question and "only with the church's OK". Closed per Rob. VUSH's own confirmation is still open.
    ⚠ PARTLY SUPERSEDED 2026-11-12 by CLAUDE.md (standing rules): the official VUSH logo file is now used, unchanged, in the VUSH section of the site; it is still never drawn or redrawn.
 3. **The sea:** keep the Ionian duotone (Treatment B) for Sarandë photos, or stay strictly black, white, red and rust?
 4. **Photos:** can the church send real photos (building, a service, people who agreed to be shown, the sea view)? The look changes most when real photos land.

@@ -399,7 +399,7 @@ main:focus,main[tabindex]:focus-visible{outline:none} /* programmatic focus targ
 .times dt{font-family:var(--font-display);font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:var(--upper);color:var(--muted)}
 .times dd{font-family:var(--font-display);font-weight:500;font-size:1.375rem;line-height:1.3;margin-top:2px}
 .times .wide dd{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;font-size:1.0625rem}
-/* English Club address: pin + address are one link to Google Maps (new tab); >= 44px tall tap target */
+/* Event tile address (Prayer Group, English Club): pin + address are one link to Google Maps (new tab); >= 44px tall tap target */
 .times .wide dd.club-addr{margin-top:4px;font-weight:400;font-size:1rem}
 .club-addr-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
 .club-addr-link:hover{text-decoration-thickness:2px}

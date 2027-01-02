@@ -8,8 +8,9 @@
 //   about 41 m off.
 // MAP_EMBED: Google's own "Share > Embed a map" link for that pin (taken 2027-01-01). No API key, no
 //   account. The page loads it only after the visitor presses "Show map" (click-to-load).
-// MAP_OPEN: plain link that opens the same pin in Google Maps. Used twice per page: the red
-//   "Open in Google Maps" button in #adresa (text map.open_link) and the English Club address in #ngjarjet.
+// MAP_OPEN: plain link that opens the same pin in Google Maps. Used three times per page: the red
+//   "Open in Google Maps" button in #adresa (text map.open_link) and the address in both #ngjarjet tiles
+//   (Prayer Group, English Club).
 // To change the spot: in Google Maps drop a pin on it, Share > Embed a map > Copy HTML, and paste only
 //   the src="..." value into MAP_EMBED. Put the same coordinates in MAP_OPEN and in MAP_LAT / MAP_LNG in
 //   tools/checks/linkcheck.js. Copy the digits exactly as they appear in the embed (latitude after !3d,
