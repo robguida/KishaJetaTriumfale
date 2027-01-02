@@ -1661,6 +1661,7 @@ Live is still the morning release (ribbon, old FAQ, [verify] tags, the Albanian 
 Rob, 2026-12-15: "We want to add another recurring event, like we have for English Club, and that is "Payer Group", which will be Tuesdays at 17:00. I think we should change the current section, "English Club" into "Events", and then in that section have the English Club and Prayer Group. Additionally, I whink we can change the label, "COUNTRY" to "LOCATION"". ("Country" was his browser's translation of the old Albanian label "Vendi".)
 
 Rob, 2027-01-01: "Yes, finish, merge and deploy Events." Live since 2027-01-01 12:35:23 UTC, release `releases/20270101T123518Z`. The Albanian words were chosen by the Albanian linguist. Copied from the 3 live strings files.
+⚠ PARTLY SUPERSEDED 2027-01-01 by deploy/apache/README.md (the docs writer): "release `releases/20270101T123518Z`" is the release Events first went live in. The current release is `releases/20270101T144106Z`.
 
 | Key | Tosk | Gheg | English |
 |---|---|---|---|
@@ -1671,9 +1672,10 @@ Rob, 2027-01-01: "Yes, finish, merge and deploy Events." Live since 2027-01-01 1
 | events.prayer.time (new) | 17:00 | 17:00 | 5:00 PM |
 | club.heading (unchanged text) | Klubi i anglishtes | Klubi i anglishtes | English Club |
 | club.label_place (changed) | Vendndodhja | Vendndodhja | Location |
+| club.place (unchanged; also in the Prayer Group tile since KJT-13) | Kisha Jeta Triumfale | Kisha Jeta Triumfale | Triumphant Life Church |
 
 1. **Section:** `#ngjarjet` replaces `#klubi`. The old anchor is dropped, with no redirect. The jump entry keeps the key `jump.club`.
 2. **Order:** heading `events.heading` (in the standard `sec-head` wrapper), then two tiles in day order: the Prayer Group, then the English Club. Both use the labels `service.label_day` and `service.label_time`.
-3. **Prayer Group:** name, day and time only. No place, no description, no map link: Rob has not said where it meets. Never invent church facts.
+3. **Prayer Group:** name, day, time and place. Rob, 2027-01-01, asked "Where does the Prayer Group meet?": "at the church". The place row reuses `club.label_place` and `club.place` (no new strings). No description, no street address, no link. KJT-13: in the files on branch `KJT-13-prayer-group-place`, NOT live yet; the live page still shows name, day and time only.
 4. **English Club:** text, day, time, place and address are unchanged. `club.heading` is now an `h3`.
-5. **Held languages:** the 10 held files do not have `events.prayer.*`, `jump.club` or `club.label_place`. Their `events.heading` is the old one from the retired events page ("Upcoming events"). All of these need new text before publishing. Each also needs a matching `EVENTS` entry in `tools/checks/linkcheck.js`, which fails any published language without one. The build checks keys for published languages only.
+5. **Held languages:** the 10 held files do not have `events.prayer.*`, `jump.club` or `club.label_place`. Their `events.heading` is the old one from the retired events page ("Upcoming events"). All of these need new text before publishing. Each also needs a matching `EVENTS` entry in `tools/checks/linkcheck.js`, which fails any published language without one. The build checks keys for published languages only. Since KJT-13 the Prayer Group tile also shows `club.place`, and the `EVENTS` entry needs `prayerPlace`.

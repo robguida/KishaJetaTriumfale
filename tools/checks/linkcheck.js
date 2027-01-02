@@ -385,13 +385,13 @@ function onePage(s, rel, T) {
   }
   if (phBlocks.length !== PH_BLOCKS) P(`${phBlocks.length} placeholder blocks, expected ${PH_BLOCKS}${SHOW_HISTORY ? ' (history only)' : ' (history is hidden, so no placeholder at all)'}`);
   // Events (#ngjarjet, KJT-6): the h2 is events.heading, the jump-menu entry is jump.club, and two tiles:
-  // first the Prayer Group (name, day, time ONLY: no place, no link, no placeholder), then the English Club
+  // first the Prayer Group (name, day, time, place: the church name only, no address, no link, no placeholder), then the English Club
   // (heading, text, day / time / place, address link). The wording is pinned LITERALLY below (not read from
   // the strings files), so a change to it fails here.
   const EVENTS = {
-    sq: { heading: 'Ngjarjet', jump: 'Ngjarjet', prayer: 'Grupi i lutjes', prayerDay: 'E martë', prayerTime: '17:00', place: 'Vendndodhja', club: 'Klubi i anglishtes', clubDay: 'E mërkurë', clubTime: '17:30' },
-    'sq-x-geg': { heading: 'Ngjarjet', jump: 'Ngjarjet', prayer: 'Grupi i lutjes', prayerDay: 'E martë', prayerTime: '17:00', place: 'Vendndodhja', club: 'Klubi i anglishtes', clubDay: 'E mërkurë', clubTime: '17:30' },
-    en: { heading: 'Events', jump: 'Events', prayer: 'Prayer Group', prayerDay: 'Tuesday', prayerTime: '5:00 PM', place: 'Location', club: 'English Club', clubDay: 'Wednesday', clubTime: '5:30 PM' },
+    sq: { heading: 'Ngjarjet', jump: 'Ngjarjet', prayer: 'Grupi i lutjes', prayerDay: 'E martë', prayerTime: '17:00', prayerPlace: 'Kisha Jeta Triumfale', place: 'Vendndodhja', club: 'Klubi i anglishtes', clubDay: 'E mërkurë', clubTime: '17:30' },
+    'sq-x-geg': { heading: 'Ngjarjet', jump: 'Ngjarjet', prayer: 'Grupi i lutjes', prayerDay: 'E martë', prayerTime: '17:00', prayerPlace: 'Kisha Jeta Triumfale', place: 'Vendndodhja', club: 'Klubi i anglishtes', clubDay: 'E mërkurë', clubTime: '17:30' },
+    en: { heading: 'Events', jump: 'Events', prayer: 'Prayer Group', prayerDay: 'Tuesday', prayerTime: '5:00 PM', prayerPlace: 'Triumphant Life Church', place: 'Location', club: 'English Club', clubDay: 'Wednesday', clubTime: '5:30 PM' },
   };
   const evVer = VERSIONS.find(x => STRINGS[x.code] === T);
   const pin = evVer && EVENTS[evVer.code];
@@ -422,10 +422,13 @@ function onePage(s, rel, T) {
       const val = k => (r.find(x => x[0] === T[k]) || [])[1];
       if (val('service.label_day') !== pin.prayerDay) P(`events: Prayer Group day is "${val('service.label_day')}", expected "${pin.prayerDay}"`);
       if (val('service.label_time') !== pin.prayerTime) P(`events: Prayer Group time is "${val('service.label_time')}", expected "${pin.prayerTime}"`);
+      const prPlace = (r.find(x => x[0] === pin.place) || [])[1];
+      if (prPlace === undefined) P(`events: Prayer Group has no place row labelled "${pin.place}" (expected "${pin.prayerPlace}")`);
+      else if (prPlace !== pin.prayerPlace) P(`events: Prayer Group place is "${prPlace}", expected "${pin.prayerPlace}"`);
       if (/<a\b|href=|<address\b|data-club-map|class="club-addr/.test(blk)) P('events: the Prayer Group tile must have no link and no address');
       // the whole tile, element for element, up to the next tile (anything extra, inside or after it, fails)
-      const want = `<h3 class="t-h3">${escHtml(pin.prayer)}</h3><dl><div><dt>${escHtml(T['service.label_day'])}</dt><dd>${escHtml(pin.prayerDay)}</dd></div><div><dt>${escHtml(T['service.label_time'])}</dt><dd>${escHtml(pin.prayerTime)}</dd></div></dl></div>`;
-      if (blk.replace(/>\s+</g, '><').trim() !== want) P('events: the Prayer Group tile is not exactly name, day and time, or something sits between the two tiles');
+      const want = `<h3 class="t-h3">${escHtml(pin.prayer)}</h3><dl><div><dt>${escHtml(T['service.label_day'])}</dt><dd>${escHtml(pin.prayerDay)}</dd></div><div><dt>${escHtml(T['service.label_time'])}</dt><dd>${escHtml(pin.prayerTime)}</dd></div><div class="wide"><dt>${escHtml(pin.place)}</dt><dd>${escHtml(pin.prayerPlace)}</dd></div></dl></div>`;
+      if (blk.replace(/>\s+</g, '><').trim() !== want) P('events: the Prayer Group tile is not exactly name, day, time and place, or something sits between the two tiles');
     }
     if (ci >= 0) {
       club = raw[ci];
